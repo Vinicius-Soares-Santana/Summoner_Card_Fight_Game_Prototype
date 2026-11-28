@@ -63,3 +63,23 @@
         grid-template-columns: 1fr;
     }
 }
+
+.ShopScreen .ShopHeader h2 {
+    color: inherit;
+  }
+  
+  .ShopScreen .ShopProduct {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    text-align: left;
+  }
+  
+  .ShopScreen .ShopProduct img {
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+    flex: none;
+  }
+
+  

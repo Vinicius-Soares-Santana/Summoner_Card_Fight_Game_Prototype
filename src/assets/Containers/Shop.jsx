@@ -3,9 +3,20 @@ import { useDispatch, useSelector } from 'react-redux';
 import { CardsList } from '../CardsList';
 import { ItemsList } from '../ItemsList';
 import { buyItem } from '../../World/worldActions';
+import { getRuneImage } from '../RuneImages';
+import merchant from '../Images/Stage1/merchant.webp';
+import potion from '../Images/Stage1/potion.webp';
+import superiorPotion from '../Images/Stage1/superior-potion.webp';
+import elixir from '../Images/Stage1/elixir.webp';
 import './Shop.css';
 
-function Shop({ sellerImage }) {
+const itemImages = {
+    Potion: potion,
+    SuperiorPotion: superiorPotion,
+    Elixir: elixir,
+  };
+  
+  function Shop({ sellerImage = merchant }) {
     const dispatch = useDispatch();
 
     const gold = useSelector((state) => state.playerWorld.Gold);
@@ -30,14 +41,17 @@ function Shop({ sellerImage }) {
         }
 
         return productIds.map((id) => {
-            const product = catalog[id];
+            const productImage = product.type === 'creature'
+                    ? getRuneImage(id)
+                    : itemImages[id];
             const alreadyOwned =
                 product.type === 'creature' && ownedCreatures.includes(id);
 
             return (
                 <div className="ShopRow" key={id}>
-                    <span>
-                        {product.name} · {product.price ?? '—'} gold
+                    <span className="ShopProduct">
+                        {productImage && <img src={productImage} alt="" />}
+                        <span>{product.name} · {product.price ?? '—'} gold</span>
                     </span>
 
                     <button
