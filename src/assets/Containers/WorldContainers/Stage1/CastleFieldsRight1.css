@@ -1,0 +1,23 @@
+.CastleFieldsRight1 {
+    background-color: #52412b;
+    background-image: url('../../../Images/Stage1/castle-fields-right-1.webp');
+  }
+  
+  .CastleFieldsRight1 .ArenaDivRandomEnemy {
+    position: relative;
+  }
+  
+  .CastleFieldsRight1 .ArenaDivRandomEnemy > [role="alert"] {
+    position: absolute;
+    z-index: 2;
+    top: 100%;
+    left: 50%;
+    width: max-content;
+    max-width: min(240px, 60vw);
+    padding: 5px 8px;
+    transform: translateX(-50%);
+    border-radius: 4px;
+    background: #241e18f5;
+    color: #f5e6ca;
+    font-size: 12px;
+  }

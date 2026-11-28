@@ -7,4 +7,7 @@
     align-items: center;
   }
   
-  
+  .CastleFieldsLeft1 {
+    background-color: #58432c;
+    background-image: url('../../../Images/Stage1/castle-fields-left-1.webp');
+  }

@@ -1,0 +1,20 @@
+.TempleCorridor {
+    background-color: #22252a;
+    background-image: url('../../../Images/Stage1/temple-corridor.webp');
+  }
+  
+  .TempleCorridor.PreparationBlockScreen {
+    background-image: linear-gradient(#17171bab, #17171bab),
+      url('../../../Images/Stage1/temple-corridor.webp');
+  }
+  
+  .TempleCorridor.PreparationBlockScreen > p {
+    grid-area: 1 / 1 / -1 / -1;
+    place-self: center;
+    max-width: 80%;
+    padding: 10px 14px;
+    color: #f5e6ca;
+    background: #241e18ed;
+    border: 1px solid #655844;
+    border-radius: 4px;
+  }
