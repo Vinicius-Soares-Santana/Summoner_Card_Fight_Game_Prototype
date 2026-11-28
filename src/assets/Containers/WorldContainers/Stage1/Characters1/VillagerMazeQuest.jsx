@@ -2,9 +2,10 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
+import characterImage from '../../../../Images/Stage1/elizabeth-portrait.webp';
+import characterSprite from '../../../../Images/Stage1/elizabeth.webp';
 
 const characterName = 'Elizabeth';
-const characterImage = './';
 const eventName = 'ElizabethMazeEvent';
 
 const accepted = {
@@ -158,6 +159,7 @@ function VillagerMazeQuest() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
+                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />
