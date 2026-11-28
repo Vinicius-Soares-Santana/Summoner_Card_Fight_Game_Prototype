@@ -41,11 +41,14 @@ const itemImages = {
         }
 
         return productIds.map((id) => {
+            const product = catalog[id];
             const productImage = product.type === 'creature'
                     ? getRuneImage(id)
                     : itemImages[id];
             const alreadyOwned =
                 product.type === 'creature' && ownedCreatures.includes(id);
+            
+                
 
             return (
                 <div className="ShopRow" key={id}>
