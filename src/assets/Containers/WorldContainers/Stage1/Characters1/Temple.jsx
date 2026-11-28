@@ -4,10 +4,9 @@ import {useNavigate} from 'react-router-dom';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
 import NextSceneButton from '../../../NextSceneButton';
-import characterImage from '../../../../Images/Stage1/summoner-portrait.webp';
-import templeFacade from '../../../../Images/Stage1/temple-facade.webp';
 
 const characterName = 'Temple';
+const characterImage = './';
 const eventName = 'EnterTheTemple';
 
 
@@ -136,7 +135,6 @@ function Temple() {
                             <DialogManager
                                 characterName={characterName}
                                 characterImage={characterImage}
-                                mapImage={characterSprite}
                                 eventName={eventName}
                                 characterScript={characterScript}
                             />
@@ -146,15 +144,7 @@ function Temple() {
                             />
                         </>
             } else {
-                return (
-                    <button
-                      className="TempleButton Stage1MapButton"
-                      onClick={() => navigate('/game/stage1/templecorridor')}
-                    >
-                      <img src={templeFacade} alt="" />
-                      <span>{characterName}</span>
-                    </button>
-                  );
+                return <button className="TempleButton" onClick={() => navigate('/game/stage1/templecorridor')} ></button>
             }
         }
     }

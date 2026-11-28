@@ -50,24 +50,49 @@ function DialogManager(props){
     let branch = thisEvent?.branch;
     
 
-    function onClickTest(e){
+  function onClickTest(e){
 
-        if(!thisEvent && dialogBoxCurrent.message == ''){
+    if(!thisEvent && dialogBoxCurrent.message == ''){
 
-            console.log('Event Added');
-            dispatch(worldStateActions.addEvent({eventName: propsEventName}));
-            dispatch(worldStateActions.changeEventStep({eventName: propsEventName, newStatus: 'dialog', proceedStep: true, branch: thisEvent?.branch }));
+        console.log('Event Added');
+        dispatch(worldStateActions.addEvent({eventName: propsEventName}));
+        dispatch(worldStateActions.changeEventStep({eventName: propsEventName, newStatus: 'dialog', proceedStep: true, branch: thisEvent?.branch }));
 
-        } else if (dialogBoxCurrent.message == '' && eventStatus == 'continue') {
+    } else if (dialogBoxCurrent.message == '' && eventStatus == 'continue') {
 
-            dispatch(worldStateActions.changeEventStep({eventName: propsEventName, newStatus: 'dialog', proceedStep: true, }));
+        dispatch(worldStateActions.changeEventStep({eventName: propsEventName, newStatus: 'dialog', proceedStep: true, }));
 
-        } else if (dialogBoxCurrent.message == '' && eventStatus == 'idle') {
+    } else if (dialogBoxCurrent.message == '' && eventStatus == 'idle') {
 
-            let stepOfEvent = thisEvent.eventStep;
-            const messageObj = propsCharacterStoryLine[branch][stepOfEvent] ?? {};
-            const previousAnswer = messageObj.ramification ?  thisEvent.optionsChosen[Object.keys(thisEvent.optionsChosen)[Object.keys(thisEvent.optionsChosen).length - 1]] : 'Ok';
+        let stepOfEvent = thisEvent.eventStep;
+        const messageObj = propsCharacterStoryLine[branch][stepOfEvent] ?? {};
+        const previousAnswer = messageObj.ramification ?  thisEvent.optionsChosen[Object.keys(thisEvent.optionsChosen)[Object.keys(thisEvent.optionsChosen).length - 1]] : 'Ok';
 
+
+        dispatch(playerWorldActions.changeDialog({
+            image: propsCharacImage,
+            title: propsCharacName, 
+            message: messageObj[previousAnswer]?.message, 
+            eventName: propsEventName, 
+            options: messageObj[previousAnswer]?.options,
+            status: messageObj[previousAnswer]?.status,
+            proceedStep: messageObj[previousAnswer]?.proceedStep,
+            newBranch: messageObj[previousAnswer]?.branch
+        }));
+
+    }
+  }
+
+  useEffect(() => {
+
+    if(thisEvent?.status == 'dialog'){
+        let stepOfEvent = thisEvent.eventStep;
+
+        const messageObj = propsCharacterStoryLine[branch][stepOfEvent] ?? {};
+
+        if(messageObj.ramification){
+
+            const previousAnswer = thisEvent.optionsChosen[Object.keys(thisEvent.optionsChosen)[Object.keys(thisEvent.optionsChosen).length - 1]];
 
             dispatch(playerWorldActions.changeDialog({
                 image: propsCharacImage,
@@ -80,57 +105,25 @@ function DialogManager(props){
                 newBranch: messageObj[previousAnswer]?.branch
             }));
 
+        } else {
+            const previousAnswer = 'Ok';
+
+            dispatch(playerWorldActions.changeDialog({
+                image: propsCharacImage,
+                title: propsCharacName, 
+                message: messageObj[previousAnswer]?.message, 
+                eventName: propsEventName, 
+                options: messageObj[previousAnswer]?.options,
+                status: messageObj[previousAnswer]?.status,
+                proceedStep: messageObj[previousAnswer]?.proceedStep,
+                newBranch: messageObj[previousAnswer]?.branch
+            }));
         }
+        
     }
+  }, [eventStatus, thisEvent])
 
-    useEffect(() => {
-
-        if(thisEvent?.status == 'dialog'){
-            let stepOfEvent = thisEvent.eventStep;
-
-            const messageObj = propsCharacterStoryLine[branch][stepOfEvent] ?? {};
-
-            if(messageObj.ramification){
-
-                const previousAnswer = thisEvent.optionsChosen[Object.keys(thisEvent.optionsChosen)[Object.keys(thisEvent.optionsChosen).length - 1]];
-
-                dispatch(playerWorldActions.changeDialog({
-                    image: propsCharacImage,
-                    title: propsCharacName, 
-                    message: messageObj[previousAnswer]?.message, 
-                    eventName: propsEventName, 
-                    options: messageObj[previousAnswer]?.options,
-                    status: messageObj[previousAnswer]?.status,
-                    proceedStep: messageObj[previousAnswer]?.proceedStep,
-                    newBranch: messageObj[previousAnswer]?.branch
-                }));
-
-            } else {
-                const previousAnswer = 'Ok';
-
-                dispatch(playerWorldActions.changeDialog({
-                    image: propsCharacImage,
-                    title: propsCharacName, 
-                    message: messageObj[previousAnswer]?.message, 
-                    eventName: propsEventName, 
-                    options: messageObj[previousAnswer]?.options,
-                    status: messageObj[previousAnswer]?.status,
-                    proceedStep: messageObj[previousAnswer]?.proceedStep,
-                    newBranch: messageObj[previousAnswer]?.branch
-                }));
-            }
-            
-        }
-    }, [eventStatus, thisEvent])
-
-    const mapClass = props.mapImage ? 'Stage1MapButton Stage1Npc' : '';
-
-    return (
-    <button className={`${propsCharacName} DialogManager ${mapClass}`} onClick={onClickTest}>
-        {props.mapImage && <img src={props.mapImage} alt="" />}
-        {props.mapImage ? <span>{propsCharacName}</span> : propsCharacName}
-    </button>
-    );
+  return <button className={`${propsCharacName} DialogManager`} onClick={onClickTest}>{propsCharacName}</button>
 }
 
 export default DialogManager;

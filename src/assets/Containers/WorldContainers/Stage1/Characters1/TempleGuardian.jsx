@@ -5,11 +5,10 @@ import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
 import { startCampaignBattle } from '../../../../../Battle/battleActions';
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
-import characterImage from '../../../../Images/Stage1/temple-guardian-portrait.webp';
-import characterSprite from '../../../../Images/Stage1/temple-guardian.webp';
 import './TempleGuardian.css';
 
 const characterName = 'Temple Guardian';
+const characterImage = './';
 const eventName = 'TempleGuardianBattle';
 
 
@@ -147,7 +146,6 @@ function TempleGuardian() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
-                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />

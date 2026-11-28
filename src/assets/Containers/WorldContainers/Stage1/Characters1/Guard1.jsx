@@ -2,11 +2,10 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
-import characterImage from '../../../../Images/Stage1/guard-1-portrait.webp';
-import characterSprite from '../../../../Images/Stage1/guard-1.webp';
 import './Guard1.css';
 
 const characterName = 'Guard';
+const characterImage = './';
 const eventName = 'TalkToGuard1';
 
 
@@ -37,7 +36,6 @@ function Guard1() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
-                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />

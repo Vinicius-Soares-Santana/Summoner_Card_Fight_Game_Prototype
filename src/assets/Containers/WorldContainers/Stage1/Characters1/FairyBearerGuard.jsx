@@ -5,11 +5,10 @@ import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
 import { startCampaignBattle } from '../../../../../Battle/battleActions';
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
-import characterImage from '../../../../Images/Stage1/fairy-bearer-portrait.webp';
-import characterSprite from '../../../../Images/Stage1/fairy-bearer.webp';
 import './FairyBearerGuard.css';
 
 const characterName = 'Guard';
+const characterImage = './';
 const eventName = 'FairyGuardBattle';
 
 
@@ -124,7 +123,6 @@ function FairyBearerGuard() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
-                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />
