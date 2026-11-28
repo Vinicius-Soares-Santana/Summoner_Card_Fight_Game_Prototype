@@ -104,7 +104,7 @@ function TableSlot(props) {
 
   const buttonCreatorAttack = (creatureTest) => {
     if (!creatureTest) {
-      if (Turn.stage == 'Place' && props.className.includes(Turn.sideTurn) && cardSelected != null && cardSelected != '') {
+      if (Turn.stage == 'Place' && props.className.includes(Turn.sideTurn)) {
         return <button onClick={handleClick}>Add Monster</button>;
       }
     } else {
