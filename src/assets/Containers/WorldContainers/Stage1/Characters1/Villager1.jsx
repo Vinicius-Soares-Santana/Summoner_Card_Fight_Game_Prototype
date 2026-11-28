@@ -2,10 +2,11 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
+import characterImage from '../../../../Images/Stage1/villager-portrait.webp';
+import characterSprite from '../../../../Images/Stage1/villager.webp';
 import './Villager1.css';
 
 const characterName = 'Villager';
-const characterImage = './';
 const eventName = 'TakToVillager1';
 
 
@@ -36,6 +37,7 @@ function Villager1() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
+                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />

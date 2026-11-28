@@ -2,9 +2,10 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
+import characterImage from '../../../../Images/Stage1/james-portrait.webp';
+import characterSprite from '../../../../Images/Stage1/james.webp';
 
 const characterName = 'James';
-const characterImage = './';
 const eventName = 'TestEvent';
 
 const accepted = {
@@ -121,6 +122,7 @@ function TestCharacter() {
             <DialogManager
                 characterName={characterName}
                 characterImage={characterImage}
+                mapImage={characterSprite}
                 eventName={eventName}
                 characterScript={characterScript}
             />
