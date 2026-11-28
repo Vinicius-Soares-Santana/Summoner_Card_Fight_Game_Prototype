@@ -6,6 +6,7 @@ import ArenaButton from '../../ArenaButton';
 import NextSceneButton from '../../../Containers/NextSceneButton';
 import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSlice';
 import { upgradeShop } from '../../../../World/worldActions';
+import { gainItemQuest } from '../../../../World/worldActions';
 import DialogManager from '../../DialogManager';
 import TestCharacter from './Characters1/TestCharacter';
 import Guard1 from './Characters1/Guard1';
@@ -23,7 +24,15 @@ function Stage1Main(props){
   const dispatch = useDispatch();
 
   function onClickTest(event){
-    dispatch(playerWorldActions.gainGold(100));
+    dispatch(playerWorldActions.gainGold(300));
+    dispatch(gainItemQuest('Troll'));
+    dispatch(gainItemQuest('Dragon'));
+    dispatch(gainItemQuest('Basilisk'));
+    dispatch(gainItemQuest('Fairy'));
+    dispatch(gainItemQuest('Gashadokuro'));
+    dispatch(gainItemQuest('Crawler'));
+    dispatch(gainItemQuest('SoulEater'));
+    dispatch(gainItemQuest('Hydra'));
     dispatch(upgradeShop(3));
     dispatch(upgradeShop(2));
     dispatch(upgradeShop(1));
