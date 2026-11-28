@@ -8,6 +8,7 @@ import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSli
 import TempleGuardian from './Characters1/TempleGuardian';
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
+import waymarker from '../../../Images/Stage1/waymarker.webp';
 import './TempleCorridor.css';
 
 
@@ -42,7 +43,7 @@ function TempleCorridor(props){
     
     if(!canFight && !guardianOfTheTempleDefeated){
         return ( 
-            <div className='SceneGrid PreparationBlockScreen'>
+            <div className='SceneGrid Stage1Scene TempleCorridor PreparationBlockScreen'>
 
                 <p>You need HP, 4 Tier 1 creatures, and 2 Tier 2 creatures equipped.</p>
 

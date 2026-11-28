@@ -136,7 +136,7 @@ function Temple() {
                             <DialogManager
                                 characterName={characterName}
                                 characterImage={characterImage}
-                                mapImage={characterSprite}
+                                mapImage={templeFacade}
                                 eventName={eventName}
                                 characterScript={characterScript}
                             />

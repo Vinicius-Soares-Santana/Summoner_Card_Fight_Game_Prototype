@@ -8,6 +8,8 @@ import { upgradeShop } from '../../../../World/worldActions';
 import VillagerMazeQuest from './Characters1/VillagerMazeQuest';
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
+import waymarker from '../../../Images/Stage1/waymarker.webp';
+import mausoleumEntrance from '../../../Images/Stage1/mausoleum-entrance.webp';
 import './CastleFieldsLeft2.css';
 
 function CastleFieldsLeft2(props){
@@ -16,10 +18,15 @@ function CastleFieldsLeft2(props){
     const dispatch = useDispatch();
 
 
-    return  <div className='SceneGrid CastleFieldsLeft2'>
+    return  <div className='SceneGrid Stage1Scene CastleFieldsLeft2'>
 
                 <ScenePiece at="A9" cols={1} rows={1}>
-                    <NextSceneButton destination='/game/stage1/maze' buttonText='Maze' />
+                    <NextSceneButton
+                        destination="/game/stage1/maze"
+                        buttonText="Mausoleum"
+                        mapImage={mausoleumEntrance}
+                        className="Stage1Mausoleum"
+                    />
                 </ScenePiece>
 
                 <ScenePiece at="F13" cols={1} rows={1}>

@@ -12,6 +12,7 @@ import Guard1 from './Characters1/Guard1';
 import Guard2 from './Characters1/Guard2';
 import Temple from './Characters1/Temple';
 import ScenePiece from '../ScenePiece';
+import waymarker from '../../../Images/Stage1/waymarker.webp';
 import './Stage1Main.css';
 
 
@@ -29,7 +30,7 @@ function Stage1Main(props){
   }
   
 
-  return  <div className='SceneGrid Stage1Main'>
+  return  <div className='SceneGrid Stage1Scene Stage1Main'>
 
             <ScenePiece at="A9" cols={1} rows={1}>
               <NextSceneButton destination='castlefieldsleft1' buttonText='Castle Fields Left' />

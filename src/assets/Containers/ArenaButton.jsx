@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { startCampaignBattle } from '../../Battle/battleActions';
 import './ArenaButton.css';
 
-function ArenaButton({ enemyId = 'Acolite1', difficulty }){
+function ArenaButton({ enemyId = 'Acolite1', difficulty, mapImage }) {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const [error, setError] = useState('');
@@ -17,7 +17,10 @@ function ArenaButton({ enemyId = 'Acolite1', difficulty }){
   }
 
   return <>
-    <button onClick={start}>Arena</button>
+    <button className={mapImage ? 'Stage1MapButton' : ''} onClick={start}>
+      {mapImage && <img src={mapImage} alt="" />}
+      {mapImage ? <span>Arena</span> : 'Arena'}
+    </button>
     {error && <p role="alert">{error}</p>}
   </>;
 }

@@ -8,6 +8,7 @@ import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSli
 import Villager1 from './Characters1/Villager1';
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
+import waymarker from '../../../Images/Stage1/waymarker.webp';
 import './CastleFieldsLeft1.css';
 
 function CastleFieldsLeft1(props){
@@ -16,7 +17,7 @@ function CastleFieldsLeft1(props){
     const dispatch = useDispatch();
 
 
-    return  <div className='SceneGrid CastleFieldsLeft1'>
+    return  <div className='SceneGrid Stage1Scene CastleFieldsLeft1'>
 
                 <ScenePiece at="A9" cols={1} rows={1}>
                     <NextSceneButton destination='/game/stage1/castlefieldsleft2' buttonText='Castle Fields 2' />
