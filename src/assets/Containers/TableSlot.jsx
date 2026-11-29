@@ -110,7 +110,7 @@ function TableSlot(props) {
     } else {
       if (Turn.stage == 'Attack' && props.className.includes(Turn.sideTurn) && creatureStats.status != 'paralysed') {
         if (creatureTest == attackCursor.attacker) {
-          return <button onClick={handleClickAttack}>Attack</button>;
+          return <button onClick={handleClickAttack} disabled={attackCursor.damage.length < 1}>Attack</button>;
         } else {
           return (
             <button onClick={handleClickSelectAttacker}>Select Attacker</button>
