@@ -121,12 +121,14 @@ function TableSlot(props) {
   };
 
   const buttonCreatorTarget = (creatureTest) => {
+    const maxTargets = cardsInGame[attackCursor.attacker]?.simultaneousAttackMax ?? 0;
     if (creatureTest && attackCursor.damage.includes(creatureTest)) {
       return <button onClick={handleClickRemoveAim}>Remove Target</button>;
     } else if (
       creatureTest &&
       attackCursor.targets.includes(props.space) &&
-      props.className != attackCursor.tableSide
+      props.className != attackCursor.tableSide &&
+      attackCursor.damage.length < maxTargets
     ) {
       return <button onClick={handleClickAim}>Aim</button>;
     }
