@@ -43,6 +43,13 @@ function SummonRelic(props) {
     setCreatureName('');
   }
 
+
+
+  const showSummonMenu = Turn.stage === 'Summon';
+
+  const showChargeManaMenu = Turn.stage === 'End' || Turn.stage === 'initialState'
+
+
   if(canControl){
     return (
       <div className={`SummonRelic ${props.handToShow} ${creatureName}`}>
@@ -52,7 +59,7 @@ function SummonRelic(props) {
               <img className="SummonRune" src={runeImage} alt="" />
           )}
           
-        <form className="summonForm" onSubmit={handleSubmit}>
+        {showSummonMenu && (<form className="summonForm" onSubmit={handleSubmit}>
           <p>Summon Creature</p>
 
           {!showCreaturesSummon && 
@@ -79,9 +86,9 @@ function SummonRelic(props) {
             }
           
           <button type="submit" disabled={!canControl || !creatureName}>Summon</button>
-        </form>
+        </form>)}
   
-        <form className="chargeManaForm" onSubmit={chargeMana}>
+        {showChargeManaMenu && (<form className="chargeManaForm" onSubmit={chargeMana}>
           <label htmlFor={`chargeManaAmount${props.playerId}`}>Charge Mana</label>
           <input
             id={`chargeManaAmount${props.playerId}`}
@@ -90,7 +97,7 @@ function SummonRelic(props) {
             onChange={(e) => setManaAmount(Number(e.target.value))}
           />
           <button type="submit" disabled={!canControl}>Charge</button>
-        </form>
+        </form>)}
       </div>
     );
   } else {
