@@ -135,7 +135,7 @@
     cursor: pointer;
 }
 
-.SummonRelic .SelectedTeamSummon button:hover,
+.SummonRelic .SelectedTeamSummon button:not(:disabled):hover,
 .SummonRelic .creatureSelectedSummonButton[aria-pressed="true"] {
     border-color: #e2be76;
     background: #3c2948;
