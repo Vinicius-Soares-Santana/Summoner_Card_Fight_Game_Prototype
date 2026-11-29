@@ -79,10 +79,13 @@ function SummonRelic(props) {
                     (creatureNameMap) => 
                       {if( CardsList[creatureNameMap]?.tier <= playerTier){
                         return <button type="button" 
-                                        disabled={CardsList[creatureNameMap] < mana} 
+                                        disabled={CardsList[creatureNameMap]?.manaCost > mana} 
                                         aria-pressed={creatureName === creatureNameMap}  
                                         className='creatureSelectedSummonButton' key={creatureNameMap} 
-                                        onClick={() => setCreatureName(creatureNameMap)} 
+                                        onClick={() => {
+                                          setCreatureName(creatureNameMap)
+                                          setShowCreaturesSummon(false)
+                                        }} 
                                       >
                                   {creatureNameMap}
                                 </button>
