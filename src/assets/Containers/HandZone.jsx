@@ -14,6 +14,8 @@ function HandZone(props) {
   const canControl = useSelector((state) => canHumanControl(state, playerId));
   
 
+  const canShowSelectCardButton = Turn.stage === 'Place';
+
   let zoneSelectedOrNot;
 
   function handleClick(event) {
@@ -33,7 +35,7 @@ function HandZone(props) {
       zoneSelectedOrNot = 'selected';
     } else {
       zoneSelectedOrNot = '';
-      return (
+      return ( canShowSelectCardButton &&
         <button className="handCardSelectButton" onClick={handleClick}>
           Select Card
         </button>
