@@ -76,7 +76,7 @@ function SummonRelic(props) {
             <div  className="CreaturePreview" >
 
               <CreatureCard Creature={creatureToPreview} />
-              
+
               <h6>Placement Effect</h6>
               <p>{getCardEffectDescription(creatureToPreview)?.effectStartDesc}</p>
 
@@ -117,6 +117,8 @@ function SummonRelic(props) {
                                         onClick={() => {
                                           setCreatureName(creatureNameMap)
                                           setShowCreaturesSummon(false)
+                                          setShowCreaturePreview(false)
+                                          setCreatureToPreview(null)
                                         }} 
                                         onMouseEnter={()=>{
                                           setCreatureToPreview(creatureNameMap)
