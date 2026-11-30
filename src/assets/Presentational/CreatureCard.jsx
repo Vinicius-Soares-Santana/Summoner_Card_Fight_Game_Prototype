@@ -1,7 +1,7 @@
 import react from 'react';
 import { useSelector } from 'react-redux';
 import { getCreatureImage } from '../CreatureImages';
-import CardsList from '../CardsList';
+import { CardsList } from '../CardsList';
 import defaultImage from '../Images/PythonLoading.png';
 import './CreatureCard.css';
 
