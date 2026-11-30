@@ -7,9 +7,9 @@ import './CreatureCard.css';
 
 function CreatureCard(props) {
   const creature = useSelector((state) => state.creatureCard[props.Creature]);
-  const idTest = props.Creature.any((letter) => /\d/.test(letter));
+  const idTest = props.Creature?.any((letter) => /\d/.test(letter));
 
-  if (props.Creature) {
+  if (props.Creature && idTest) {
     return (
       <div className="CreatureCard">
         <h4>{creature?.name}</h4>
