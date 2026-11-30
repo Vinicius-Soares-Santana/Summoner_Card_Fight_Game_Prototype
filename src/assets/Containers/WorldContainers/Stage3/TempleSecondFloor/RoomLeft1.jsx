@@ -1,5 +1,5 @@
 import react from 'react';
-import NextSceneButton from '../../../Containers/NextSceneButton';
+import NextSceneButton from '../../../../Containers/NextSceneButton';
 import './RoomLeft1.css';
 
 function RoomLeft1(props){

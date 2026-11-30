@@ -17,7 +17,7 @@ import Maze from './assets/Containers/WorldContainers/Stage1/Maze';
 import Stage1 from './assets/Containers/WorldContainers/Stage1/Stage1';
 import Stage2 from './assets/Containers/WorldContainers/Stage2/Stage2';
 import Stage3 from './assets/Containers/WorldContainers/Stage3/Stage3';
-import RoomLeft1 from './assets/Containers/WorldContainers/Stage2/RoomLeft1';
+import RoomLeft1 from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/RoomLeft1';
 import Stage2Main from './assets/Containers/WorldContainers/Stage2/Stage2Main';
 import ManaChargeChallenge from './assets/Containers/WorldContainers/Stage2/ManaChargeChallenge';
 import ManaChargeChallengeRed from './assets/Containers/WorldContainers/Stage2/ManaChargeChallengeRed';
