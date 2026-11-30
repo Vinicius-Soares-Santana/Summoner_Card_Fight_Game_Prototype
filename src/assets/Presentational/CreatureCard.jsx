@@ -9,7 +9,7 @@ function CreatureCard(props) {
   const creature = useSelector((state) => state.creatureCard[props.Creature]);
   const idTest = Boolean(creature);
 
-  const creatureData = (creature ? creature.split("-")[0] : CardsList[props.Creature]) ?? {};
+  const creatureData = (creature ? props.Creature.split("-")[0] : CardsList[props.Creature]) ?? {};
 
   if (props.Creature && idTest) {
     return (
@@ -19,7 +19,10 @@ function CreatureCard(props) {
             src={getCreatureImage(creature?.name, props.orientation) ?? defaultImage}
             alt={creature?.name ?? ''}
         />
-        <meter className="cardLife" min={0} max={creatureData.cardLife} value={creature?.cardLife} aria-label="HP" />
+        <div className="cardLife" title={`HP: ${Math.ceil(creature?.cardLife)}`} >
+          <p>HP:</p>
+          <meter  min={0} max={creatureData.cardLife} value={creature?.cardLife} aria-label="HP" />
+        </div>
         <p className="cardDefense">{`Defense: ${creature?.cardDefense}`}</p>
         <p className="cardAttack">{`Attack: ${creature?.cardAttack}`}</p>
         <p className="manaCost">{`Mana Cost: ${creature?.manaCost}`}</p>
