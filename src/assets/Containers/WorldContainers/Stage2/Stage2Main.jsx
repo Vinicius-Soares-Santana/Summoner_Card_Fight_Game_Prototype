@@ -27,7 +27,7 @@ function Stage2Main(props){
 
 
   function onClickTest(event){
-    dispatch(playerWorldActions.gainGold(100));
+    dispatch(playerWorldActions.gainGold(300));
     dispatch(upgradeShop(3));
     dispatch(upgradeShop(2));
     dispatch(upgradeShop(1));
