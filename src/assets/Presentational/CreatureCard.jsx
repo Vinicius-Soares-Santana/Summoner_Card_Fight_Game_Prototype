@@ -9,7 +9,7 @@ function CreatureCard(props) {
   const creature = useSelector((state) => state.creatureCard[props.Creature]);
   const idTest = Boolean(creature);
 
-  const creatureData = (creature ? props.Creature.split("-")[0] : CardsList[props.Creature]) ?? {};
+  const creatureData = (creature ? CardsList[props.Creature.split("-")[0]] : CardsList[props.Creature]) ?? {};
 
   if (props.Creature && idTest) {
     return (
