@@ -1,0 +1,71 @@
+import react, { useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { CardsList } from '../../../CardsList';
+import ArenaButton from '../../ArenaButton';
+import NextSceneButton from '../../../Containers/NextSceneButton';
+import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSlice';
+import { worldStateActions } from '../../../../store/WorldSlices/WorldStateSlice';
+import { upgradeShop } from '../../../../World/worldActions';
+
+import DialogManager from '../../DialogManager';
+import ScenePiece from '../ScenePiece';
+import './Stage2Main.css';
+
+
+
+
+function Stage3Main(props){
+  const currentWorldStage = useSelector((state) => state.worldState.currentWorldStage);
+  const currentWorldLevel = useSelector((state) => state.worldState.worldCurrentLevel);
+  const currentShopLevel = useSelector((state) => state.shop.ShopLevel);
+  
+
+  const navigate = useNavigate();
+  const dispatch = useDispatch();
+
+
+  function onClickTest(event){
+    dispatch(playerWorldActions.gainGold(100));
+  }
+  
+
+ 
+
+  useEffect(() => {
+    if(currentWorldStage != 'Stage3Start' && currentWorldLevel < 3){
+      dispatch(worldStateActions.nextStage({StageName:'Stage3Start', StageNumber: 3}));
+      if(currentShopLevel < 3){
+        dispatch(upgradeShop(3));
+        dispatch(playerWorldActions.changeDialog({
+          image: '',
+          title: 'Shop Updated',
+          message: 'The shop was updated with new items.',
+          eventName: '',
+          options: ['Ok'],
+          proceedStep: false,
+        }));
+      }
+    }
+  }, [dispatch]);
+  
+
+  return  <div className='SceneGrid Stage3Main'>
+
+            <ScenePiece at="A5" cols={1} rows={1}>
+              <NextSceneButton destination='west-courtyard' buttonText='' />
+            </ScenePiece>
+
+            <ScenePiece at="F5" cols={1} rows={1}>
+              <button onClick={onClickTest}>Test</button>
+            </ScenePiece>
+            
+
+            <ScenePiece at="G12" cols={1} rows={1}>
+              <NextSceneButton destination='/game/stage1/templecorridor' buttonText='Temple Entrance' />
+            </ScenePiece>
+            
+          </div>
+}
+
+export default Stage3Main;

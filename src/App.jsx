@@ -25,6 +25,7 @@ import ManaChargeChallengeGray from './assets/Containers/WorldContainers/Stage2/
 import ManaChargeChallengePurple from './assets/Containers/WorldContainers/Stage2/ManaChargeChallengePurple';
 import BossGate from './assets/Containers/WorldContainers/Stage2/BossGate';
 import { templeRoutes } from './assets/Containers/WorldContainers/Stage2/Temple/templeRoutes';
+import Stage3Main from './assets/Containers/WorldContainers/Stage3/Stage3Main';
 import SelectCreaturesScreen from './assets/Containers/SelectCreaturesScreen';
 import Shop from './assets/Containers/Shop';
 import PlayerUDI from './assets/Containers/PlayerUDI';
@@ -58,7 +59,8 @@ const router = createBrowserRouter(
         </Route>
 
         <Route path="stage3" element={<Stage3 />} >
-          
+          <Route index element={<Stage3Main />} />
+        
         </Route>
 
       </Route>
