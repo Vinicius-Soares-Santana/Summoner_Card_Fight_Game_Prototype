@@ -1,0 +1,179 @@
+/* ManaChargeChallenge.css */
+
+.ManaChargeChallenge {
+    --mana: #9bdcff;
+    --glow: color-mix(in srgb, var(--mana) 28%, transparent);
+    --border: #655443;
+
+    box-sizing: border-box;
+    width: min(740px, calc(100% - 1.5rem));
+    margin: 1rem auto 9rem;
+    padding: clamp(0.75rem, 3vw, 1.5rem);
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+
+    color: #f5eadb;
+    border: 1px solid var(--border);
+    border-radius: 0.6rem;
+    background:
+        linear-gradient(#1b1513d9, #110f13ed),
+        #181311 url('../../../Images/Arena/ArenaBackground.png') center / cover;
+    box-shadow: 0 0.75rem 2rem #0006;
+}
+
+.ManaChargeChallenge.red {
+    --mana: #ffa392;
+}
+
+.ManaChargeChallenge.gray {
+    --mana: #d8e0ea;
+    grid-template-columns: 1fr;
+}
+
+.ManaChargeChallenge.purple {
+    --mana: #ddafff;
+}
+
+.ManaChargeChallenge > :not(.PlatformOne, .PlatformTwo) {
+    grid-column: 1 / -1;
+}
+
+.ManaChargeChallenge > h2 {
+    margin: 0;
+    color: inherit;
+    font-family: Georgia, serif;
+}
+
+.ManaChargeChallenge > [role="status"] {
+    color: var(--mana);
+    font-size: 0.85rem;
+}
+
+/* Os altares acendem enquanto houver pedras neles. */
+.ManaChargeChallenge :is(.PlatformOne, .PlatformTwo) {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: end;
+    justify-content: center;
+    gap: 0.4rem;
+
+    min-height: 6rem;
+    padding: 0.65rem;
+    border: 1px solid var(--border);
+    border-bottom: 4px solid #47372c;
+    border-radius: 0.4rem;
+    background: linear-gradient(#38302a, #221b19);
+}
+
+.ManaChargeChallenge :is(.PlatformOne, .PlatformTwo):has(> h3) {
+    border-color: var(--mana);
+    box-shadow: inset 0 0 1.4rem var(--glow);
+}
+
+.ManaChargeChallenge :is(.PlatformOne, .PlatformTwo) > h3 {
+    display: grid;
+    place-items: center;
+    min-width: 1.75rem;
+    min-height: 1.75rem;
+    margin: 0;
+    border: 1px solid var(--glow);
+    border-radius: 0.3rem;
+    color: var(--mana);
+    background: #1b171e;
+    font-size: 0.85rem;
+}
+
+.ManaChargeChallenge :is(.PlatformOne, .PlatformTwo) > button {
+    width: 100%;
+}
+
+.ManaChargeChallenge :is(.PlayerOptions, .Score) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+}
+
+.ManaChargeChallenge button {
+    min-height: 2.5rem;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 0.35rem;
+    color: inherit;
+    background: #2d2521;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.ManaChargeChallenge .valueButton {
+    min-width: 2.5rem;
+    font-weight: 700;
+}
+
+.ManaChargeChallenge button:enabled:hover {
+    border-color: var(--mana);
+}
+
+.ManaChargeChallenge button:focus-visible {
+    outline: 2px solid var(--mana);
+    outline-offset: 2px;
+}
+
+.ManaChargeChallenge .valueButton[aria-pressed="true"] {
+    border-color: var(--mana);
+    color: #171217;
+    background: var(--mana);
+    box-shadow: 0 0 0.7rem var(--glow);
+}
+
+.ManaChargeChallenge button:disabled {
+    opacity: 0.55;
+    cursor: default;
+}
+
+/* A carga das runas usa a cor do desafio. */
+.ManaChargeChallenge .Score {
+    padding-top: 0.7rem;
+    border-top: 1px solid var(--border);
+}
+
+.ManaChargeChallenge .Score > h3 {
+    margin: 0;
+    font-size: 0.85rem;
+}
+
+.ManaChargeChallenge:not(.blue) .Score > h3 {
+    width: 100%;
+}
+
+.ManaChargeChallenge .Score > p,
+.ManaChargeChallenge.blue .Score > h3 {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--glow);
+    border-radius: 0.35rem;
+    color: var(--mana);
+    background: #211b23;
+    font-size: 0.85rem;
+}
+
+/* O contador do jogador tem cor própria. */
+.ManaChargeChallenge .Score > p:first-of-type,
+.ManaChargeChallenge.blue .Score > h3:first-child {
+    border-color: #8b649e;
+    color: #f0d2ff;
+    background: #33243d;
+}
+
+.ManaChargeChallenge > .nextSceneButton {
+    display: inline-flex;
+    justify-self: center;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.ManaChargeChallenge > .nextSceneButton > img {
+    height: 1rem;
+}
