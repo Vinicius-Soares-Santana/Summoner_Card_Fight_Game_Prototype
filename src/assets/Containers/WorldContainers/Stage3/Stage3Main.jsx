@@ -10,7 +10,7 @@ import { upgradeShop } from '../../../../World/worldActions';
 
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
-import './Stage2Main.css';
+import './Stage3Main.css';
 
 
 
