@@ -6,16 +6,34 @@ import { creatureCardActions } from '../../store/CreatureCardSlice';
 import { TurnActions } from '../../store/TurnSlice';
 import { playerActions } from '../../store/PlayerSlice';
 import { CardsList } from '../CardsList';
+import { EffectsList } from '../EffectsList';
 import { canHumanControl } from '../../Battle/battleRules';
 import { playAction } from '../../Battle/battleActions';
 import { getRuneImage } from '../RuneImages';
+import CreatureCard from '../Presentational/CreatureCard';
 import './SummonRelic.css';
+
+function getCardEffectDescription(card, allCards = CardsList, allEffects = EffectsList){
+  if(card === null) return {}; 
+  const creatureData = allCards[card];
+  let effectDataStart;
+  let effectDataEnd;
+  creatureData ? effectDataStart = allEffects[creatureData.cardEffectStart.effect] : effectDataStart = '';
+  creatureData ? effectDataEnd = allEffects[creatureData.cardEffectEnd.effect] : effectDataStart = '';
+  let effectStartDesc;
+  let effectEndDesc;
+  effectDataStart != '' ? effectStartDesc = effectDataStart?.description : effectStartDesc = '';
+  effectDataEnd != '' ? effectEndDesc = effectDataEnd?.description : effectEndDesc = '';
+  return {effectStartDesc, effectEndDesc};
+}
 
 function SummonRelic(props) {
   const dispatch = useDispatch();
   const [showCreaturesSummon, setShowCreaturesSummon] = useState(false);
   const [creatureName, setCreatureName] = useState('');
   const [manaAmount, setManaAmount] = useState(0);
+  const [showCreaturePreview, setShowCreaturePreview] = useState(false);
+  const [creatureToPreview, setCreatureToPreview] = useState(null);
   const health = useSelector((state) => state.player[props.playerId].health);
   const mana = useSelector((state) => state.player[props.playerId].mana);
   const playerTier = useSelector((state) => state.player[props.playerId].manaTier);
@@ -53,6 +71,20 @@ function SummonRelic(props) {
   if(canControl){
     return (
       <div className={`SummonRelic ${props.handToShow} ${creatureName}`}>
+        {
+          showCreaturePreview && 
+            <div  className="CreaturePreview" >
+
+              <CreatureCard Creature={creatureToPreview} />
+              
+              <h6>Placement Effect</h6>
+              <p>{getCardEffectDescription(creatureToPreview)?.effectStartDesc}</p>
+
+              <h6>Death Effect</h6>
+              <p>{getCardEffectDescription(creatureToPreview)?.effectEndDesc}</p>
+
+            </div>
+        }
         <h2>{`${props.handToShow}`}</h2>
 
         {!showCreaturesSummon && runeImage && (
@@ -86,6 +118,14 @@ function SummonRelic(props) {
                                           setCreatureName(creatureNameMap)
                                           setShowCreaturesSummon(false)
                                         }} 
+                                        onMouseEnter={()=>{
+                                          setCreatureToPreview(creatureNameMap)
+                                          setShowCreaturePreview(true)
+                                        }}
+                                        onMouseLeave={()=>{
+                                          setShowCreaturePreview(false)
+                                          setCreatureToPreview(null)
+                                        }}
                                       >
                                   {creatureNameMap}
                                 </button>
