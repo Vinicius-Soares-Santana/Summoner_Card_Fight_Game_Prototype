@@ -5,6 +5,7 @@ import { worldStateActions } from '../../store/WorldSlices/WorldStateSlice';
 import { playerWorldActions } from '../../store/WorldSlices/PlayerWorldSlice';
 import SelectCreaturesButton from '../Presentational/SelectCreaturesButton';
 import summonerIdle from '../Images/WorldStatsBar/Summoner_Idle.gif';
+import SummonerCeremonialIdle from '../Images/WorldStatsBar/Summoner_Ceremonial_Idle.gif';
 import './PlayerUDI.css';
 
 function PlayerUDI(props){
@@ -19,6 +20,9 @@ function PlayerUDI(props){
             break;
         case 'normal':
             playerLookIdle = summonerIdle;
+            break;
+        case 'ceremonial':
+            playerLookIdle = SummonerCeremonialIdle;
             break;
     }
 
