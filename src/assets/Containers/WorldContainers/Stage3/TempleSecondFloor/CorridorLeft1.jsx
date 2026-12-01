@@ -6,7 +6,7 @@ function CorridorLeft1(props){
     
 
     return (
-        <div className="CorridorLeft1">
+        <div className="SceneGrid CorridorLeft1">
 
         </div>
     )
