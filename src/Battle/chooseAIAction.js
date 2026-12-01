@@ -50,6 +50,7 @@ function scoreAction(state, playerId, action, enemy, profile) {
       if (c.name === 'Paladin' && neighbor.cardDefense < 3) score += 12;
       if (c.name === 'Fairy' && neighbor.status === 'normal') score += 8;
       if (c.name === 'Traitor' && neighbor.status == 'normal') score -= 10;
+      if (c.name === 'Traitor' && neighbor.group.includes('DeathValue')) score += 5
       if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue')) score += 20;
       if (c.name === 'Traitor' && neighbor.cardHealth < Math.min(neighbor.cardHealth/4, 5) ) score += 20;
     }
