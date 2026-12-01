@@ -61,7 +61,18 @@ function Stage3Main(props){
             </ScenePiece>
 
             <ScenePiece at="I10" cols={2} rows={3} >
-              <RandomEncounterManager />
+              <RandomEncounterManager listOfGuards={
+                [
+                  'royalCrossbowGuard',
+                  'royalTitheGuard',
+                  'royalShieldGuard',
+                  'royalMirrorGuard',
+                  'royalCryptGuard',
+                  'royalVenomGuard',
+                  'royalExecutioner',
+                  'royalManaInquisitor',
+                ]
+              } />
             </ScenePiece>
             
 

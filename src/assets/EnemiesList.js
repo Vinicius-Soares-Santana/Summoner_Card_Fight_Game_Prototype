@@ -205,6 +205,129 @@ export const EnemiesList = {
     team: { tier1: ['Traitor', 'Paladin', 'Fluffy', 'Goblin'], tier2: ['Troll', 'Fairy', 'Gashadokuro'], tier3: [] },
     goldLoot: 35, itemLoot: ['Elixir'],
   },
+
+
+  
+
+  royalCrossbowGuard: {
+    id: 'royalCrossbowGuard',
+    name: 'Royal Crossbow Guard',
+    health: 100,
+    difficulty: 'normal',
+    preferredGroups: ['Aggressive', 'Positioning'],
+    team: {
+      tier1: ['Archer', 'Gnome', 'BabyDragon', 'Minion'],
+      tier2: ['Dragon', 'Fairy'],
+      tier3: ['DragonKing'],
+    },
+    goldLoot: 22,
+    itemLoot: [],
+  },
+
+  royalTitheGuard: {
+    id: 'royalTitheGuard',
+    name: 'Royal Tithe Guard',
+    health: 110,
+    difficulty: 'normal',
+    preferredGroups: ['ManaEngine', 'ResourceDisruption', 'Positioning'],
+    team: {
+      tier1: ['Raider', 'Gnome', 'Goblin', 'Slime'],
+      tier2: ['Fairy'],
+      tier3: ['DragonKing'],
+    },
+    goldLoot: 24,
+    itemLoot: [],
+  },
+
+  royalShieldGuard: {
+    id: 'royalShieldGuard',
+    name: 'Royal Shield Guard',
+    health: 120,
+    difficulty: 'normal',
+    preferredGroups: ['Fortress', 'Sustain', 'Positioning'],
+    team: {
+      tier1: ['Archer', 'Gnome', 'Paladin', 'Goblin'],
+      tier2: ['Fairy', 'Troll'],
+      tier3: ['SoulEater'],
+    },
+    goldLoot: 26,
+    itemLoot: [],
+  },
+
+  royalMirrorGuard: {
+    id: 'royalMirrorGuard',
+    name: 'Royal Mirror Guard',
+    health: 130,
+    difficulty: 'hard',
+    preferredGroups: ['Control', 'Positioning', 'Adaptive'],
+    team: {
+      tier1: ['Archer', 'Raider', 'Gnome', 'Mimic'],
+      tier2: ['Basilisk', 'Dragon'],
+      tier3: ['DragonKing'],
+    },
+    goldLoot: 28,
+    itemLoot: [],
+  },
+
+  royalCryptGuard: {
+    id: 'royalCryptGuard',
+    name: 'Royal Crypt Guard',
+    health: 140,
+    difficulty: 'hard',
+    preferredGroups: ['Graveyard', 'DeathValue', 'Scaling'],
+    team: {
+      tier1: ['Raider', 'Gnome', 'Lich', 'Slime'],
+      tier2: ['Gashadokuro', 'Fairy'],
+      tier3: ['DragonKing'],
+    },
+    goldLoot: 30,
+    itemLoot: [],
+  },
+
+  royalVenomGuard: {
+    id: 'royalVenomGuard',
+    name: 'Royal Venom Guard',
+    health: 150,
+    difficulty: 'hard',
+    preferredGroups: ['Aggressive', 'Fortress'],
+    team: {
+      tier1: ['Archer', 'Gnome', 'Goblin', 'Minion'],
+      tier2: ['Amphisbaena', 'Troll'],
+      tier3: ['SoulEater'],
+    },
+    goldLoot: 32,
+    itemLoot: [],
+  },
+
+  royalExecutioner: {
+    id: 'royalExecutioner',
+    name: 'Royal Executioner',
+    health: 160,
+    difficulty: 'hard',
+    preferredGroups: ['Aggressive', 'Positioning'],
+    team: {
+      tier1: ['Archer', 'Raider', 'Gnome', 'Minion'],
+      tier2: ['Crawler', 'AncientDragon'],
+      tier3: ['DragonKing'],
+    },
+    goldLoot: 36,
+    itemLoot: [],
+  },
+
+  royalManaInquisitor: {
+    id: 'royalManaInquisitor',
+    name: 'Royal Mana Inquisitor',
+    health: 170,
+    difficulty: 'hard',
+    preferredGroups: ['ResourceDisruption', 'Control'],
+    team: {
+      tier1: ['Raider', 'Gnome', 'Mimic'],
+      tier2: ['Parasite'],
+      tier3: ['DragonKing', 'SoulEater'],
+    },
+    goldLoot: 40,
+    itemLoot: [],
+  },
   
 
 
