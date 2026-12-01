@@ -12,9 +12,11 @@ function scoreAction(state, playerId, action, enemy, profile) {
   const myTable = state.table[sideOf(playerId)];
   const myHand = state.hand[handOf(playerId)];
   if (action.type === 'PASS') return 0;
-  if(action.type === 'CHARGE') return action.amount * 0.5 + 2;
   if(action.type === 'CHARGE' && !myTable.some((spaceValue) => spaceValue !== null) 
       && !myHand.some((spaceValue) => spaceValue !== null)) return action.amount * 10 + (100 - action.amount) * 10;
+    
+  if(action.type === 'CHARGE') return action.amount * 0.5 + 2;
+  
 
   if (action.type === 'SUMMON') {
     const c = CardsList[action.name];
