@@ -16,10 +16,10 @@ function CeremonialPreparingRoom(props){
     const dispatch = useDispatch();
 
     function handleClickWardrobe(currentVisual){
-        if(currentVisual = 'normal'){
+        if(currentVisual === 'normal'){
             dispatch(playerWorldActions.changeAppearence('ceremonial'));
             console.log(`Current Appearance: ${PlayerCurrentApperance}`)
-        } else if (currentVisual = 'ceremonial') {
+        } else if (currentVisual === 'ceremonial') {
             dispatch(playerWorldActions.changeAppearence('normal'));
             console.log(`Current Appearance: ${PlayerCurrentApperance}`)
         }
