@@ -207,7 +207,7 @@ export const EnemiesList = {
   },
 
 
-  
+
 
   royalCrossbowGuard: {
     id: 'royalCrossbowGuard',
@@ -339,8 +339,29 @@ export const EnemiesList = {
     difficulty: 'nightmare',
     preferredGroups: ['Graveyard', 'ManaEngine', 'Aggressive'],
     team: {
-      tier1: ['Gnome', 'Archer', 'Lich', 'Raider'],
-      tier2: ['Basilisk', 'Troll', 'Gashadokuro'],
+      tier1: [  'Slime',
+                'Fluffy',
+                'Minion',
+                'Raider',
+                'Goblin',
+                'Archer',
+                'Lich',
+                'Traitor',
+                'Paladin',
+                'Gnome',
+                'BabyDragon',
+                'Mimic',
+              ],
+      tier2: ['Dragon',
+              'Troll',
+              'Parasite',
+              'Basilisk',
+              'Fairy',
+              'Amphisbaena',
+              'Gashadokuro',
+              'Crawler',
+              'AncientDragon',
+            ],
       tier3: ['SoulEater', 'DragonKing', 'Hydra', 'HolyKnight', 'Fenrir', 'KingOfSpades'],
     },
     goldLoot: 200,
