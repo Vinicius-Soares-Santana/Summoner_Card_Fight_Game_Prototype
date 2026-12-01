@@ -18,10 +18,8 @@ function CeremonialPreparingRoom(props){
     function handleClickWardrobe(currentVisual){
         if(currentVisual === 'normal'){
             dispatch(playerWorldActions.changeAppearence('ceremonial'));
-            console.log(`Current Appearance: ${PlayerCurrentApperance}`)
         } else if (currentVisual === 'ceremonial') {
             dispatch(playerWorldActions.changeAppearence('normal'));
-            console.log(`Current Appearance: ${PlayerCurrentApperance}`)
         }
     }
 
