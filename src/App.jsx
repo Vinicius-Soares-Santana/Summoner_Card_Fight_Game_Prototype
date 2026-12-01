@@ -17,7 +17,7 @@ import Maze from './assets/Containers/WorldContainers/Stage1/Maze';
 import Stage1 from './assets/Containers/WorldContainers/Stage1/Stage1';
 import Stage2 from './assets/Containers/WorldContainers/Stage2/Stage2';
 import Stage3 from './assets/Containers/WorldContainers/Stage3/Stage3';
-import RoomLeft1 from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/RoomLeft1';
+import CorridorLeft1 from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/CorridorLeft1';
 import Stage2Main from './assets/Containers/WorldContainers/Stage2/Stage2Main';
 import ManaChargeChallenge from './assets/Containers/WorldContainers/Stage2/ManaChargeChallenge';
 import ManaChargeChallengeRed from './assets/Containers/WorldContainers/Stage2/ManaChargeChallengeRed';
@@ -50,7 +50,6 @@ const router = createBrowserRouter(
         <Route path="stage2" element={<Stage2 />} >
           <Route index element={<Stage2Main />} />
           {templeRoutes}
-          <Route path="roomleft1" element={<RoomLeft1 />} />
           <Route path="manachallenge" element={<ManaChargeChallenge />} />
           <Route path="manachallengered" element={<ManaChargeChallengeRed />} />
           <Route path="manachallengegray" element={<ManaChargeChallengeGray />} />
@@ -60,7 +59,7 @@ const router = createBrowserRouter(
 
         <Route path="stage3" element={<Stage3 />} >
           <Route index element={<Stage3Main />} />
-        
+          <Route path="corridorleft1" element={<CorridorLeft1 />}/>
         </Route>
 
       </Route>
