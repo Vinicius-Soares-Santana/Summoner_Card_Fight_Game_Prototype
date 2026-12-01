@@ -18,6 +18,7 @@ import Stage1 from './assets/Containers/WorldContainers/Stage1/Stage1';
 import Stage2 from './assets/Containers/WorldContainers/Stage2/Stage2';
 import Stage3 from './assets/Containers/WorldContainers/Stage3/Stage3';
 import CorridorLeft1 from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/CorridorLeft1';
+import CeremonialPreparingRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/CeremonialPreparingRoom';
 import Stage2Main from './assets/Containers/WorldContainers/Stage2/Stage2Main';
 import ManaChargeChallenge from './assets/Containers/WorldContainers/Stage2/ManaChargeChallenge';
 import ManaChargeChallengeRed from './assets/Containers/WorldContainers/Stage2/ManaChargeChallengeRed';
@@ -60,6 +61,7 @@ const router = createBrowserRouter(
         <Route path="stage3" element={<Stage3 />} >
           <Route index element={<Stage3Main />} />
           <Route path="corridorleft1" element={<CorridorLeft1 />}/>
+          <Route path="ceremonialpreparingroom" element={<CeremonialPreparingRoom />}/>
         </Route>
 
       </Route>
