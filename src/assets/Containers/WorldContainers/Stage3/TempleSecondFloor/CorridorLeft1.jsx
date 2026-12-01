@@ -1,15 +1,15 @@
 import react from 'react';
 import NextSceneButton from '../../../../Containers/NextSceneButton';
-import './RoomLeft1.css';
+import './CorridorLeft1.css';
 
-function RoomLeft1(props){
+function CorridorLeft1(props){
     
 
     return (
-        <div className="RoomLeft1">
+        <div className="CorridorLeft1">
 
         </div>
     )
 }
 
-export default RoomLeft1;
+export default CorridorLeft1;
