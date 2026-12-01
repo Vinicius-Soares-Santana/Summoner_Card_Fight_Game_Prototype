@@ -11,6 +11,7 @@ import { upgradeShop } from '../../../../../World/worldActions';
 import './CeremonialPreparingRoom.css';
 
 function CeremonialPreparingRoom(props){
+    
     return (
         <div className="CeremonialPreparingRoom">
 

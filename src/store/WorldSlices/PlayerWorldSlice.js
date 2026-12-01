@@ -3,6 +3,7 @@ import { createSlice } from '@reduxjs/toolkit'
 const initialState = {Health: 50,
                       MaxHealth: 70,
                       Gold: 0,
+                      Appearance: 'normal',
                       Items: [],
                       availableCreatures: ['BabyDragon', 'Fluffy', 'Slime'],
                       selectedCreatures:{tier1:[], tier2:[], tier3:[]},
@@ -143,6 +144,9 @@ const PlayerWorldSlice = createSlice({
     },
     setMazeFacingWorld: (state, action) => {
       state.MazePosition.facing = action.payload;
+    },
+    changeAppearence: (state, action) => {
+      state.Appearance = action.payload;
     },
   },
 });

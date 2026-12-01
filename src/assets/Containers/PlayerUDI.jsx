@@ -12,6 +12,16 @@ function PlayerUDI(props){
     const messageBoxInfo = playerInfo.dialogScreen;
     const dispatch = useDispatch();
 
+    let playerLookIdle;
+
+    switch(playerInfo?.Appearance){
+        case '':
+            break;
+        case 'normal':
+            playerLookIdle = summonerIdle;
+            break;
+    }
+
     function showOptionsButtons(eventName, options, nextStatus, proceedStepChoice, newBranchToAdd = null){
         if(options != '' && options != null){
             return options.map((optionAvailable) => (
@@ -53,7 +63,7 @@ function PlayerUDI(props){
         <div className="PlayerUDILayer">
             <Outlet />
             <div className="PlayerUDIBar" >
-                <img src={summonerIdle} alt="PlayerImage" />
+                <img src={playerLookIdle} alt="PlayerImage" />
                 <div id="UDIBasicStats">
                     <h4 id="UDIHealth">HP: {playerInfo.Health}</h4>
                     <h4 id="UDIGold">Gold: {playerInfo.Gold}</h4>
