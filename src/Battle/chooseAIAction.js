@@ -13,8 +13,8 @@ function scoreAction(state, playerId, action, enemy, profile) {
   const myHand = state.hand[handOf(playerId)];
   if (action.type === 'PASS') return 0;
   if(action.type === 'CHARGE' && !myTable.some((spaceValue) => spaceValue !== null) 
-      && !myHand.some((spaceValue) => spaceValue !== null)) return action.amount * 10 + (100 - action.amount) * 10;
-    
+      && !myHand.some((spaceValue) => spaceValue !== null)) return action.amount * 10 + (enemy.health - action.amount) * 10;
+
   if(action.type === 'CHARGE') return action.amount * 0.5 + 2;
   
 
@@ -26,6 +26,7 @@ function scoreAction(state, playerId, action, enemy, profile) {
     if (c.name === 'Goblin') score += allies.filter((a) => a?.name === 'Goblin').length * 8;
     if (c.name === 'Paladin') score += allies.filter((a) => a && a.cardDefense < 3).length * 5;
     if (c.name === 'Fairy') score += allies.filter((a) => a?.status === 'normal').length * 3;
+    if (c.name === 'Traitor') score += allies.filter((a) => a?.cardHealth < a?.cardHealth/5).length * 3;
     if (c.name === 'KingOfSpades') {
       score += (mine.health + mine.mana - c.manaCost) / 2;
       if (enemies.some((e) => e && e.cardAttack / c.cardDefense >= c.cardLife)) score -= 35;
@@ -49,6 +50,8 @@ function scoreAction(state, playerId, action, enemy, profile) {
       if (c.name === 'Paladin' && neighbor.cardDefense < 3) score += 12;
       if (c.name === 'Fairy' && neighbor.status === 'normal') score += 8;
       if (c.name === 'Traitor' && neighbor.status == 'normal') score -= 10;
+      if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue')) score += 20;
+      if (c.name === 'Traitor' && neighbor.cardHealth < Math.min(neighbor.cardHealth/4, 5) ) score += 20;
     }
     if (front) {
       score += Math.min(c.cardAttack / front.cardDefense, front.cardLife);
