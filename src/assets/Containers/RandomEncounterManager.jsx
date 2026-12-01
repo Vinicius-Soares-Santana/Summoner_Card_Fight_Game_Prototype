@@ -17,6 +17,7 @@ function RandomEncounterManager(props){
     const currentWorldStage = useSelector((state) => state.worldState.currentWorldStage);
     const currentWorldLevel = useSelector((state) => state.worldState.worldCurrentLevel);
     const PlayerCurrentApperance = useSelector((state) => state.playerWorld.Appearance);
+    
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
