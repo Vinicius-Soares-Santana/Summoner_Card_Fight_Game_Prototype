@@ -47,7 +47,11 @@ function RandomEncounterManager(props){
         'templeSoulJailer',
         'templeRoyalCollector',]
 
-    const selectedGuard = listOfGuards[(Math.floor(Math.random()*listOfGuards.length))]
+
+    const enemiesToUse = props.listOfEnemies ?? listOfGuards;
+
+
+    const selectedGuard = enemiesToUse[(Math.floor(Math.random()*enemiesToUse.length))]
 
     const guardImgLink = RandomGuardImages[`./Images/Runes/${selectedGuard}.png`] ?? '';
 

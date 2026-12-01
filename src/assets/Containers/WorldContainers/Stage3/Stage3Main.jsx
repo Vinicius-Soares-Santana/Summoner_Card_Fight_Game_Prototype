@@ -59,6 +59,10 @@ function Stage3Main(props){
             <ScenePiece at="F5" cols={1} rows={1}>
               <button onClick={onClickTest}>Test</button>
             </ScenePiece>
+
+            <ScenePiece at="I10" cols={2} rows={3} >
+              <RandomEncounterManager />
+            </ScenePiece>
             
 
             <ScenePiece at="G12" cols={1} rows={1}>
