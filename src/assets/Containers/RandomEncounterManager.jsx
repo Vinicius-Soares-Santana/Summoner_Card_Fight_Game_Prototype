@@ -16,6 +16,7 @@ function RandomEncounterManager(props){
 
     const currentWorldStage = useSelector((state) => state.worldState.currentWorldStage);
     const currentWorldLevel = useSelector((state) => state.worldState.worldCurrentLevel);
+    const PlayerCurrentApperance = useSelector((state) => state.playerWorld.Appearance);
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
@@ -50,7 +51,7 @@ function RandomEncounterManager(props){
     const guardImgLink = RandomGuardImages[`./Images/Runes/${selectedGuard}.png`] ?? '';
 
     useEffect(() => {
-        if(randonEncounterSetter < ChanceAjuster && currentWorldStage == 'Stage2Start' && ArenaStatus == 'idle'){
+        if(randonEncounterSetter < ChanceAjuster && PlayerCurrentApperance !== 'ceremonial' && ArenaStatus == 'idle'){
 
             dispatch(playerWorldActions.changeDialog({
                 image: '',
