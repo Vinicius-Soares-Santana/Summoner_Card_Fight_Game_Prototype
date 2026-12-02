@@ -54,8 +54,8 @@ function scoreAction(state, playerId, action, enemy, profile) {
             c.name === 'Traitor' && neighbor.group.includes('DeathValue') && left == null) score += 5
       if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue') && left?.name == c.name ||
             c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue') && left == null) score += 20;
-      if (c.name === 'Traitor' && neighbor.cardHealth < Math.min(neighbor.cardHealth/4, 5) && left?.name == c.name ||
-            c.name === 'Traitor' && neighbor.cardHealth < Math.min(neighbor.cardHealth/4, 5) && left == null) score += 20;
+      if (c.name === 'Traitor' && neighbor.cardLife < Math.min(neighbor.cardLife/4, 5) && left?.name == c.name ||
+            c.name === 'Traitor' && neighbor.cardLife < Math.min(neighbor.cardLife/4, 5) && left == null) score += 20;
     }
     if (front) {
       score += Math.min(c.cardAttack / front.cardDefense, front.cardLife);
@@ -145,7 +145,7 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
       scoresList.push(score);
       bestActionsList.push(action);
     }
-    const cuttingLimit = scoresList.reduce((total, num) => total + num, 0)/(scoresList.length > 0 ? scoresList.length : 1);
+    const cuttingLimit =Math.max(scoresList.reduce((total, num) => total + num, 0)/(scoresList.length > 0 ? scoresList.length : 1), 0);
     bestActionsList = bestActionsList.filter((actionOnList) => scoreAction(state, playerId, actionOnList, enemy, profile) >= cuttingLimit ||  scoreAction(state, playerId, actionOnList, enemy, profile) == 0)
     if(bestActionsList.length > 0){
       for (const action of bestActionsList){
