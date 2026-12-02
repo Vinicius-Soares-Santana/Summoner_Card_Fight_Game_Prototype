@@ -8,6 +8,7 @@ import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSli
 import { worldStateActions } from '../../../../store/WorldSlices/WorldStateSlice';
 import { upgradeShop } from '../../../../World/worldActions';
 
+import RandomEncounterManager from '../../RandomEncounterManager';
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
 import './Stage3Main.css';
