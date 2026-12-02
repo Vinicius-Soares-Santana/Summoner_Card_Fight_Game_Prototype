@@ -34,6 +34,10 @@ function CeremonialPreparingRoom(props){
               <NextSceneButton destination='/game/stage3/corridorleft1' buttonText='Corridor Left' />
             </ScenePiece>
 
+            <ScenePiece at="G1" cols={1} rows={1}>
+              <NextSceneButton destination='/game/stage3/vizierroom' buttonText='Vizir Room' />
+            </ScenePiece>
+
         </div>
     )
 }
