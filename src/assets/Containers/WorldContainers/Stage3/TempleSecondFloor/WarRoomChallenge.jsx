@@ -2,29 +2,59 @@ import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function WarRoomChallenge(props){
+    const [board, setBoard] =  useState({5: [null, null, null, null, null],
+                                        4: [null, null, null, null, null],
+                                        3: [null, null, null, null, null],
+                                        2: [null, null, null, null, null],
+                                        1: [null, null, null, null, null],})
     const [boardCordinates, setBoardCordinates] = useState(null);
+    const [chosenOption, setChosenoption] = useState(null);
+    const [turn, setTurn] = useState('player');
+    const sizeOptions = [1, 5, 9];
 
-    const board =  {1: [null, null, null, null, null],
-                    2: [null, null, null, null, null],
-                    3: [null, null, null, null, null],
-                    4: [null, null, null, null, null],
-                    5: [null, null, null, null, null],}
+    
     
 
     function handleClickBoard(coordinates){
-        setBoardCordinates(coordinates)
+        setBoardCordinates(coordinates);
+    }
+
+    function handleClickOption(Op){
+        setChosenoption(Op);
+    }
+
+    function validatePlay(Coordinates, numberChosen, currentBoard){
+        const {cdX, cdY} = Coordinates;
+        const coordinatesToVerify = [   {x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
+                                        {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1}, {x: cdX + 1, y:cdY +1}, 
+                                        {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, {x: cdX - 1, y:cdY + 1}, ]
+
+        let playValid = true;
+
+        for (const i=0; i<numberChosen; i++){
+            const currentC = coordinatesToVerify[i]
+            const placeValue = currentBoard[currentC.y][currentC.x] ?? null
+        }
+
     }
 
     return (
         <div className="WarRoomChallenge">
 
-            {
-                Object.keys(board).map(
-                    (y) => board[y].map(
-                        (x, indexX) => <button className="boardPiece" key={`${y}-${indexX}`} onClick={() => handleClickBoard({x, y})}>{x ? x : " "}</button>
+            <div className="BoardDiv">
+                {
+                    Object.keys(board).map(
+                        (y) => board[y].map(
+                            (x, indexX) => <button className="boardPiece" key={`${y}-${indexX}`} onClick={() => handleClickBoard({x, y})}></button>
+                        )
                     )
-                )
-            }
+                }
+            </div>
+            
+            <div className="OptionsDiv">
+                {sizeOptions.map((option) => <button className="OptionButton" key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
+            </div>
+
 
         </div>
     )
