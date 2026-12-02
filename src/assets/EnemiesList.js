@@ -337,7 +337,7 @@ export const EnemiesList = {
     difficulty: 'hard',
     preferredGroups: ['Graveyard', 'DeathValue'],
     team: {
-      tier1: ['Crawler', 'Raider', 'Lich', 'Fluffy'],
+      tier1: ['Traitor', 'Raider', 'Lich', 'Fluffy'],
       tier2: ['Crawler', 'AncientDragon', 'Gashadokuro'],
       tier3: ['DragonKing', 'SoulEater'],
     },
