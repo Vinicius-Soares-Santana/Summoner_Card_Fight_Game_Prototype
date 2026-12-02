@@ -26,7 +26,7 @@ function CeremonialPreparingRoom(props){
     return (
         <div className="SceneGrid CeremonialPreparingRoom">
 
-            <ScenePiece at="F5" cols={1} rows={1}>
+            <ScenePiece at="F10" cols={1} rows={1}>
               <button onClick={() => handleClickWardrobe(PlayerCurrentApperance)}>Wardrobe</button>
             </ScenePiece>
 
