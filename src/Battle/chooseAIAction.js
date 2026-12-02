@@ -145,7 +145,7 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
       bestActionsList.push(action);
     }
     const cuttingLimit = scoresList.reduce((total, num) => total + num, 0)/(scoresList.length > 0 ? scoresList.length : 1);
-    bestActionsList = bestActionsList.filter((action) => action.score >= cuttingLimit ||  action.score == 0)
+    bestActionsList = bestActionsList.filter((actionOnList) => scoreAction(state, playerId, actionOnList, enemy, profile) >= cuttingLimit ||  scoreAction(state, playerId, actionOnList, enemy, profile) == 0)
     if(bestActionsList.length > 0){
       for (const action of bestActionsList){
         let numOfCopies = 2 + Math.max(score/10, 4);
