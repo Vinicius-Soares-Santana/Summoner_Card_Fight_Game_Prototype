@@ -150,7 +150,7 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
     if(bestActionsList.length > 0){
       for (const action of bestActionsList){
         let actionScore = scoreAction(state, playerId, action, enemy, profile)
-        let numOfCopies = actionScore == 0 ? 1 : 2 + Math.max(actionScore/10, 4);
+        let numOfCopies = actionScore == 0 ? 1 : 2 + Math.max(Math.ceil(actionScore/5), 4);
         for (let cop=0; cop < numOfCopies; cop++){
           finalDecisionList.push(action);
         }
