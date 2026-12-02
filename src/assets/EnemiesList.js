@@ -351,7 +351,7 @@ export const EnemiesList = {
   King: {
     id: 'King',
     name: 'King',
-    health: 250,
+    health: 400,
     difficulty: 'nightmare',
     preferredGroups: ['Graveyard', 'ManaEngine', 'Aggressive'],
     team: {
