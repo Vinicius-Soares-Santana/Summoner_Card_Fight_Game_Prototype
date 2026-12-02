@@ -27,6 +27,10 @@ import ManaChargeChallengePurple from './assets/Containers/WorldContainers/Stage
 import BossGate from './assets/Containers/WorldContainers/Stage2/BossGate';
 import { templeRoutes } from './assets/Containers/WorldContainers/Stage2/Temple/templeRoutes';
 import Stage3Main from './assets/Containers/WorldContainers/Stage3/Stage3Main';
+import RoyalRitualRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/RoyalRitualRoom';
+import VizierRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/VizierRoom';
+import WarRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/WarRoom';
+import RoyalHall from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/RoyalHall';
 import SelectCreaturesScreen from './assets/Containers/SelectCreaturesScreen';
 import Shop from './assets/Containers/Shop';
 import PlayerUDI from './assets/Containers/PlayerUDI';
@@ -62,6 +66,10 @@ const router = createBrowserRouter(
           <Route index element={<Stage3Main />} />
           <Route path="corridorleft1" element={<CorridorLeft1 />}/>
           <Route path="ceremonialpreparingroom" element={<CeremonialPreparingRoom />}/>
+          <Route path="royal-ritual-room" element={<RoyalRitualRoom />} />
+          <Route path="vizier-room" element={<VizierRoom />} />
+          <Route path="war-room" element={<WarRoom />} />
+          <Route path="royal-hall" element={<RoyalHall />} />
         </Route>
 
       </Route>
