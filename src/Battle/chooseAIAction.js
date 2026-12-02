@@ -26,7 +26,7 @@ function scoreAction(state, playerId, action, enemy, profile) {
     if (c.name === 'Goblin') score += allies.filter((a) => a?.name === 'Goblin').length * 8;
     if (c.name === 'Paladin') score += allies.filter((a) => a && a.cardDefense < 3).length * 5;
     if (c.name === 'Fairy') score += allies.filter((a) => a?.status === 'normal').length * 3;
-    if (c.name === 'Traitor') score += allies.filter((a) => a?.cardHealth < a?.cardHealth/5).length * 3;
+    if (c.name === 'Traitor') score += allies.filter((a) => a?.cardHealth < a?.cardLife/5).length * 3;
     if (c.name === 'KingOfSpades') {
       score += (mine.health + mine.mana - c.manaCost) / 2;
       if (enemies.some((e) => e && e.cardAttack / c.cardDefense >= c.cardLife)) score -= 35;
