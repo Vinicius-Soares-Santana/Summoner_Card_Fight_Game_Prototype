@@ -66,10 +66,10 @@ const router = createBrowserRouter(
           <Route index element={<Stage3Main />} />
           <Route path="corridorleft1" element={<CorridorLeft1 />}/>
           <Route path="ceremonialpreparingroom" element={<CeremonialPreparingRoom />}/>
-          <Route path="royal-ritual-room" element={<RoyalRitualRoom />} />
-          <Route path="vizier-room" element={<VizierRoom />} />
-          <Route path="war-room" element={<WarRoom />} />
-          <Route path="royal-hall" element={<RoyalHall />} />
+          <Route path="royalritualroom" element={<RoyalRitualRoom />} />
+          <Route path="vizierroom" element={<VizierRoom />} />
+          <Route path="warroom" element={<WarRoom />} />
+          <Route path="royalhall" element={<RoyalHall />} />
         </Route>
 
       </Route>
