@@ -53,7 +53,7 @@ function Stage3Main(props){
 
   return  <div className='SceneGrid Stage3Main'>
 
-            <ScenePiece at="A5" cols={1} rows={1}>
+            <ScenePiece at="A13" cols={1} rows={1}>
               <NextSceneButton destination='corridorleft1' buttonText='Corridor' />
             </ScenePiece>
 
