@@ -132,6 +132,7 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
   let bestScore = -Infinity;
   let scoresList = [];
   let bestActionsList = [];
+  let finalDecisionList = [];
   if(actions.length < 3){
     for (const action of actions){
       const score = scoreAction(state, playerId, action, enemy, profile);
@@ -150,10 +151,10 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
       for (const action of bestActionsList){
         let numOfCopies = 2 + Math.max(scoreAction(state, playerId, action, enemy, profile)/10, 4);
         for (let cop=0; cop < numOfCopies; cop++){
-          bestActionsList.push(action);
+          finalDecisionList.push(action);
         }
       }
-      return bestActionsList[Math.floor(rng() * bestActionsList.length)]
+      return finalDecisionList[Math.floor(rng() * finalDecisionList.length)]
     } else {
       for (const action of actions){
         const score = scoreAction(state, playerId, action, enemy, profile);
