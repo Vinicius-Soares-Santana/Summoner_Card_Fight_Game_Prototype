@@ -52,9 +52,9 @@ function scoreAction(state, playerId, action, enemy, profile) {
       if (c.name === 'Traitor' && neighbor.status == 'normal') score -= 10;
       if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && left?.name == c.name ||
             c.name === 'Traitor' && neighbor.group.includes('DeathValue') && left == null) score += 5
-      if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue') && left?.name == c.name ||
+      if (c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue') && left?.name == neighbor.name ||
             c.name === 'Traitor' && neighbor.group.includes('DeathValue') && enemy.preferredGroups.includes('DeathValue') && left == null) score += 20;
-      if (c.name === 'Traitor' && neighbor.cardLife < Math.min(CardsList[neighbor.name].cardLife/4, 5) && left?.name == c.name ||
+      if (c.name === 'Traitor' && neighbor.cardLife < Math.min(CardsList[neighbor.name].cardLife/4, 5) && left?.name == neighbor.name ||
             c.name === 'Traitor' && neighbor.cardLife < Math.min(CardsList[neighbor.name].cardLife/4, 5) && left == null) score += 20;
     }
     if (front) {
