@@ -114,9 +114,9 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
       let increasedActions = [];
       actions.forEach((actionOnList) => {
         let score = scoreAction(state, playerId, actionOnList, enemy, profile);
-        score = 0 ? score = 1 : score;
+        score === 0 ? score = 1 : score;
         let numOfCopies = Math.max(((1 + 20000)/score - (profile.mistakeChance * 100)), 1);
-        actionOnList.type = 'PASS' ? numOfCopies = 1 : numOfCopies;
+        actionOnList.type === 'PASS' ? numOfCopies = 1 : numOfCopies;
         for (let cop=0; cop < numOfCopies; cop++){
           increasedActions.push(actionOnList);
         }
