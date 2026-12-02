@@ -90,7 +90,7 @@ function Stage3Main(props){
             </ScenePiece>
 
             <ScenePiece at="G1" cols={1} rows={1}>
-              <NextSceneButton destination='/game/stage2/royalhall' buttonText='Royal Hall' />
+              <NextSceneButton destination='/game/stage3/royalhall' buttonText='Royal Hall' />
             </ScenePiece>
             
           </div>
