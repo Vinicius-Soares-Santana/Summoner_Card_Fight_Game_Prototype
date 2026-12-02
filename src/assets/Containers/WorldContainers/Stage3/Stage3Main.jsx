@@ -88,6 +88,10 @@ function Stage3Main(props){
             <ScenePiece at="G12" cols={1} rows={1}>
               <NextSceneButton destination='/game/stage2' buttonText='Main Hall' />
             </ScenePiece>
+
+            <ScenePiece at="A12" cols={1} rows={1}>
+              <NextSceneButton destination='/game/stage2/royalhall' buttonText='Royal Hall' />
+            </ScenePiece>
             
           </div>
 }
