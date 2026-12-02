@@ -60,6 +60,10 @@ function Stage3Main(props){
               <NextSceneButton destination='royalritualroom' buttonText='Royal Ritual Room' />
             </ScenePiece>
 
+            <ScenePiece at="P10" cols={1} rows={1}>
+              <NextSceneButton destination='warroom' buttonText='War Room' />
+            </ScenePiece>
+
             <ScenePiece at="F5" cols={1} rows={1}>
               <button onClick={onClickTest}>Test</button>
             </ScenePiece>
