@@ -30,11 +30,17 @@ function WarRoomChallenge(props){
                                         {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, {x: cdX - 1, y:cdY + 1}, ]
 
         let playValid = true;
+        let validCoordinates = [];
 
         for (const i=0; i<numberChosen; i++){
             const currentC = coordinatesToVerify[i]
             const placeValue = currentBoard[currentC.y][currentC.x] ?? null
+
+            if(currentC.y > 0 && currentC.x >= 0) validCoordinates.push(currentC);
+            if(placeValue != null) playValid = false;
         }
+
+        return playValid, validCoordinates;
 
     }
 
