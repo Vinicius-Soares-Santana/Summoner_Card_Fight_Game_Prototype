@@ -155,7 +155,11 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
       }
       return bestActionsList[Math.floor(rng() * bestActionsList.length)]
     } else {
-      return actions[Math.floor(rng() * actions.length)]
+      for (const action of actions){
+        const score = scoreAction(state, playerId, action, enemy, profile);
+        if (score > bestScore) { best = action; bestScore = score; }
+      }
+      return best
     }
   }
   
