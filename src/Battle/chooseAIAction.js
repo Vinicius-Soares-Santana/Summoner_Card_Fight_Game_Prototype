@@ -130,11 +130,35 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
     };
   let best = actions[0];
   let bestScore = -Infinity;
-  for (const action of actions){
-    const score = scoreAction(state, playerId, action, enemy, profile);
-    if (score > bestScore) { best = action; bestScore = score; }
+  let scoresList = [];
+  let bestActionsList = [];
+  if(actions.length < 3){
+    for (const action of actions){
+      const score = scoreAction(state, playerId, action, enemy, profile);
+      if (score > bestScore) { best = action; bestScore = score; }
+    }
+    return best
+  } else {
+    for (const action of actions){
+      const score = scoreAction(state, playerId, action, enemy, profile);
+      scoresList.push(score);
+      bestActionsList.push(action);
+    }
+    const cuttingLimit = scoresList.reduce((total, num) => total + num, 0)/(scoresList.length > 0 ? scoresList.length : 1);
+    bestActionsList = bestActionsList.filter((action) => action.score >= cuttingLimit ||  action.score == 0)
+    if(bestActionsList.length > 0){
+      for (const action of bestActionsList){
+        let numOfCopies = 2 + Math.max(score/10, 4);
+        for (let cop=0; cop < numOfCopies; cop++){
+          increasedActions.push(actionOnList);
+        }
+      }
+      return bestActionsList[Math.floor(rng() * bestActionsList.length)]
+    } else {
+      return actions[Math.floor(rng() * actions.length)]
+    }
   }
-  return best
+  
 }
 
 export const runAIStep = (ticket) => (dispatch, getState) => {
