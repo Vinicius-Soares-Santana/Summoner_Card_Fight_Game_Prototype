@@ -149,7 +149,8 @@ export function chooseAIAction(state, playerId, rng = Math.random) {
     bestActionsList = bestActionsList.filter((actionOnList) => scoreAction(state, playerId, actionOnList, enemy, profile) >= cuttingLimit ||  scoreAction(state, playerId, actionOnList, enemy, profile) == 0)
     if(bestActionsList.length > 0){
       for (const action of bestActionsList){
-        let numOfCopies = 2 + Math.max(scoreAction(state, playerId, action, enemy, profile)/10, 4);
+        let actionScore = scoreAction(state, playerId, action, enemy, profile)
+        let numOfCopies = actionScore == 0 ? 1 : 2 + Math.max(actionScore/10, 4);
         for (let cop=0; cop < numOfCopies; cop++){
           finalDecisionList.push(action);
         }
