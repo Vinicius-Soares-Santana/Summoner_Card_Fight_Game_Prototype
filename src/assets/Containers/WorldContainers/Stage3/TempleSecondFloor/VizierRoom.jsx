@@ -14,7 +14,7 @@ export default function VizierRoom() {
       </ScenePiece>
 
       <ScenePiece at="I14" cols={4} rows={2}>
-        <NextSceneButton destination="/game/stage3/royal-ritual-room" buttonText="Royal Ritual Room" />
+        <NextSceneButton destination="/game/stage3/royalritualroom" buttonText="Royal Ritual Room" />
       </ScenePiece>
     </div>
   );

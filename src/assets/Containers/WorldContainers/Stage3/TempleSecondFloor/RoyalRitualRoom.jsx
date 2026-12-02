@@ -27,7 +27,7 @@ export default function RoyalRitualRoom() {
 
       <section className="SceneGrid TempleRoom">
         <ScenePiece at="C3" cols={4} rows={2}>
-          <NextSceneButton destination="/game/stage3/vizier-room" buttonText="Vizier’s Room" />
+          <NextSceneButton destination="/game/stage3/vizierroom" buttonText="Vizier’s Room" />
         </ScenePiece>
       </section>
     </div>
