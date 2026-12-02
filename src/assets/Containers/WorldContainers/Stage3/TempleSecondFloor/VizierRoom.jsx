@@ -1,6 +1,7 @@
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
+import Vizir from '../Characters3/Vizir';
 
 export default function VizierRoom() {
   return (
@@ -11,6 +12,10 @@ export default function VizierRoom() {
 
       <ScenePiece at="I10" cols={2} rows={3}>
         <RoyalGuardEncounter />
+      </ScenePiece>
+
+      <ScenePiece at="F12" cols={2} rows={3}>
+        <Vizir />
       </ScenePiece>
 
       <ScenePiece at="I14" cols={4} rows={2}>
