@@ -1,0 +1,22 @@
+.Stage3RoomViewport {
+  width: min(100%, 177.78svh);
+  margin-inline: auto;
+}
+
+.Stage3RoomViewport .SceneGrid {
+  width: 100%;
+}
+
+.Stage3RoomViewport--horizontal {
+  display: flex;
+  overflow-x: auto;
+}
+
+.Stage3RoomViewport--horizontal > .SceneGrid {
+  flex: 0 0 100%;
+}
+
+.Stage3RoomViewport--vertical {
+  max-height: min(65svh, 32rem);
+  overflow-y: auto;
+}

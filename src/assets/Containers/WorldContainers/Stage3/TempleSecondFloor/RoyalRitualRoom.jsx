@@ -1,0 +1,35 @@
+import NextSceneButton from '../../../NextSceneButton';
+import ScenePiece from '../../ScenePiece';
+import RoyalGuardEncounter from './RoyalGuardEncounter';
+import './Stage3RoomViewport.css';
+
+export default function RoyalRitualRoom() {
+  return (
+    <div
+      className="Stage3RoomViewport Stage3RoomViewport--horizontal RoyalRitualRoom"
+      role="region"
+      aria-label="Royal Ritual Room"
+      tabIndex={0}
+    >
+      <section className="SceneGrid TempleRoom">
+        <ScenePiece at="E7" cols={8} rows={3}>
+          <h1>Royal Ritual Room</h1>
+        </ScenePiece>
+
+        <ScenePiece at="M8" cols={4} rows={2}>
+          <NextSceneButton destination="/game/stage3" buttonText="Main Hall" />
+        </ScenePiece>
+
+        <ScenePiece at="I10" cols={2} rows={3}>
+          <RoyalGuardEncounter />
+        </ScenePiece>
+      </section>
+
+      <section className="SceneGrid TempleRoom">
+        <ScenePiece at="C3" cols={4} rows={2}>
+          <NextSceneButton destination="/game/stage3/vizier-room" buttonText="Vizier’s Room" />
+        </ScenePiece>
+      </section>
+    </div>
+  );
+}
