@@ -44,6 +44,17 @@ function WarRoomChallenge(props){
 
     }
 
+    function placePlay(validCoordinates, owner){
+        for (const cord of validCoordinates){
+            const cordKey = cord.y;
+            let cordValueList = [...board[cord.y]];
+            cordValueList[cord.x] = owner;
+
+            setBoard({...board, cordKey: cordValueList})
+        }
+        
+    }
+
     return (
         <div className="WarRoomChallenge">
 
