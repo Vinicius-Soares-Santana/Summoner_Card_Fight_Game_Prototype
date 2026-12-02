@@ -307,7 +307,7 @@ export const EnemiesList = {
     preferredGroups: ['Aggressive', 'Positioning'],
     team: {
       tier1: ['Archer', 'Raider', 'Gnome', 'Minion'],
-      tier2: ['Crawler', 'AncientDragon'],
+      tier2: ['Amphisbaena', 'AncientDragon'],
       tier3: ['DragonKing'],
     },
     goldLoot: 36,
@@ -327,6 +327,22 @@ export const EnemiesList = {
     },
     goldLoot: 40,
     itemLoot: [],
+  },
+
+
+  VizyrBoss: {
+    id: 'VizyrBoss',
+    name: 'Vizyr',
+    health: 250,
+    difficulty: 'hard',
+    preferredGroups: ['Graveyard', 'DeathValue'],
+    team: {
+      tier1: ['Crawler', 'Raider', 'Lich', 'Fluffy'],
+      tier2: ['Crawler', 'AncientDragon', 'Gashadokuro'],
+      tier3: ['DragonKing', 'SoulEater'],
+    },
+    goldLoot: 100,
+    itemLoot: ['SuperiorPotion', 'SuperiorPotion'],
   },
   
 

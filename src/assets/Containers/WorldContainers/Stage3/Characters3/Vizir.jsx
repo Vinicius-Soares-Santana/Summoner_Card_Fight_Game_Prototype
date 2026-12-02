@@ -19,22 +19,22 @@ const VizirChar = {
     ],
     CONGRATULATIONS: [
       {
-        text: 'Impossible, how have you obtained such power...',
-        options: ["Your incompetence"],
+        text: 'If you think you won, what awaits you is worse than...',
+        options: ["I know what awaits me"],
         status: 'complete',
       },
     ],
   },
 
   battle: {
-    enemyId: 'GuardCapitainRed',
+    enemyId: 'VizyrBoss',
     difficulty: 'hard',
   },
 
   quest: {
     id: 'VizirEncounter',
     objective: 'Defeat the Vizyr',
-    reward: 'Dragon',
+    reward: 'Crawler',
     completedBranch: 'CONGRATULATIONS',
   },
 };
