@@ -94,6 +94,15 @@ function WarRoomChallenge(props){
 
     }
 
+
+    useEffect(() => {
+        if(turn == 'enemy'){
+            let listOfPlays = [];
+        }
+    }, [turn, board])
+
+
+
     return (
         <div className="WarRoomChallenge">
 
