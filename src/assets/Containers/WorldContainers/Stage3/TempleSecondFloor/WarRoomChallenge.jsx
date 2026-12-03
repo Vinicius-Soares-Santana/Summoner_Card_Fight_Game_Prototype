@@ -137,17 +137,16 @@ function WarRoomChallenge(props){
                                             for(let yHouses of Object.keys(resultResponse)){
                                                 for(let xHouse of resultResponse[yHouses]){
                                                     if(xHouse == 'player'){
-                                                        score -= 1;
                                                         playerScoreCount += 1;
                                                     } 
                                                     if(xHouse == 'enemy'){{
-                                                        score += 1;
                                                         enemyScoreCount += 1;
                                                     }}
                                                 }
                                             }
 
-                                            if(playerScoreCount > enemyScoreCount) score -= 5;
+                                            if(playerScoreCount > enemyScoreCount) score -= 1;
+                                            if(playerScoreCount < enemyScoreCount) score += 1;
 
                                         }
                                     }
