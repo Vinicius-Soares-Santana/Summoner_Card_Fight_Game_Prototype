@@ -32,7 +32,7 @@ function WarRoomChallenge(props){
         let playValid = true;
         let validCoordinates = [];
 
-        for (const i=0; i<numberChosen; i++){
+        for (let i=0; i<numberChosen; i++){
             const currentC = coordinatesToVerify[i]
             const placeValue = currentBoard[currentC.y][currentC.x] ?? null
 
