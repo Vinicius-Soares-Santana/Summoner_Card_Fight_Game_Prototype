@@ -126,7 +126,7 @@ function WarRoomChallenge(props){
                             for( opt2 of sizeOptions){
                                 for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
                                     for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
-                                        const {playValid2: playValid, validCoordinates2: validCoordinates} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
+                                        const {playValid: playValid2, validCoordinates: validCoordinates2} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
                                         if(playValid2){
 
                                             const resultResponse = testPlay(validCoordinates2, 'player', resultBoard);
@@ -155,7 +155,7 @@ function WarRoomChallenge(props){
                             }
 
                             for(let copie=0; copie <= score; copie++){
-                                listOfPlays.push({cdY: cordY, cdX: cordX});
+                                listOfPlays.push(validCoordinates);
                             }
 
                         }
@@ -167,9 +167,7 @@ function WarRoomChallenge(props){
             if(listOfPlays.length > 0){
                 const play = listOfPlays[Math.floor(Math.random()*listOfPlays.length)]
 
-                const {finalValidResult: playValid, finalValidCoordinates: validCoordinates} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
-
-                placePlay(finalValidCoordinates, 'enemy', finalValidResult)
+                placePlay(play, 'enemy', board)
             }
             
             setTurn('player');
