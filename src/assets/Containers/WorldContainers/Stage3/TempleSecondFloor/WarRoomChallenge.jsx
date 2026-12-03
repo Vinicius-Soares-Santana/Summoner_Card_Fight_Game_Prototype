@@ -37,9 +37,13 @@ function WarRoomChallenge(props){
             let placeValue = null;
             if(currentC.y > 0 && currentC.y < 6 && currentC.x >=0 && currentC.x < 5){
                 currentBoard[currentC.y][currentC.x] ? placeValue = currentBoard[currentC.y][currentC.x] : placeValue = null;
-                validCoordinates.push(currentC);
+
+                if(placeValue != null){
+                    validCoordinates.push(currentC);
+                }
+                
             }
-            
+
             if(placeValue != 'empty'){
                 playValid = false;
             } 
