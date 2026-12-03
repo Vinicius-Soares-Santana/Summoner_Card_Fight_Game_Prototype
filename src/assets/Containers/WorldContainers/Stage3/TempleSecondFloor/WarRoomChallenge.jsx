@@ -7,6 +7,12 @@ function WarRoomChallenge(props){
                                         3: ['empty', 'empty', 'empty', 'empty', 'empty'],
                                         2: ['empty', 'empty', 'empty', 'empty', 'empty'],
                                         1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
+
+    const [previewBoard, setPreviewBoard] =  useState({ 5: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                                        4: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                                        3: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                                        2: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                                        1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
     const [boardCordinates, setBoardCordinates] = useState(null);
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
@@ -64,6 +70,7 @@ function WarRoomChallenge(props){
         }
 
         setBoard(newBoard);
+        setPreviewBoard(newBoard);
         
     }
 
@@ -74,14 +81,14 @@ function WarRoomChallenge(props){
                 {
                     Object.keys(board).map(
                         (cdY) => board[cdY].map(
-                            (x, cdX) => <button className="boardPiece" key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY: Number(cdY)})}></button>
+                            (x, cdX) => <button className={`boardPiece ${board[cdY][cdX]} ${previewBoard[cdY][cdX]}`} key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY: Number(cdY)})}></button>
                         )
                     )
                 }
             </div>
             
             <div className="OptionsDiv">
-                {sizeOptions.map((option) => <button className="OptionButton" key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
+                {sizeOptions.map((option) => <button className={`OptionButton`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
             </div>
 
 
