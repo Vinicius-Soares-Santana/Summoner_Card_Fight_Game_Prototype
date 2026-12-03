@@ -78,14 +78,7 @@ function WarRoomChallenge(props){
     }
 
     function placePlay(validCoordinates, owner, currentBoard){
-        let newBoard = {...currentBoard}
-        for (const cord of validCoordinates){
-            const cordKey = cord.y;
-            let cordValueList = [...newBoard[cord.y]];
-            cordValueList[cord.x] = owner;
-
-            newBoard = {...newBoard, [cordKey]: cordValueList};
-        }
+        let newBoard = testPlay(validCoordinates, owner, currentBoard)
 
         setBoard(newBoard);
         setPreviewBoard(newBoard);
