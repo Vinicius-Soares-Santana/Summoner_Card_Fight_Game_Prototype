@@ -172,6 +172,7 @@ function WarRoomChallenge(props){
                 placePlay(finalValidCoordinates, 'enemy', finalValidResult)
             }
             
+            setTurn('player');
                 
         }
     }, [turn, board])
