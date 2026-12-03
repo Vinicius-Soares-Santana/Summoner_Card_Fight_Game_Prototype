@@ -44,14 +44,17 @@ function WarRoomChallenge(props){
 
     }
 
-    function placePlay(validCoordinates, owner){
+    function placePlay(validCoordinates, owner, currentBoard){
+        let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
             const cordKey = cord.y;
             let cordValueList = [...board[cord.y]];
             cordValueList[cord.x] = owner;
 
-            setBoard({...board, cordKey: cordValueList})
+            newBoard = {...newBoard, [cordKey]: cordValueList};
         }
+
+        setBoard(newBoard);
         
     }
 
@@ -62,7 +65,7 @@ function WarRoomChallenge(props){
                 {
                     Object.keys(board).map(
                         (cdY) => board[cdY].map(
-                            (x, cdX) => <button className="boardPiece" key={`${y}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY})}></button>
+                            (x, cdX) => <button className="boardPiece" key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY})}></button>
                         )
                     )
                 }
