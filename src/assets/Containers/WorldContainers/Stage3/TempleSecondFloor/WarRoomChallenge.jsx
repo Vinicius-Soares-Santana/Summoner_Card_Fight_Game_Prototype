@@ -117,6 +117,10 @@ function WarRoomChallenge(props){
                         if(playValid){
                             let score = 10;
 
+                            score += (8 - ((cordY - Math.floor(Object.keys(board).length / 2))**2 + (cordX - Math.floor(board[cordX2].length / 2)**2)));
+
+                            score += opt
+
                             const resultBoard = testPlay(validCoordinates, 'enemy', board);
 
                             for( opt2 of sizeOptions){
@@ -124,12 +128,34 @@ function WarRoomChallenge(props){
                                     for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
                                         const {playValid2: playValid, validCoordinates2: validCoordinates} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
                                         if(playValid2){
-                                            if(){
 
+                                            const resultResponse = testPlay(validCoordinates2, 'player', resultBoard);
+
+                                            let playerScoreCount = 0;
+                                            let enemyScoreCount = 0;
+
+                                            for(let yHouses of Object.keys(resultResponse)){
+                                                for(let xHouse of resultResponse[yHouses]){
+                                                    if(xHouse == 'player'){
+                                                        score -= 1;
+                                                        playerScoreCount += 1;
+                                                    } 
+                                                    if(xHouse == 'enemy'){{
+                                                        score += 1;
+                                                        enemyScoreCount += 1;
+                                                    }}
+                                                }
                                             }
+
+                                            if(playerScoreCount > enemyScoreCount) score -= 5;
+
                                         }
                                     }
                                 }
+                            }
+
+                            for(let copie=0; copie <= score; copie++){
+                                listOfPlays.push({cdY: cordY, cdX: cordX});
                             }
 
                         }
@@ -137,6 +163,15 @@ function WarRoomChallenge(props){
                     }
                 }
             }
+
+            if(listOfPlays.length > 0){
+                const play = listOfPlays[Math.floor(Math.random()*listOfPlays.length)]
+
+                const {finalValidResult: playValid, finalValidCoordinates: validCoordinates} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
+
+                placePlay(finalValidCoordinates, 'enemy', finalValidResult)
+            }
+            
                 
         }
     }, [turn, board])
