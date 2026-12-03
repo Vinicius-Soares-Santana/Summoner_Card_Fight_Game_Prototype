@@ -108,7 +108,7 @@ function WarRoomChallenge(props){
             const maxCordY = Object.keys(board).length;
             const maxCordX = board[1].length - 1;
             
-            for( opt of sizeOptions){
+            for(let opt of sizeOptions){
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
