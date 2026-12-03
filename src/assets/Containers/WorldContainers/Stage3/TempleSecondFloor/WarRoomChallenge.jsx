@@ -111,9 +111,13 @@ function WarRoomChallenge(props){
             for( opt of sizeOptions){
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
-                        const temporaryBoard = {...board};
 
                         const {playValid, validCoordinates} = validatePlay({cdY: cordY, cdX: cordX}, opt, board);
+
+                        if(playValid){
+                            const resultBoard = testPlay(validCoordinates, 'enemy', board);
+                            
+                        }
 
                     }
                 }
