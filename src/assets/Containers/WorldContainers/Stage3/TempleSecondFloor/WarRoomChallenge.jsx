@@ -65,7 +65,7 @@ function WarRoomChallenge(props){
                 {
                     Object.keys(board).map(
                         (cdY) => board[cdY].map(
-                            (x, cdX) => <button className="boardPiece" key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY})}></button>
+                            (x, cdX) => <button className="boardPiece" key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY: Number(cdY)})}></button>
                         )
                     )
                 }
