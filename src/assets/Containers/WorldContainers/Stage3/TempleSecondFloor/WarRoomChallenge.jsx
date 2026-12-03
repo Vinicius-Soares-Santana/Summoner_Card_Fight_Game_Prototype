@@ -48,7 +48,7 @@ function WarRoomChallenge(props){
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
             const cordKey = cord.y;
-            let cordValueList = [...board[cord.y]];
+            let cordValueList = [...newBoard[cord.y]];
             cordValueList[cord.x] = owner;
 
             newBoard = {...newBoard, [cordKey]: cordValueList};
