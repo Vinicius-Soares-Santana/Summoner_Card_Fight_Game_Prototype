@@ -104,7 +104,7 @@ function WarRoomChallenge(props){
 
 
     useEffect(() => {
-        if(turn == 'enemy'){
+        if(turn == 'enemy' && result == null){
             let listOfPlays = [];
             const maxCordY = Object.keys(board).length;
             const maxCordX = board[1].length - 1;
@@ -171,9 +171,27 @@ function WarRoomChallenge(props){
             }
             
             setTurn('player');
+
+            let SetResult = true;
+            let PlayerScore = 0;
+            let EnemyScore = 0;
+
+            for(let verY of Object.keys(board)){
+                for(let valueX of board[verY]){
+                    if(valueX == 'empty') {SetResult = false; return};
+                    if(valueX == 'player') PlayerScore += 1;
+                    if(valueX == 'enemy') EnemyScore += 1;
+                }
+            }
+
+
+            if(result == null && letSetResult){
+                if(PlayerScore > EnemyScore) setResult('player');
+                if(PlayerScore < EnemyScore) setResult('enemy');
+            }
                 
         }
-    }, [turn, board])
+    }, [turn, board, result])
 
 
 
