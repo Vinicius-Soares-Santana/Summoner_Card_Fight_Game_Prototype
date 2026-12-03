@@ -103,7 +103,19 @@ function WarRoomChallenge(props){
                                                     handleClickBoard({cdX, cdY: Number(cdY)})
                                                     setPreviewBoard(board)
                                                 }
-                                        }>
+                                            }
+                                            onMouseEnter={() => {
+                                                    if(chosenOption){
+                                                        const {playValid, validCoordinates} = validatePlay({cdX, cdY: Number(cdY)}, chosenOption, board);
+                                                        showPreview(playValid, validCoordinates, board);
+                                                    }
+                                                }
+                                            }
+                                            onMouseLeave={() => {
+                                                setPreviewBoard(board)
+                                                }
+                                            }
+                                            >
 
                                         </button>
                         )
