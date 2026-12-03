@@ -27,7 +27,7 @@ function WarRoomChallenge(props){
         const {cdX, cdY} = Coordinates;
         const coordinatesToVerify = [   {x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
                                         {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1}, {x: cdX + 1, y:cdY +1}, 
-                                        {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, {x: cdX - 1, y:cdY + 1}, ]
+                                        {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, {x: cdX - 1, y:cdY - 1}, ]
 
         let playValid = true;
         let validCoordinates = [];
