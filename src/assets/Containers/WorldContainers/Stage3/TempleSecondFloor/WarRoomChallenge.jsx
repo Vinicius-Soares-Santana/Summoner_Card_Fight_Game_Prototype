@@ -2,11 +2,11 @@ import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function WarRoomChallenge(props){
-    const [board, setBoard] =  useState({5: [null, null, null, null, null],
-                                        4: [null, null, null, null, null],
-                                        3: [null, null, null, null, null],
-                                        2: [null, null, null, null, null],
-                                        1: [null, null, null, null, null],})
+    const [board, setBoard] =  useState({5: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                        4: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                        3: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                        2: ['empty', 'empty', 'empty', 'empty', 'empty'],
+                                        1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
     const [boardCordinates, setBoardCordinates] = useState(null);
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
@@ -34,10 +34,11 @@ function WarRoomChallenge(props){
 
         for (let i=0; i<numberChosen; i++){
             const currentC = coordinatesToVerify[i]
-            const placeValue = currentBoard[currentC.y][currentC.x] ?? null
+            let placeValue;
+            currentBoard[currentC.y][currentC.x] ? placeValue = currentBoard[currentC.y][currentC.x] : placeValue = null
 
             if(currentC.y > 0 && currentC.x >= 0) validCoordinates.push(currentC);
-            if(placeValue != null) playValid = false;
+            if(placeValue != 'empty') playValid = false;
         }
 
         return {playValid, validCoordinates};
