@@ -117,7 +117,7 @@ function WarRoomChallenge(props){
                         if(playValid){
                             let score = 10;
 
-                            score += (8 - ((cordY - Math.floor(Object.keys(board).length / 2))**2 + (cordX - Math.floor(board[cordX].length / 2))**2));
+                            score += (8 - ((cordY - Math.floor(Object.keys(board).length / 2))**2 + (cordX - Math.floor(board[cordY].length / 2))**2));
 
                             score += opt
 
