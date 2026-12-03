@@ -40,7 +40,7 @@ function WarRoomChallenge(props){
             if(placeValue != null) playValid = false;
         }
 
-        return playValid, validCoordinates;
+        return {playValid, validCoordinates};
 
     }
 
