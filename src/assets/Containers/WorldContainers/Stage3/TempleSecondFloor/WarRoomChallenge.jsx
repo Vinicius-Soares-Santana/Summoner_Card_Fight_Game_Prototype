@@ -13,7 +13,6 @@ function WarRoomChallenge(props){
                                                         3: ['empty', 'empty', 'empty', 'empty', 'empty'],
                                                         2: ['empty', 'empty', 'empty', 'empty', 'empty'],
                                                         1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
-    const [boardCordinates, setBoardCordinates] = useState(null);
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
     const sizeOptions = [1, 5, 9];
@@ -22,7 +21,12 @@ function WarRoomChallenge(props){
     
 
     function handleClickBoard(coordinates){
-        setBoardCordinates(coordinates);
+        const {playValid, validCoordinates} = validatePlay(coordinates, chosenOption, board);
+        if(playValid){
+            placePlay(validCoordinates, 'player', board);
+            setPreviewBoard(board);
+            setTurn('enemy');
+        }
     }
 
     function handleClickOption(Op){
@@ -101,7 +105,6 @@ function WarRoomChallenge(props){
                                             className={`boardPiece ${board[cdY][cdX]} ${previewBoard[cdY][cdX]}`} key={`${cdY}-${cdX}`} 
                                             onClick={() => {
                                                     handleClickBoard({cdX, cdY: Number(cdY)})
-                                                    setPreviewBoard(board)
                                                 }
                                             }
                                             onMouseEnter={() => {
