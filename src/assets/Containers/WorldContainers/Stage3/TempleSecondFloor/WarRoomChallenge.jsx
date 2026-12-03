@@ -36,11 +36,13 @@ function WarRoomChallenge(props){
             const currentC = coordinatesToVerify[i]
             let placeValue = null;
             if(currentC.y > 0 && currentC.y < 6 && currentC.x >=0 && currentC.x < 5){
-                currentBoard[currentC.y][currentC.x] ? placeValue = currentBoard[currentC.y][currentC.x] : placeValue = null
+                currentBoard[currentC.y][currentC.x] ? placeValue = currentBoard[currentC.y][currentC.x] : placeValue = null;
+                validCoordinates.push(currentC);
             }
-
-            if(currentC.y > 0 && currentC.x >= 0) validCoordinates.push(currentC);
-            if(placeValue != 'empty') playValid = false;
+            
+            if(placeValue != 'empty'){
+                playValid = false;
+            } 
         }
 
         return {playValid, validCoordinates};
