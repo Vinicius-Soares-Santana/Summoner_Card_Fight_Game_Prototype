@@ -74,6 +74,22 @@ function WarRoomChallenge(props){
         
     }
 
+
+    function showPreview(playValid, validCoordinates, currentBoard){
+        let newBoard = {...currentBoard}
+        let playIsValid = playValid ? 'valid' : 'invalid'
+        for (const cord of validCoordinates){
+            const cordKey = cord.y;
+            let cordValueList = [...newBoard[cord.y]];
+            cordValueList[cord.x] = `preview ${playIsValid}`;
+
+            newBoard = {...newBoard, [cordKey]: cordValueList};
+        }
+
+        setPreviewBoard(newBoard);
+
+    }
+
     return (
         <div className="WarRoomChallenge">
 
@@ -81,7 +97,15 @@ function WarRoomChallenge(props){
                 {
                     Object.keys(board).map(
                         (cdY) => board[cdY].map(
-                            (x, cdX) => <button className={`boardPiece ${board[cdY][cdX]} ${previewBoard[cdY][cdX]}`} key={`${cdY}-${cdX}`} onClick={() => handleClickBoard({cdX, cdY: Number(cdY)})}></button>
+                            (x, cdX) => <button 
+                                            className={`boardPiece ${board[cdY][cdX]} ${previewBoard[cdY][cdX]}`} key={`${cdY}-${cdX}`} 
+                                            onClick={() => {
+                                                    handleClickBoard({cdX, cdY: Number(cdY)})
+                                                    setPreviewBoard(board)
+                                                }
+                                        }>
+
+                                        </button>
                         )
                     )
                 }
