@@ -63,6 +63,20 @@ function WarRoomChallenge(props){
 
     }
 
+    function testPlay(validCoordinates, owner, currentBoard){
+        let newBoard = {...currentBoard}
+        for (const cord of validCoordinates){
+            const cordKey = cord.y;
+            let cordValueList = [...newBoard[cord.y]];
+            cordValueList[cord.x] = owner;
+
+            newBoard = {...newBoard, [cordKey]: cordValueList};
+        }
+
+        return newBoard;
+        
+    }
+
     function placePlay(validCoordinates, owner, currentBoard){
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
@@ -98,6 +112,20 @@ function WarRoomChallenge(props){
     useEffect(() => {
         if(turn == 'enemy'){
             let listOfPlays = [];
+            const maxCordY = Object.keys(board).length;
+            const maxCordX = board[1].length - 1;
+            
+            for( opt of sizeOptions){
+                for(let cordY = 1; cordY <= maxCordY; cordY++){
+                    for(let cordX = 0; cordX <= maxCordX; cordX++){
+                        const temporaryBoard = {...board};
+
+                        const {playValid, validCoordinates} = validatePlay({cdY: cordY, cdX: cordX}, opt, board);
+
+                    }
+                }
+            }
+                
         }
     }, [turn, board])
 
