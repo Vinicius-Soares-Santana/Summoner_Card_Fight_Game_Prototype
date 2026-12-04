@@ -47,6 +47,13 @@ function WarRoomChallenge(props){
         setChosenoption(Op);
     }
 
+
+
+
+
+
+
+
     function checkCordinate(cordinate){
         const maxCordY = Object.keys(board).length;
         const maxCordX = board[1].length - 1;
@@ -287,8 +294,17 @@ function WarRoomChallenge(props){
                                     let boardHouseValue = resultBoard[cordForPoints.y][cordForPoints.x] ?? null
                                     if(boardHouseValue.includes('enemy')) score += 1
                                 }
-
                             }
+
+                            for (let cordValidCheckPoints of validCoordinates){
+
+                                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX})
+
+                                score += PlayerHouseScore
+                                
+                            }
+
+                            
 
                             for(let opt2 of sizeOptions){
                                 for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
