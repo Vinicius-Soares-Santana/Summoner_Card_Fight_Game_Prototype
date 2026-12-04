@@ -43,6 +43,7 @@ function WarRoomChallenge(props){
             setPreviewBoard(board);
             if(chosenOption > 2) setLockBigger(true);
             if(chosenOption < 2) setLockBigger(false);
+            setChosenoption(null);
             setTurn('enemy');
         }
     }
