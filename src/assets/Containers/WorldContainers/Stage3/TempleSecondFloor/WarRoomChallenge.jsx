@@ -197,10 +197,6 @@ function WarRoomChallenge(props){
             ownerPlayId = `${owner}-${pieceId}`;
         }
 
-        const newPlayesMade = [...playsMade, ownerPlayId]
-
-        setPlaysMade(newPlayesMade);
-
 
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
@@ -211,12 +207,16 @@ function WarRoomChallenge(props){
             newBoard = {...newBoard, [cordKey]: cordValueList};
         }
 
-        return newBoard;
+        return {newBoard, ownerPlayId};
         
     }
 
     function placePlay(validCoordinates, owner, currentBoard){
-        let newBoard = testPlay(validCoordinates, owner, currentBoard)
+        let {newBoard, ownerPlayId} = testPlay(validCoordinates, owner, currentBoard)
+
+        const newPlayesMade = [...playsMade, ownerPlayId]
+
+        setPlaysMade(newPlayesMade);
 
         setBoard(newBoard);
         setPreviewBoard(newBoard);
@@ -296,7 +296,7 @@ function WarRoomChallenge(props){
                               ];
 
 
-                            const resultBoard = testPlay(validCoordinates, 'enemy', board);
+                            const {newBoard: resultBoard, ownerPlayId:_ } = testPlay(validCoordinates, 'enemy', board);
 
                             for(let cordForPoints of coordinatesToVerifyForPoints){
                                 let boardSizeY = Object.keys(resultBoard).length
@@ -324,7 +324,7 @@ function WarRoomChallenge(props){
 
                                         if(playValid2){
 
-                                            const resultResponse = testPlay(validCoordinates2, 'player', resultBoard);
+                                            const {newBoard: resultResponse, ownerPlayId:_ } = testPlay(validCoordinates2, 'player', resultBoard);
 
                                             let {PlayerScore: PlayerScore2,
                                                 EnemyScore: EnemyScore2, 
