@@ -138,11 +138,10 @@ function WarRoomChallenge(props){
                         const {playValid, validCoordinates} = validatePlay({cdY: cordY, cdX: cordX}, opt, board);
 
                         if(playValid){
-                            let score = 10;
+                            let score = 10 * opt;
 
                             score += (8 - ((cordY - Math.ceil(Object.keys(board).length / 2))**2 + (cordX - Math.floor(board[cordY].length / 2))**2));
 
-                            score += opt
 
                             score += 1
 
