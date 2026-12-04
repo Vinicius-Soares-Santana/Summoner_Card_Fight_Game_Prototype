@@ -260,13 +260,7 @@ function WarRoomChallenge(props){
             const maxCordY = Object.keys(board).length;
             const maxCordX = board[1].length - 1;
 
-            let coordinatesUse = {  2: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}], 
-                                    5: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
-                                                 {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1},], 
-                                    9: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY +1}, 
-                                            {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, 
-                                            {x: cdX - 1, y:cdY - 1},]
-                                } 
+           
             
             for(let opt of sizeOptions){
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
@@ -275,6 +269,15 @@ function WarRoomChallenge(props){
                         const {playValid, validCoordinates} = validatePlay({cdY: cordY, cdX: cordX}, opt, board);
 
                         if(playValid){
+                            let coordinatesUse = {  2: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}], 
+                                                    5: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
+                                                                {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1},], 
+                                                    9: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY +1}, 
+                                                            {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, 
+                                                            {x: cdX - 1, y:cdY - 1},]
+                                                } 
+
+
                             let score = 10 * coordinatesUse[opt].length;
 
                             score += (8 - ((cordY - Math.ceil(Object.keys(board).length / 2))**2 + (cordX - Math.floor(board[cordY].length / 2))**2));
