@@ -1,5 +1,6 @@
 import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
+import './WarRoomChallenge.css';
 
 function WarRoomChallenge(props){
     const [board, setBoard] =  useState({
@@ -398,7 +399,7 @@ function WarRoomChallenge(props){
             </div>
             
             <div className="OptionsDiv">
-                {sizeOptions.map((option) => <button className={`OptionButton`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
+                {sizeOptions.map((option) => <button className={`OptionButton ${chosenOption === option ? 'is-selected' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
             </div>
 
 
