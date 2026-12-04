@@ -300,8 +300,8 @@ function WarRoomChallenge(props){
 
                                 let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX})
 
-                                score += PlayerHouseScore
-                                
+                                score += EnemyHouseScore
+
                             }
 
                             
@@ -310,25 +310,18 @@ function WarRoomChallenge(props){
                                 for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
                                     for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
                                         const {playValid: playValid2, validCoordinates: validCoordinates2} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
+
                                         if(playValid2){
 
                                             const resultResponse = testPlay(validCoordinates2, 'player', resultBoard);
 
-                                            let playerScoreCount = 0;
-                                            let enemyScoreCount = 0;
+                                            let {PlayerScore: PlayerScore2,
+                                                EnemyScore: EnemyScore2, 
+                                                emptyScorePlayer: emptyScorePlayer2, 
+                                                emptyScoreEnemy: emptyScoreEnemy2} = checkTotalScore(resultResponse)
 
-                                            for(let yHouses of Object.keys(resultResponse)){
-                                                for(let xHouse of resultResponse[yHouses]){
-                                                    if(xHouse.includes('player')){
-                                                        playerScoreCount += 1;
-                                                    } 
-                                                    if(xHouse.includes('enemy')){{
-                                                        enemyScoreCount += 1;
-                                                    }}
-                                                }
-                                            }
 
-                                            if(playerScoreCount < enemyScoreCount) score += 1;
+                                            if(PlayerScore2 > EnemyScore2) {score += EnemyScore2 + emptyScoreEnemy2} else {score += EnemyScore2};
 
                                         }
                                     }
