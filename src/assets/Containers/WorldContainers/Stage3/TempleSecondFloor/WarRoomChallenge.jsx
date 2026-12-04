@@ -57,19 +57,17 @@ function WarRoomChallenge(props){
         }
     }
 
-    function checkTotalScore(newBoard){
-        let PlayerScore = 0;
-        let EnemyScore = 0;
-        let emptyScorePlayer = 0;
-        let emptyScoreEnemy = 0;
+    function checkHouseScore(mainCoord){
+        let PlayerHouseScore = 0;
+        let EnemyHouseScore = 0;
+        let houseEmptyScorePlayer = 0;
+        let houseEmptyScoreEnemy = 0;
 
-        const maxCordY = Object.keys(newBoard).length;
-        const maxCordX = newBoard[1].length - 1;
-        
-        for(let opt of sizeOptions){
-            for(let cordY = 1; cordY <= maxCordY; cordY++){
-                for(let cordX = 0; cordX <= maxCordX; cordX++){
-                    let houseValue = newBoard[cordY][cordX]
+        if(checkCordinate(mainCoord)){
+
+            let cordY = mainCoord.y;
+            let cordX = mainCoord.x;
+            let houseValue = newBoard[cordY][cordX]
                     let houseOwner = houseValue.split("-")[0]
 
                     let connectionsToCheck = [{x: cordX + 1, y:cordY}, {x: cordX -1, y:cordY}, 
@@ -80,21 +78,43 @@ function WarRoomChallenge(props){
                             let coordNeighborValue = newBoard[currentCoordNeghbor.y][currentCoordNeghbor.x]
                             let coordNeighborOwner = coordNeighborValue.split("-")[0]
                             if(coordNeighborOwner == houseOwner && coordNeighborValue != houseValue){
-                                if(houseOwner == 'player') {PlayerScore += 1};
-                                if(houseOwner == 'enemy') {EnemyScore += 1};
+                                if(houseOwner == 'player') {PlayerHouseScore += 1};
+                                if(houseOwner == 'enemy') {EnemyHouseScore += 1};
                             } else if(coordNeighborOwner == 'empty'){
-                                if(houseOwner == 'player') {emptyScorePlayer += 1};
-                                if(houseOwner == 'enemy') {emptyScoreEnemy += 1};
+                                if(houseOwner == 'player') {houseEmptyScorePlayer += 1};
+                                if(houseOwner == 'enemy') {houseEmptyScoreEnemy += 1};
                             }
                         }
                     }
-                }
+            
+        }
+
+        return {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy}
+    }
+
+    function checkTotalScore(newBoard){
+        let PlayerScore = 0;
+        let EnemyScore = 0;
+        let emptyScorePlayer = 0;
+        let emptyScoreEnemy = 0;
+
+        const maxCordY = Object.keys(newBoard).length;
+        const maxCordX = newBoard[1].length - 1;
+        
+        for(let cordY = 1; cordY <= maxCordY; cordY++){
+            for(let cordX = 0; cordX <= maxCordX; cordX++){
+
+                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX})
+
+                PlayerScore += PlayerHouseScore;
+                EnemyScore += EnemyHouseScore;
+                emptyScorePlayer += houseEmptyScorePlayer;
+                emptyScoreEnemy += houseEmptyScoreEnemy;
+
             }
         }
-        PlayerScore = PlayerScore/3;
-        EnemyScore = EnemyScore/3;
-        emptyScorePlayer = emptyScorePlayer/3;
-        emptyScoreEnemy = emptyScoreEnemy/3;
+
+        
 
         return {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy}
 
