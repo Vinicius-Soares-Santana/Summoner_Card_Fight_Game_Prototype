@@ -193,8 +193,8 @@ function WarRoomChallenge(props){
         let ownerPlayId = `${owner}-${pieceId}`;
 
         while(playsMade.includes(ownerPlayId)){
-            let pieceId = Math.ceil(Math.random() * Math.random() * 10000);
-            let ownerPlayId = `${owner}-${pieceId}`;
+            pieceId = Math.ceil(Math.random() * Math.random() * 10000);
+            ownerPlayId = `${owner}-${pieceId}`;
         }
 
         const newPlayesMade = [...playsMade, ownerPlayId]
