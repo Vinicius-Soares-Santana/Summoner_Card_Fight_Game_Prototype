@@ -427,7 +427,7 @@ function WarRoomChallenge(props){
             </div>
             
             <div className="OptionsDiv">
-                {sizeOptions.map((option) => <button disabled={lockBigger && option>2} className={`OptionButton ${chosenOption === option ? 'is-selected' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
+                {sizeOptions.map((option) => <button disabled={lockBigger && option>2} className={`OptionButton ${chosenOption === option ? 'is-selected' : ''} ${lockBigger && option>2 ? 'disabled' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
             </div>
 
             {result && <p>{result}</p>}
