@@ -64,7 +64,7 @@ function WarRoomChallenge(props){
         }
     }
 
-    function checkHouseScore(mainCoord){
+    function checkHouseScore(mainCoord ,newBoard){
         let PlayerHouseScore = 0;
         let EnemyHouseScore = 0;
         let houseEmptyScorePlayer = 0;
@@ -111,7 +111,7 @@ function WarRoomChallenge(props){
         for(let cordY = 1; cordY <= maxCordY; cordY++){
             for(let cordX = 0; cordX <= maxCordX; cordX++){
 
-                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX})
+                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX}, newBoard)
 
                 PlayerScore += PlayerHouseScore;
                 EnemyScore += EnemyHouseScore;
@@ -298,7 +298,7 @@ function WarRoomChallenge(props){
 
                             for (let cordValidCheckPoints of validCoordinates){
 
-                                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX})
+                                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX}, resultBoard)
 
                                 score += EnemyHouseScore
 
