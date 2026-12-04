@@ -2,17 +2,29 @@ import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 
 function WarRoomChallenge(props){
-    const [board, setBoard] =  useState({5: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                        4: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                        3: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                        2: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                        1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
+    const [board, setBoard] =  useState({
+                                        10: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        9: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        8: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        7: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        6: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        5: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        4: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        3: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        2: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        1: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],})
 
-    const [previewBoard, setPreviewBoard] =  useState({ 5: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                                        4: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                                        3: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                                        2: ['empty', 'empty', 'empty', 'empty', 'empty'],
-                                                        1: ['empty', 'empty', 'empty', 'empty', 'empty'],})
+    const [previewBoard, setPreviewBoard] =  useState({
+                                        10: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        9: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        8: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        7: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        6: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        5: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        4: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        3: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        2: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
+                                        1: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],})
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
