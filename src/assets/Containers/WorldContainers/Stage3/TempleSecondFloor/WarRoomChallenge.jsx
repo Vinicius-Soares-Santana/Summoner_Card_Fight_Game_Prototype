@@ -26,6 +26,7 @@ function WarRoomChallenge(props){
                                         2: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
                                         1: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],})
     const [chosenOption, setChosenoption] = useState(null);
+    const [playsMade, setPlaysMade] = useState({});
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
     const sizeOptions = [2, 5, 9];
@@ -46,12 +47,58 @@ function WarRoomChallenge(props){
         setChosenoption(Op);
     }
 
+    function checkCordinate(cordinate){
+        const maxCordY = Object.keys(board).length;
+        const maxCordX = board[1].length - 1;
+        if(cordinate.y > 0 && cordinate.y <= maxCordY && cordinate.x >= 0 && cordinate.x <= maxCordX){
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function checkScore(newBoard){
+        let PlayerScore = 0;
+        let EnemyScore = 0;
+        let emptyScorePlayer = 0;
+        let emptyScoreEnemy = 0;
+
+        const maxCordY = Object.keys(newBoard).length;
+        const maxCordX = newBoard[1].length - 1;
+        
+        for(let opt of sizeOptions){
+            for(let cordY = 1; cordY <= maxCordY; cordY++){
+                for(let cordX = 0; cordX <= maxCordX; cordX++){
+                    let houseValue = newBoard[cordY][cordX]
+                    let houseOwner = houseValue.split("-")[0]
+
+                    let connectionsToCheck = [{x: cordX + 1, y:cordY}, {x: cordX -1, y:cordY}, 
+                                                {x: cordX, y:cordY + 1}, {x: cordX, y:cordY - 1},]
+
+                    for(let currentCoordNeghbor of connectionsToCheck){
+                        if(checkCordinate(currentCoordNeghbor)){
+                            let coordNeighborValue = newBoard[currentCoordNeghbor.y][currentCoordNeghbor.x]
+                            let coordNeighborOwner = coordNeighborValue.split("-")[0]
+                            if(coordNeighborOwner == houseOwner && coordNeighborValue != houseValue){
+                                if(houseOwner == 'player') {PlayerScore += 1};
+                                if(houseOwner == 'enemy') {EnemyScore += 1};
+                            } else if(coordNeighborOwner == 'empty'){
+                                if(houseOwner == 'player') {emptyScorePlayer += 1};
+                                if(houseOwner == 'enemy') {emptyScoreEnemy += 1};
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
+        return {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy}
+
+    }
+
 
     function checkEndGame(result, board){
         let SetResult = true;
-        let PlayerScore = 0;
-        let EnemyScore = 0;
-        let emptyScore = 0;
 
         const maxCordY = Object.keys(board).length;
         const maxCordX = board[1].length - 1;
@@ -59,10 +106,6 @@ function WarRoomChallenge(props){
         for(let opt of sizeOptions){
             for(let cordY = 1; cordY <= maxCordY; cordY++){
                 for(let cordX = 0; cordX <= maxCordX; cordX++){
-                    let houseValue = board[cordY][cordX]
-                    if(houseValue == 'player') PlayerScore += 1;
-                    if(houseValue == 'enemy') EnemyScore += 1;
-                    if(houseValue == 'empty') emptyScore += 1;
 
                     const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board);
                     if(playValid) SetResult = false;
@@ -72,10 +115,9 @@ function WarRoomChallenge(props){
 
 
         if(result == null && SetResult){
-            PlayerScore = PlayerScore/3;
-            EnemyScore = EnemyScore/3;
-            emptyScore = emptyScore/3;
-            if(PlayerScore > EnemyScore){EnemyScore += emptyScore} else {PlayerScore+=emptyScore}
+            let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkScore(board)
+
+            if(PlayerScore > EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
 
             if(PlayerScore > EnemyScore) setResult('player');
             if(PlayerScore < EnemyScore) setResult('enemy');
@@ -116,11 +158,13 @@ function WarRoomChallenge(props){
     }
 
     function testPlay(validCoordinates, owner, currentBoard){
+        const pieceId = Math.random() * Math.random() * 10000;
+        const ownerPlayId = `${owner}-${pieceId}`;
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
             const cordKey = cord.y;
             let cordValueList = [...newBoard[cord.y]];
-            cordValueList[cord.x] = owner;
+            cordValueList[cord.x] = ownerPlayId;
 
             newBoard = {...newBoard, [cordKey]: cordValueList};
         }
