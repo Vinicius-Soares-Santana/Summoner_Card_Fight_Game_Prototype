@@ -91,6 +91,10 @@ function WarRoomChallenge(props){
                 }
             }
         }
+        PlayerScore = PlayerScore/3;
+        EnemyScore = EnemyScore/3;
+        emptyScorePlayer = emptyScorePlayer/3;
+        emptyScoreEnemy = emptyScoreEnemy/3;
 
         return {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy}
 
