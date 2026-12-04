@@ -51,6 +51,7 @@ function WarRoomChallenge(props){
         let SetResult = true;
         let PlayerScore = 0;
         let EnemyScore = 0;
+        let emptyScore = 0;
 
         const maxCordY = Object.keys(board).length;
         const maxCordX = board[1].length - 1;
@@ -61,6 +62,7 @@ function WarRoomChallenge(props){
                     let houseValue = board[cordY][cordX]
                     if(houseValue == 'player') PlayerScore += 1;
                     if(houseValue == 'enemy') EnemyScore += 1;
+                    if(houseValue == 'empty') emptyScore += 1;
 
                     const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board);
                     if(playValid) SetResult = false;
@@ -70,6 +72,10 @@ function WarRoomChallenge(props){
 
 
         if(result == null && SetResult){
+            PlayerScore = PlayerScore/3;
+            EnemyScore = EnemyScore/3;
+            if(PlayerScore > EnemyScore){PlayerScore += emptyScore} else {EnemyScore+=emptyScore}
+
             if(PlayerScore > EnemyScore) setResult('player');
             if(PlayerScore < EnemyScore) setResult('enemy');
             if(PlayerScore == EnemyScore) setResult('enemy');
