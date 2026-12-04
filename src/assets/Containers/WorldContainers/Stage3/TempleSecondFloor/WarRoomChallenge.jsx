@@ -28,7 +28,7 @@ function WarRoomChallenge(props){
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
-    const sizeOptions = [5, 9];
+    const sizeOptions = [2, 5, 9];
 
     
     
@@ -57,6 +57,18 @@ function WarRoomChallenge(props){
                 if(valueX == 'empty') {SetResult = false; return};
                 if(valueX == 'player') PlayerScore += 1;
                 if(valueX == 'enemy') EnemyScore += 1;
+            }
+        }
+
+        const maxCordY = Object.keys(board).length;
+        const maxCordX = board[1].length - 1;
+        
+        for(let opt of sizeOptions){
+            for(let cordY = 1; cordY <= maxCordY; cordY++){
+                for(let cordX = 0; cordX <= maxCordX; cordX++){
+                    const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board);
+                    if(playValid) SetResult = false;
+                }
             }
         }
 
