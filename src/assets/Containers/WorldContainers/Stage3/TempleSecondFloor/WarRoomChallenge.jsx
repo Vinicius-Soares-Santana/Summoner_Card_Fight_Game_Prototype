@@ -191,7 +191,7 @@ function WarRoomChallenge(props){
 
                 placePlay(play, 'enemy', board);
 
-                const finalPlayBoard = testPlay(play, owner, board)
+                const finalPlayBoard = testPlay(play, 'enemy', board)
                 checkEndGame(result, finalPlayBoard);
             }
             
