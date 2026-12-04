@@ -28,6 +28,7 @@ function WarRoomChallenge(props){
                                         1: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],})
     const [chosenOption, setChosenoption] = useState(null);
     const [playsMade, setPlaysMade] = useState([]);
+    const [lockBigger, setLockBigger] = useState(false);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
     const sizeOptions = [2, 5, 9];
@@ -40,6 +41,8 @@ function WarRoomChallenge(props){
         if(playValid){
             placePlay(validCoordinates, 'player', board);
             setPreviewBoard(board);
+            if(chosenOption > 2) setLockBigger(true);
+            if(chosenOption < 2) setLockBigger(false);
             setTurn('enemy');
         }
     }
@@ -423,7 +426,7 @@ function WarRoomChallenge(props){
             </div>
             
             <div className="OptionsDiv">
-                {sizeOptions.map((option) => <button className={`OptionButton ${chosenOption === option ? 'is-selected' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
+                {sizeOptions.map((option) => <button disabled={LockBigger} className={`OptionButton ${chosenOption === option ? 'is-selected' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
             </div>
 
             {result && <p>{result}</p>}
