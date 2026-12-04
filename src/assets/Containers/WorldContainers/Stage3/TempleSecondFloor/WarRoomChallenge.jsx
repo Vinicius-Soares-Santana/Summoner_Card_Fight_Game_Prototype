@@ -298,7 +298,7 @@ function WarRoomChallenge(props){
 
                             for (let cordValidCheckPoints of validCoordinates){
 
-                                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordY, x: cordX}, resultBoard)
+                                let {PlayerHouseScore, EnemyHouseScore, houseEmptyScorePlayer, houseEmptyScoreEnemy} = checkHouseScore({y: cordValidCheckPoints.y, x: cordValidCheckPoints.x}, resultBoard)
 
                                 score += EnemyHouseScore
 
