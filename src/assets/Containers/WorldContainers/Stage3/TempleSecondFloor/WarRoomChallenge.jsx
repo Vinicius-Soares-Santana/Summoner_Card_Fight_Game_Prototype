@@ -34,6 +34,27 @@ function WarRoomChallenge(props){
         setChosenoption(Op);
     }
 
+
+    function checkEndGame(result, board){
+        let SetResult = true;
+        let PlayerScore = 0;
+        let EnemyScore = 0;
+
+        for(let verY of Object.keys(board)){
+            for(let valueX of board[verY]){
+                if(valueX == 'empty') {SetResult = false; return};
+                if(valueX == 'player') PlayerScore += 1;
+                if(valueX == 'enemy') EnemyScore += 1;
+            }
+        }
+
+
+        if(result == null && SetResult){
+            if(PlayerScore > EnemyScore) setResult('player');
+            if(PlayerScore < EnemyScore) setResult('enemy');
+        }
+    }
+
     function validatePlay(Coordinates, numberChosen, currentBoard){
         const {cdX, cdY} = Coordinates;
         const coordinatesToVerify = [   {x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
@@ -83,6 +104,7 @@ function WarRoomChallenge(props){
 
         setBoard(newBoard);
         setPreviewBoard(newBoard);
+        checkEndGame(result, newBoard);
         
     }
 
@@ -167,28 +189,15 @@ function WarRoomChallenge(props){
             if(listOfPlays.length > 0){
                 const play = listOfPlays[Math.floor(Math.random()*listOfPlays.length)]
 
-                placePlay(play, 'enemy', board)
+                placePlay(play, 'enemy', board);
+
+                const finalPlayBoard = testPlay(play, owner, board)
+                checkEndGame(result, finalPlayBoard);
             }
             
             setTurn('player');
 
-            let SetResult = true;
-            let PlayerScore = 0;
-            let EnemyScore = 0;
-
-            for(let verY of Object.keys(board)){
-                for(let valueX of board[verY]){
-                    if(valueX == 'empty') {SetResult = false; return};
-                    if(valueX == 'player') PlayerScore += 1;
-                    if(valueX == 'enemy') EnemyScore += 1;
-                }
-            }
-
-
-            if(result == null && SetResult){
-                if(PlayerScore > EnemyScore) setResult('player');
-                if(PlayerScore < EnemyScore) setResult('enemy');
-            }
+            
                 
         }
     }, [turn, board, result])
