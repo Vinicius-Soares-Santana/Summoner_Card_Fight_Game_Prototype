@@ -52,19 +52,16 @@ function WarRoomChallenge(props){
         let PlayerScore = 0;
         let EnemyScore = 0;
 
-        for(let verY of Object.keys(board)){
-            for(let valueX of board[verY]){
-                if(valueX == 'player') PlayerScore += 1;
-                if(valueX == 'enemy') EnemyScore += 1;
-            }
-        }
-
         const maxCordY = Object.keys(board).length;
         const maxCordX = board[1].length - 1;
         
         for(let opt of sizeOptions){
             for(let cordY = 1; cordY <= maxCordY; cordY++){
                 for(let cordX = 0; cordX <= maxCordX; cordX++){
+                    let houseValue = board[cordY][cordX]
+                    if(houseValue == 'player') PlayerScore += 1;
+                    if(houseValue == 'enemy') EnemyScore += 1;
+
                     const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board);
                     if(playValid) SetResult = false;
                 }
