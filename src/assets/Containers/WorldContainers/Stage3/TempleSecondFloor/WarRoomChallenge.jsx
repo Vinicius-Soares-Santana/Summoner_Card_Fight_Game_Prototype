@@ -57,7 +57,7 @@ function WarRoomChallenge(props){
         }
     }
 
-    function checkScore(newBoard){
+    function checkTotalScore(newBoard){
         let PlayerScore = 0;
         let EnemyScore = 0;
         let emptyScorePlayer = 0;
@@ -119,7 +119,7 @@ function WarRoomChallenge(props){
 
 
         if(result == null && SetResult){
-            let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkScore(board)
+            let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkTotalScore(board)
 
             if(PlayerScore > EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
 
@@ -225,7 +225,7 @@ function WarRoomChallenge(props){
 
                             const coordinatesToVerifyForPoints = [
                                 { x: cordX, y: cordY },
-                                
+
                                 { x: cordX + 1, y: cordY },
                                 { x: cordX - 1, y: cordY },
                                 { x: cordX, y: cordY + 1 },
