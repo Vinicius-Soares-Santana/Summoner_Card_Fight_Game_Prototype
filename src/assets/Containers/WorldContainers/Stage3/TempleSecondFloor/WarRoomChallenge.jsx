@@ -75,7 +75,7 @@ function WarRoomChallenge(props){
             PlayerScore = PlayerScore/3;
             EnemyScore = EnemyScore/3;
             emptyScore = emptyScore/3;
-            if(PlayerScore > EnemyScore){PlayerScore += emptyScore} else {EnemyScore+=emptyScore}
+            if(PlayerScore > EnemyScore){EnemyScore += emptyScore} else {PlayerScore+=emptyScore}
 
             if(PlayerScore > EnemyScore) setResult('player');
             if(PlayerScore < EnemyScore) setResult('enemy');
