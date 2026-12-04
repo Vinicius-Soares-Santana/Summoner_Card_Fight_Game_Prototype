@@ -159,9 +159,21 @@ function WarRoomChallenge(props){
 
     function validatePlay(Coordinates, numberChosen, currentBoard){
         const {cdX, cdY} = Coordinates;
-        const coordinatesToVerify = [   {x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
-                                        {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1}, {x: cdX + 1, y:cdY +1}, 
-                                        {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, {x: cdX - 1, y:cdY - 1}, ]
+        let coordinatesToVerify;
+        switch(numberChosen){
+            case 2:
+                coordinatesToVerify = [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}];
+                break;
+            case 5:
+                coordinatesToVerify = [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
+                                        {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1},];
+                break;
+            case 9:
+                coordinatesToVerify = [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY +1}, 
+                                        {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, 
+                                        {x: cdX - 1, y:cdY - 1},];
+                break;
+        } 
 
         let playValid = true;
         let validCoordinates = [];
