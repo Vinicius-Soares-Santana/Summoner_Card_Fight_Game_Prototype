@@ -77,9 +77,11 @@ function WarRoomChallenge(props){
         let validCoordinates = [];
 
         for (let i=0; i<numberChosen; i++){
+            let boardSizeY = Object.keys(currentBoard).length
+            let boardSizeX = currentBoard[Math.max(Number(Object.keys(currentBoard)))].length
             const currentC = coordinatesToVerify[i]
             let placeValue = null;
-            if(currentC.y > 0 && currentC.y < 6 && currentC.x >=0 && currentC.x < 5){
+            if(currentC.y > 0 && currentC.y <= boardSizeY && currentC.x >= 0 && currentC.x < boardSizeX){
                 currentBoard[currentC.y][currentC.x] ? placeValue = currentBoard[currentC.y][currentC.x] : placeValue = null;
 
                 if(placeValue != null){
