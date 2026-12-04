@@ -159,7 +159,51 @@ function WarRoomChallenge(props){
 
                             score += 1
 
+                            const coordinatesToVerifyForPoints = [
+                                // Centro
+                                { x: cordX, y: cordY },
+                              
+                                // Ao redor do centro — completa o 3×3
+                                { x: cordX + 1, y: cordY },
+                                { x: cordX - 1, y: cordY },
+                                { x: cordX, y: cordY + 1 },
+                                { x: cordX, y: cordY - 1 },
+                                { x: cordX + 1, y: cordY + 1 },
+                                { x: cordX + 1, y: cordY - 1 },
+                                { x: cordX - 1, y: cordY + 1 },
+                                { x: cordX - 1, y: cordY - 1 },
+                              
+                                // Borda externa — completa o 5×5
+                                { x: cordX - 2, y: cordY - 2 },
+                                { x: cordX - 1, y: cordY - 2 },
+                                { x: cordX,     y: cordY - 2 },
+                                { x: cordX + 1, y: cordY - 2 },
+                                { x: cordX + 2, y: cordY - 2 },
+                              
+                                { x: cordX - 2, y: cordY - 1 },
+                                { x: cordX + 2, y: cordY - 1 },
+                              
+                                { x: cordX - 2, y: cordY },
+                                { x: cordX + 2, y: cordY },
+                              
+                                { x: cordX - 2, y: cordY + 1 },
+                                { x: cordX + 2, y: cordY + 1 },
+                              
+                                { x: cordX - 2, y: cordY + 2 },
+                                { x: cordX - 1, y: cordY + 2 },
+                                { x: cordX,     y: cordY + 2 },
+                                { x: cordX + 1, y: cordY + 2 },
+                                { x: cordX + 2, y: cordY + 2 },
+                              ];
+
+
                             const resultBoard = testPlay(validCoordinates, 'enemy', board);
+
+                            for(let cordForPoints of coordinatesToVerifyForPoints){
+                                letboardHouseValue = resultBoard[cordForPoints.y][cordForPoints.x] ?? null
+                                if(letboardHouseValue == 'enemy') score += 1
+
+                            }
 
                             for(let opt2 of sizeOptions){
                                 for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
@@ -183,7 +227,6 @@ function WarRoomChallenge(props){
                                                 }
                                             }
 
-                                            if(playerScoreCount > enemyScoreCount) score -= 1;
                                             if(playerScoreCount < enemyScoreCount) score += 1;
 
                                         }
