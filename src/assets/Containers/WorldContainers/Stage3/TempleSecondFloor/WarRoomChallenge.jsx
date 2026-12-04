@@ -26,7 +26,7 @@ function WarRoomChallenge(props){
                                         2: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
                                         1: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],})
     const [chosenOption, setChosenoption] = useState(null);
-    const [playsMade, setPlaysMade] = useState({});
+    const [playsMade, setPlaysMade] = useState([]);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
     const sizeOptions = [2, 5, 9];
@@ -189,8 +189,19 @@ function WarRoomChallenge(props){
     }
 
     function testPlay(validCoordinates, owner, currentBoard){
-        const pieceId = Math.ceil(Math.random() * Math.random() * 10000);
-        const ownerPlayId = `${owner}-${pieceId}`;
+        let pieceId = Math.ceil(Math.random() * Math.random() * 10000);
+        let ownerPlayId = `${owner}-${pieceId}`;
+
+        while(playsMade.includes(ownerPlayId)){
+            let pieceId = Math.ceil(Math.random() * Math.random() * 10000);
+            let ownerPlayId = `${owner}-${pieceId}`;
+        }
+
+        const newPlayesMade = [...playsMade, ownerPlayId]
+
+        setPlaysMade(newPlayesMade);
+
+
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
             const cordKey = cord.y;
