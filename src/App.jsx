@@ -31,6 +31,7 @@ import RoyalRitualRoom from './assets/Containers/WorldContainers/Stage3/TempleSe
 import VizierRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/VizierRoom';
 import WarRoom from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/WarRoom';
 import RoyalHall from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/RoyalHall';
+import WarRoomChallenge from './assets/Containers/WorldContainers/Stage3/TempleSecondFloor/WarRoomChallenge';
 import SelectCreaturesScreen from './assets/Containers/SelectCreaturesScreen';
 import Shop from './assets/Containers/Shop';
 import PlayerUDI from './assets/Containers/PlayerUDI';
@@ -70,6 +71,7 @@ const router = createBrowserRouter(
           <Route path="vizierroom" element={<VizierRoom />} />
           <Route path="warroom" element={<WarRoom />} />
           <Route path="royalhall" element={<RoyalHall />} />
+          <Route path="warroomchallenge" element={<WarRoomChallenge />} />
         </Route>
 
       </Route>
