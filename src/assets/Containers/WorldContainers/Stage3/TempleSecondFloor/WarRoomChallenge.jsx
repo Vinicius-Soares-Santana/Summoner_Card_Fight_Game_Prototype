@@ -28,7 +28,7 @@ function WarRoomChallenge(props){
     const [chosenOption, setChosenoption] = useState(null);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
-    const sizeOptions = [1, 5, 9];
+    const sizeOptions = [5, 9];
 
     
     
