@@ -268,7 +268,7 @@ function WarRoomChallenge(props){
                                 let boardSizeX = resultBoard[Math.max(...Object.keys(resultBoard).map((num) => Number(num)))].length
                                 if(cordForPoints.y > 0 && cordForPoints.y <= boardSizeY && cordForPoints.x >= 0 && cordForPoints.x < boardSizeX){
                                     let boardHouseValue = resultBoard[cordForPoints.y][cordForPoints.x] ?? null
-                                    if(boardHouseValue == 'enemy') score += 1
+                                    if(boardHouseValue.includes('enemy')) score += 1
                                 }
 
                             }
@@ -286,10 +286,10 @@ function WarRoomChallenge(props){
 
                                             for(let yHouses of Object.keys(resultResponse)){
                                                 for(let xHouse of resultResponse[yHouses]){
-                                                    if(xHouse == 'player'){
+                                                    if(xHouse.includes('player')){
                                                         playerScoreCount += 1;
                                                     } 
-                                                    if(xHouse == 'enemy'){{
+                                                    if(xHouse.includes('enemy')){{
                                                         enemyScoreCount += 1;
                                                     }}
                                                 }
