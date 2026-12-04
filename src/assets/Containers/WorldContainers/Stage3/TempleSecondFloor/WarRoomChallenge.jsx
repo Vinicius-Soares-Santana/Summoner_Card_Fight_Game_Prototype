@@ -162,7 +162,7 @@ function WarRoomChallenge(props){
     }
 
     function testPlay(validCoordinates, owner, currentBoard){
-        const pieceId = Math.random() * Math.random() * 10000;
+        const pieceId = Math.ceil(Math.random() * Math.random() * 10000);
         const ownerPlayId = `${owner}-${pieceId}`;
         let newBoard = {...currentBoard}
         for (const cord of validCoordinates){
