@@ -1,0 +1,159 @@
+.WarRoomChallenge {
+    --war-bg: #16121f;
+    --war-panel: #241c30;
+    --war-border: #63547a;
+    --war-empty: #342c3e;
+    --war-player: #9b72e6;
+    --war-enemy: #d37b5a;
+    --war-valid: #59cda3;
+    --war-invalid: #e66a79;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 1.5rem);
+    width: min(100%, 50rem);
+    margin: 1.5rem auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    color: #f5edf8;
+    background: radial-gradient(circle at 50% 0%, #3e2c4c, var(--war-bg) 68%);
+    border: 1px solid var(--war-border);
+    border-radius: 1rem;
+    box-shadow: 0 1rem 2.5rem #09060e80;
+  }
+  
+  .WarRoomChallenge *,
+  .WarRoomChallenge *::before,
+  .WarRoomChallenge *::after {
+    box-sizing: border-box;
+  }
+  
+  /* O componente renderiza exatamente 100 botões em sequência. */
+  .WarRoomChallenge .BoardDiv {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0, 1fr));
+    gap: clamp(2px, 0.5vw, 5px);
+    width: min(100%, 40rem);
+    padding: clamp(0.4rem, 1.5vw, 0.8rem);
+    background: #100d16;
+    border: 1px solid #88729c;
+    border-radius: 0.65rem;
+    box-shadow: inset 0 0 1.2rem #0009, 0 0.4rem 1.2rem #0006;
+  }
+
+
+.WarRoomChallenge .boardPiece {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1;
+    padding: 0;
+    border: 1px solid #594d64;
+    border-radius: 0.18rem;
+    background: var(--war-empty);
+    box-shadow: inset 0 1px 0 #ffffff0c;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+  }
+  
+  /* As casas ocupadas têm nomes como player-123 e enemy-456. */
+  .WarRoomChallenge .boardPiece[class*="player-"] {
+    background: var(--war-player);
+    border-color: #d8c2ff;
+    box-shadow: inset 0 0 0 2px #ffffff26, inset 0 -0.25rem 0 #412c7355;
+  }
+  
+  .WarRoomChallenge .boardPiece[class*="enemy-"] {
+    background: var(--war-enemy);
+    border-color: #ffd0b2;
+    box-shadow: inset 0 0 0 2px #ffffff21, inset 0 -0.25rem 0 #6a2e2055;
+  }
+  
+  /* A prévia tem prioridade sobre a cor da casa ocupada. */
+  .WarRoomChallenge .boardPiece.preview.valid {
+    background: var(--war-valid);
+    border-color: #d2ffed;
+    box-shadow: inset 0 0 0 2px #0b644b80, 0 0 0.6rem #59cda370;
+  }
+  
+  .WarRoomChallenge .boardPiece.preview.invalid {
+    background: var(--war-invalid);
+    border-color: #ffd4d9;
+    box-shadow: inset 0 0 0 2px #791c2d80, 0 0 0.6rem #e66a7970;
+  }
+  
+  .WarRoomChallenge .boardPiece:hover {
+    border-color: #fff4cc;
+  }
+  
+  .WarRoomChallenge .boardPiece:focus-visible,
+  .WarRoomChallenge .OptionButton:focus-visible {
+    outline: 3px solid #ffe4a1;
+    outline-offset: 2px;
+    position: relative;
+    z-index: 1;
+  }
+
+.WarRoomChallenge .OptionsDiv {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    width: 100%;
+  }
+  
+  .WarRoomChallenge .OptionButton {
+    min-width: 4.5rem;
+    min-height: 3rem;
+    padding: 0.6rem 1.1rem;
+    color: #f8eefb;
+    background: var(--war-panel);
+    border: 1px solid #8d77a0;
+    border-radius: 0.5rem;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+  }
+  
+  .WarRoomChallenge .OptionButton:hover {
+    background: #4c385c;
+    border-color: #d6b7eb;
+    transform: translateY(-2px);
+  }
+  
+  .WarRoomChallenge .OptionButton:active {
+    transform: translateY(0);
+  }
+  
+  /* Opcional: adicione a classe is-selected no JSX para manter a seleção visível. */
+  .WarRoomChallenge .OptionButton.is-selected {
+    color: #23152d;
+    background: #e3c4ff;
+    border-color: #fff0c9;
+    box-shadow: 0 0 0 2px #9b72e680;
+  }
+  
+  @media (max-width: 30rem) {
+    .WarRoomChallenge {
+      margin: 0.75rem auto;
+      padding: 0.75rem;
+    }
+  
+    .WarRoomChallenge .OptionsDiv {
+      gap: 0.5rem;
+    }
+  
+    .WarRoomChallenge .OptionButton {
+      min-width: 3.75rem;
+    }
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .WarRoomChallenge .boardPiece,
+    .WarRoomChallenge .OptionButton {
+      transition: none;
+    }
+  }
+  

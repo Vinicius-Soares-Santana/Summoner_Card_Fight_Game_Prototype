@@ -402,6 +402,8 @@ function WarRoomChallenge(props){
                 {sizeOptions.map((option) => <button className={`OptionButton ${chosenOption === option ? 'is-selected' : ''}`} key={option} onClick={() => handleClickOption(option)} >{option}</button>)}
             </div>
 
+            {result && <p>{result}</p>}
+
 
         </div>
     )
