@@ -144,6 +144,8 @@ function WarRoomChallenge(props){
 
                             score += opt
 
+                            score += 1
+
                             const resultBoard = testPlay(validCoordinates, 'enemy', board);
 
                             for(let opt2 of sizeOptions){
