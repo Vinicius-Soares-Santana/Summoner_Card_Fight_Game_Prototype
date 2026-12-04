@@ -269,12 +269,12 @@ function WarRoomChallenge(props){
                         const {playValid, validCoordinates} = validatePlay({cdY: cordY, cdX: cordX}, opt, board);
 
                         if(playValid){
-                            let coordinatesUse = {  2: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}], 
-                                                    5: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
-                                                                {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1},], 
-                                                    9: [{x: cdX, y:cdY}, {x: cdX + 1, y:cdY +1}, 
-                                                            {x: cdX + 1, y:cdY - 1}, {x: cdX - 1, y:cdY + 1}, 
-                                                            {x: cdX - 1, y:cdY - 1},]
+                            let coordinatesUse = {  2: [{x: cordX, y:cordY}, {x: cordX + 1, y:cordY}], 
+                                                    5: [{x: cordX, y:cordY}, {x: cordX + 1, y:cordY}, {x: cordX -1, y:cordY}, 
+                                                                {x: cordX, y:cordY + 1}, {x: cordX, y:cordY - 1},], 
+                                                    9: [{x: cordX, y:cordY}, {x: cordX + 1, y:cordY +1}, 
+                                                            {x: cordX + 1, y:cordY - 1}, {x: cordX - 1, y:cordY + 1}, 
+                                                            {x: cordX - 1, y:cordY - 1},]
                                                 } 
 
 
