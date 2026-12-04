@@ -177,6 +177,7 @@ function WarRoomChallenge(props){
                                 }
                             }
 
+                            score = score > 0 ? score : 1;
                             for(let copie=0; copie <= score; copie++){
                                 listOfPlays.push(validCoordinates);
                             }
