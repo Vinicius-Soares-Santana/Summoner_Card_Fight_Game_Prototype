@@ -224,10 +224,8 @@ function WarRoomChallenge(props){
                             score += 1
 
                             const coordinatesToVerifyForPoints = [
-                                // Centro
                                 { x: cordX, y: cordY },
-                              
-                                // Ao redor do centro — completa o 3×3
+                                
                                 { x: cordX + 1, y: cordY },
                                 { x: cordX - 1, y: cordY },
                                 { x: cordX, y: cordY + 1 },
@@ -237,7 +235,6 @@ function WarRoomChallenge(props){
                                 { x: cordX - 1, y: cordY + 1 },
                                 { x: cordX - 1, y: cordY - 1 },
                               
-                                // Borda externa — completa o 5×5
                                 { x: cordX - 2, y: cordY - 2 },
                                 { x: cordX - 1, y: cordY - 2 },
                                 { x: cordX,     y: cordY - 2 },
