@@ -200,8 +200,12 @@ function WarRoomChallenge(props){
                             const resultBoard = testPlay(validCoordinates, 'enemy', board);
 
                             for(let cordForPoints of coordinatesToVerifyForPoints){
-                                letboardHouseValue = resultBoard[cordForPoints.y][cordForPoints.x] ?? null
-                                if(letboardHouseValue == 'enemy') score += 1
+                                let boardSizeY = Object.keys(resultBoard).length
+                                let boardSizeX = resultBoard[Math.max(...Object.keys(resultBoard).map((num) => Number(num)))].length
+                                if(cordForPoints.y > 0 && cordForPoints.y <= boardSizeY && cordForPoints.x >= 0 && cordForPoints.x < boardSizeX){
+                                    let boardHouseValue = resultBoard[cordForPoints.y][cordForPoints.x] ?? null
+                                    if(boardHouseValue == 'enemy') score += 1
+                                }
 
                             }
 
