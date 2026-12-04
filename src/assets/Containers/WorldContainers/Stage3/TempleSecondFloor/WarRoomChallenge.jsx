@@ -148,7 +148,7 @@ function WarRoomChallenge(props){
         if(result == null && SetResult){
             let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkTotalScore(board)
 
-            if(PlayerScore > EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
+            if(PlayerScore >= EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
 
             if(PlayerScore > EnemyScore) setResult('player');
             if(PlayerScore < EnemyScore) setResult('enemy');
