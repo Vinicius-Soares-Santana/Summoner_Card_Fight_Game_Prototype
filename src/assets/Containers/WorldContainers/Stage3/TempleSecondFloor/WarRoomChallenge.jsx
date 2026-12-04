@@ -190,9 +190,6 @@ function WarRoomChallenge(props){
                 const play = listOfPlays[Math.floor(Math.random()*listOfPlays.length)]
 
                 placePlay(play, 'enemy', board);
-
-                const finalPlayBoard = testPlay(play, 'enemy', board)
-                checkEndGame(result, finalPlayBoard);
             }
             
             setTurn('player');
