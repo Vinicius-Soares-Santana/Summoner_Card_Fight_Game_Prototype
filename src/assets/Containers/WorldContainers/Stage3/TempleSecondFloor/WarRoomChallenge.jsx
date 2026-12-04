@@ -330,27 +330,27 @@ function WarRoomChallenge(props){
 
                             
 
-                            for(let opt2 of sizeOptions){
-                                for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
-                                    for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
-                                        const {playValid: playValid2, validCoordinates: validCoordinates2} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
+                            // for(let opt2 of sizeOptions){
+                            //     for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
+                            //         for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
+                            //             const {playValid: playValid2, validCoordinates: validCoordinates2} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard);
 
-                                        if(playValid2){
+                            //             if(playValid2){
 
-                                            const {newBoard: resultResponse, ownerPlayId:_ } = testPlay(validCoordinates2, 'player', resultBoard);
+                            //                 const {newBoard: resultResponse, ownerPlayId:_ } = testPlay(validCoordinates2, 'player', resultBoard);
 
-                                            let {PlayerScore: PlayerScore2,
-                                                EnemyScore: EnemyScore2, 
-                                                emptyScorePlayer: emptyScorePlayer2, 
-                                                emptyScoreEnemy: emptyScoreEnemy2} = checkTotalScore(resultResponse)
+                            //                 let {PlayerScore: PlayerScore2,
+                            //                     EnemyScore: EnemyScore2, 
+                            //                     emptyScorePlayer: emptyScorePlayer2, 
+                            //                     emptyScoreEnemy: emptyScoreEnemy2} = checkTotalScore(resultResponse)
 
 
-                                            if(PlayerScore2 > EnemyScore2) {score += EnemyScore2 + emptyScoreEnemy2} else {score += EnemyScore2};
+                            //                 if(PlayerScore2 > EnemyScore2) {score += EnemyScore2 + emptyScoreEnemy2} else {score += EnemyScore2};
 
-                                        }
-                                    }
-                                }
-                            }
+                            //             }
+                            //         }
+                            //     }
+                            // }
 
                             score = score > 0 ? score : 1;
                             for(let copie=0; copie <= score; copie++){
