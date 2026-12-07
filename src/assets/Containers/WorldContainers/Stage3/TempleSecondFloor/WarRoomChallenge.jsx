@@ -156,7 +156,7 @@ function WarRoomChallenge(props){
             noPlaysLeft = true
             for(let opt of sizeOptions){
                 if(currentPlayer == 'enemy' && lockBiggerIA && opt > 2) continue
-                if(currentPlayer == 'player' && lockBigger&& opt > 2) continue
+                if(currentPlayer == 'player' && lockBigger && opt > 2) continue
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
