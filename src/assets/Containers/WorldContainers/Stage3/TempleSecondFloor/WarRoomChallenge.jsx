@@ -29,6 +29,7 @@ function WarRoomChallenge(props){
     const [chosenOption, setChosenoption] = useState(null);
     const [playsMade, setPlaysMade] = useState([]);
     const [lockBigger, setLockBigger] = useState(false);
+    const [lockBiggerIA, setLockBiggerIA] = useState(false);
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
     const sizeOptions = [2, 5, 9];
@@ -267,6 +268,7 @@ function WarRoomChallenge(props){
            
             
             for(let opt of sizeOptions){
+                if(setLockBiggerIA && opt > 2) continue
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
@@ -382,6 +384,9 @@ function WarRoomChallenge(props){
                 const play = listOfPlays[Math.floor(Math.random()*listOfPlays.length)]
 
                 placePlay(play, 'enemy', board);
+
+                if(!lockBiggerIA && play.length > 2) setLockBiggerIA(true);
+                else if(lockBiggerIA && play.length < 3) setLockBiggerIA(false);
             }
             
             setTurn('player');
