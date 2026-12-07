@@ -19,6 +19,7 @@ import './Stage3Main.css';
 function Stage3Main(props){
   const currentWorldStage = useSelector((state) => state.worldState.currentWorldStage);
   const currentWorldLevel = useSelector((state) => state.worldState.worldCurrentLevel);
+  const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
   const currentShopLevel = useSelector((state) => state.shop.ShopLevel);
   
 
