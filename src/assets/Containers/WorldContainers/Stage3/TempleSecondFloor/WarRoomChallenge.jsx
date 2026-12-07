@@ -142,7 +142,7 @@ function WarRoomChallenge(props){
     }
 
 
-    function checkEndGame(result, board, setEnd = true){
+    function checkEndGame(result, board){
         let SetResult = true;
 
         const maxCordY = Object.keys(board).length;
@@ -173,29 +173,17 @@ function WarRoomChallenge(props){
 
         if(outOfPlays.length > 0) SetResult = true;
 
-        if(setEnd){
-            if(result == null && SetResult){
-                let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkTotalScore(board)
-    
-                if(PlayerScore >= EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
-    
-                if(PlayerScore > EnemyScore) setResult('player');
-                if(PlayerScore < EnemyScore) setResult('enemy');
-                if(PlayerScore == EnemyScore) setResult('enemy');
-            }
-        } else {
-            let winner;
-            if(result == null && SetResult){
-                let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkTotalScore(board)
-    
-                if(PlayerScore >= EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
-    
-                if(PlayerScore > EnemyScore) winner = 'player';
-                if(PlayerScore < EnemyScore) winner = 'enemy';
-                if(PlayerScore == EnemyScore) winner = 'enemy';
-            }
-            return {winner, SetResult}
+
+        if(result == null && SetResult){
+            let {PlayerScore, EnemyScore, emptyScorePlayer, emptyScoreEnemy} = checkTotalScore(board)
+
+            if(PlayerScore >= EnemyScore){EnemyScore += emptyScoreEnemy} else {PlayerScore+=emptyScorePlayer}
+
+            if(PlayerScore > EnemyScore) setResult('player');
+            if(PlayerScore < EnemyScore) setResult('enemy');
+            if(PlayerScore == EnemyScore) setResult('enemy');
         }
+        
         
     }
 
