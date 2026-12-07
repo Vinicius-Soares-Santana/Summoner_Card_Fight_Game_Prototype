@@ -208,7 +208,7 @@ function WarRoomChallenge(props){
                 }
 
                 for (let conectCoordinate of connectionsCoordinates(currentC.x, currentC.y)){
-                    if(checkCordinate({x: conectCoordinate.x, y: currentC.y})){
+                    if(checkCordinate({x: conectCoordinate.x, y: conectCoordinate.y})){
                         let cordValue = currentBoard[conectCoordinate.y][conectCoordinate.x].split("-")[0]
                         if(cordValue == turnOwner) connection = true;
                     };
