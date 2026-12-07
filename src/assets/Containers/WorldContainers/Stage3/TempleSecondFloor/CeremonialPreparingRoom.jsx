@@ -18,7 +18,7 @@ function CeremonialPreparingRoom(props){
 
     function handleClickWardrobe(PlayerCurrentApperance){
       if(!playerAvailableAppearances.includes('ceremonial')){ 
-        dispatch(playerAvailableAppearances.addAvailableAppearence('ceremonial'));
+        dispatch(playerWorldActions.addAvailableAppearence('ceremonial'));
         dispatch(playerWorldActions.changeDialog({
           image: '',
           title: 'Shop Updated',

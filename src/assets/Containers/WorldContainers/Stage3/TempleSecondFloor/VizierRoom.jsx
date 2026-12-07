@@ -15,7 +15,7 @@ export default function VizierRoom() {
 
   function handleClickVizirRobe(playerCurrentAppearance){
     if(!playerAvailableAppearances.includes('vizir')) {
-      dispatch(playerAvailableAppearances.addAvailableAppearence('vizir'))
+      dispatch(playerWorldActions.addAvailableAppearence('vizir'))
       dispatch(playerWorldActions.changeDialog({
         image: '',
         title: 'Shop Updated',

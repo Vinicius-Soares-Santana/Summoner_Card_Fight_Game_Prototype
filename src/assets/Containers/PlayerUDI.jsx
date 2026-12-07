@@ -24,6 +24,9 @@ function PlayerUDI(props){
         case 'ceremonial':
             playerLookIdle = SummonerCeremonialIdle;
             break;
+        case 'vizir':
+            playerLookIdle = SummonerCeremonialIdle;
+            break;
     }
 
     function showOptionsButtons(eventName, options, nextStatus, proceedStepChoice, newBranchToAdd = null){
