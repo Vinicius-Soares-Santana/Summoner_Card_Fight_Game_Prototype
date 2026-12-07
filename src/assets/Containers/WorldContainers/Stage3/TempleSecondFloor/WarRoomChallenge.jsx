@@ -150,18 +150,21 @@ function WarRoomChallenge(props){
 
         let players = ['player', 'enemy']
         let outOfPlays = []
+        let noPlaysLeft;
         
         for (let currentPlayer of players){
+            noPlaysLeft = true
             for(let opt of sizeOptions){
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
                         const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board, currentPlayer);
                         if(playValid) SetResult = false;
+                        noPlaysLeft = false
                     }
                 }
             }
-            if(SetResult == true) outOfPlays.push(currentPlayer)
+            if(noPlaysLeft) outOfPlays.push(currentPlayer)
         }
 
         if(outOfPlays.length > 0) SetResult = true;
