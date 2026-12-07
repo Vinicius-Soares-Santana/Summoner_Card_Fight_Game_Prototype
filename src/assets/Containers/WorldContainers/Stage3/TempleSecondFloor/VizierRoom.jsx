@@ -31,7 +31,7 @@ export default function VizierRoom() {
   }
 
 
-  const vizirDeafeated = EnemiesDefeated?.includes('VizyrBoss') && (Quests?['VizirEncounter']?.questStatus == 'complete' : false);
+  const vizirDeafeated = EnemiesDefeated?.includes('VizyrBoss') && (Quests?.['VizirEncounter']?.questStatus == 'complete');
 
   return (
     <div className="SceneGrid TempleRoom VizierRoom">
