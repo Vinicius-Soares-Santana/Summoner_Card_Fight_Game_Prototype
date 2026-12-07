@@ -1,11 +1,22 @@
+import react from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { playerWorldActions } from '../../../../../store/WorldSlices/PlayerWorldSlice';
+import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
 import Vizir from '../Characters3/Vizir';
 
 export default function VizierRoom() {
+  const dispatch = useDispatch();
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
+  const playerPreviousAppearance = useSelector((state) => state.playerWorld.Appearance);
+
+  function handleClickVizirRobe(playerCurrentAppearance){
+
+  }
+
   return (
     <div className="SceneGrid TempleRoom VizierRoom">
       <ScenePiece at="E7" cols={8} rows={3}>
