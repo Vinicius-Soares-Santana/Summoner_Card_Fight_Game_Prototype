@@ -247,7 +247,7 @@ function WarRoomChallenge(props){
 
     function testPlay(validCoordinates, owner, currentBoard){
         let pieceId = Math.ceil(Math.random() * Math.random() * 10000);
-        let ownerPlayId = `${owner}-${pieceId}`;
+        let ownerPlayId = `${owner}-${pieceId}${validCoordinates.length}`;
 
         while(playsMade.includes(ownerPlayId)){
             pieceId = Math.ceil(Math.random() * Math.random() * 10000);
