@@ -147,13 +147,17 @@ function WarRoomChallenge(props){
 
         const maxCordY = Object.keys(board).length;
         const maxCordX = board[1].length - 1;
-        
-        for(let opt of sizeOptions){
-            for(let cordY = 1; cordY <= maxCordY; cordY++){
-                for(let cordX = 0; cordX <= maxCordX; cordX++){
 
-                    const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board);
-                    if(playValid) SetResult = false;
+        let players = ['player', 'enemy']
+        
+        for (let currentPlayer of players){
+            for(let opt of sizeOptions){
+                for(let cordY = 1; cordY <= maxCordY; cordY++){
+                    for(let cordX = 0; cordX <= maxCordX; cordX++){
+
+                        const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board, turnOwner = currentPlayer);
+                        if(playValid) SetResult = false;
+                    }
                 }
             }
         }
@@ -223,7 +227,7 @@ function WarRoomChallenge(props){
         }
 
         if(plays.length < 2) connection = true
-        
+
         playValid = playValid && connection;
 
         return {playValid, validCoordinates};
