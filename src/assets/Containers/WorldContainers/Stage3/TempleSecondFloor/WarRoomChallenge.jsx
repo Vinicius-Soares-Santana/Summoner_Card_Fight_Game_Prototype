@@ -149,7 +149,6 @@ function WarRoomChallenge(props){
         const maxCordX = board[1].length - 1;
 
         let players = ['player', 'enemy']
-        let outOfPlays = []
         
         for (let currentPlayer of players){
             for(let opt of sizeOptions){
@@ -161,12 +160,6 @@ function WarRoomChallenge(props){
                     }
                 }
             }
-            if(SetResult == true) outOfPlays.push(currentPlayer);
-        }
-
-        if(outOfPlays.length < players.length){
-            let nextPlayer = players.filter((p) => !outOfPlays.includes(p))
-            setTurn(nextPlayer[0]);
         }
 
 
