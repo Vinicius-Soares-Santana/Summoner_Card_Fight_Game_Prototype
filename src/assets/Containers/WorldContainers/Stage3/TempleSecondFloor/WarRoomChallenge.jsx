@@ -155,7 +155,7 @@ function WarRoomChallenge(props){
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
-                        const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board, turnOwner = currentPlayer);
+                        const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board, currentPlayer);
                         if(playValid) SetResult = false;
                     }
                 }
