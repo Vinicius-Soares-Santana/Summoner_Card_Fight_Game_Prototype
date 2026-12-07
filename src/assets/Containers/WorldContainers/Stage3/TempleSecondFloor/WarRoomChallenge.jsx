@@ -412,7 +412,7 @@ function WarRoomChallenge(props){
                                                     emptyScoreEnemy: emptyScoreEnemy2} = checkTotalScore(resultResponse)
 
 
-                                                if(PlayerScore2 > EnemyScore2) {responseTotalScore += EnemyScore2 + emptyScoreEnemy2} else {responseTotalScore += EnemyScore2};
+                                                if(PlayerScore2 >= EnemyScore2) {responseTotalScore += EnemyScore2 + emptyScoreEnemy2} else {responseTotalScore += EnemyScore2};
 
                                                 numOfResponses += 1;
 
