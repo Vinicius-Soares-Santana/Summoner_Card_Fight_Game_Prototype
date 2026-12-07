@@ -21,7 +21,7 @@ export default function VizierRoom() {
       dispatch(playerWorldActions.changeDialog({
         image: '',
         title: 'Shop Updated',
-        message: 'You\'ve obtained the vizir\'s robe, you can change appearances in the team building menu.',
+        message: 'You\'ve obtained the vizir\'s robe, you can change appearances in the Team Building menu.',
         eventName: '',
         options: ['Ok'],
         proceedStep: false,
