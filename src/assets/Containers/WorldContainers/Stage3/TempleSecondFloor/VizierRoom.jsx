@@ -11,7 +11,7 @@ import Vizir from '../Characters3/Vizir';
 export default function VizierRoom() {
   const dispatch = useDispatch();
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
-  const playerAvailableAppearances = useSelector((state) => state.playerWorld.Appearance);
+  const playerAvailableAppearances = useSelector((state) => state.playerWorld.availableAppearances);
 
   function handleClickVizirRobe(playerCurrentAppearance){
     if(!playerAvailableAppearances.includes('vizir')) {
@@ -25,7 +25,7 @@ export default function VizierRoom() {
         proceedStep: false,
       }));
     };
-    dispatch(playerAvailableAppearances.changeAppearence('vizir'));
+    dispatch(playerWorldActions.changeAppearence('vizir'));
   }
 
   return (

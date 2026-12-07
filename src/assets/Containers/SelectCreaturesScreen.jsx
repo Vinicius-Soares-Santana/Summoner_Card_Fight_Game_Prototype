@@ -26,6 +26,20 @@ function SelectCreaturesScreen(props){
   const currentSelection = useSelector((state) => state.playerWorld.selectedCreatures);
   const availableCreatures = useSelector((state) => state.playerWorld.availableCreatures);
   const previousScene = useSelector((state) => state.worldState.worldPreviousScenarioPath);
+  const currentAppearance = useSelector(
+    (state) => state.playerWorld.Appearance
+  );
+  
+  const availableAppearances = useSelector(
+    (state) => state.playerWorld.availableAppearances
+  );
+  
+  const appearanceLabels = {
+    normal: 'Normal',
+    ceremonial: 'Ceremonial robe',
+    vizir: "Vizier's robe",
+  };
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -238,6 +252,27 @@ function SelectCreaturesScreen(props){
                     </ul>
                 )}
             </section>
+
+            {availableAppearances.length > 1 && (
+              <section className="CreatureInventory">
+                <h3>Appearance</h3>
+
+                <div className="AppearanceOptions">
+                  {availableAppearances.map((appearance) => (
+                    <button
+                      type="button"
+                      key={appearance}
+                      aria-pressed={currentAppearance === appearance}
+                      onClick={() =>
+                        dispatch(playerWorldActions.changeAppearence(appearance))
+                      }
+                    >
+                      {appearanceLabels[appearance] ?? appearance}
+                    </button>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <button className="returnSelect" onClick={() => {navigate(previousScene)}}>Return</button>
 

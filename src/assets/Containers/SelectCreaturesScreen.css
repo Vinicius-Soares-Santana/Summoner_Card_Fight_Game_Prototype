@@ -543,3 +543,9 @@
   min-width: 76px;
   text-align: center;
 }
+
+.SelectCreatureScreen .AppearanceOptions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

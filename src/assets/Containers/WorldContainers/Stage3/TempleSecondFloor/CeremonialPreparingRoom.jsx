@@ -13,7 +13,7 @@ import './CeremonialPreparingRoom.css';
 
 function CeremonialPreparingRoom(props){
     const PlayerCurrentApperance = useSelector((state) => state.playerWorld.Appearance);
-    const playerAvailableAppearances = useSelector((state) => state.playerWorld.Appearance);
+    const playerAvailableAppearances = useSelector((state) => state.playerWorld.availableAppearances);
     const dispatch = useDispatch();
 
     function handleClickWardrobe(PlayerCurrentApperance){
