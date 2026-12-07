@@ -170,7 +170,7 @@ function WarRoomChallenge(props){
         }
     }
 
-    function validatePlay(Coordinates, numberChosen, currentBoard){
+    function validatePlay(Coordinates, numberChosen, currentBoard, turnOwner = turn, plays = playsMade){
         const {cdX, cdY} = Coordinates;
         let coordinatesToVerify;
         switch(numberChosen){
@@ -191,6 +191,10 @@ function WarRoomChallenge(props){
         let playValid = true;
         let validCoordinates = [];
 
+        let connection = false;
+        let connectionsCoordinates = (cdX, cdY) => {return [{x: cdX + 1, y:cdY}, {x: cdX -1, y:cdY}, 
+                                                            {x: cdX, y:cdY + 1}, {x: cdX, y:cdY - 1},];}
+
         for (let firstCord of coordinatesToVerify){
             let boardSizeY = Object.keys(currentBoard).length
             let boardSizeX = currentBoard[Math.max(...Object.keys(currentBoard).map((num) => Number(num)))].length
@@ -202,12 +206,21 @@ function WarRoomChallenge(props){
                 if(placeValue != null){
                     validCoordinates.push(currentC);
                 }
+
+                for (let conectCoordinate of connectionsCoordinates(currentC.x, currentC.y)){
+                    if(checkCordinate({x: conectCoordinate.x, y: currentC.y})){
+                        let cordValue = currentBoard[conectCoordinate.y][conectCoordinate.x].split("-")[0]
+                        if(cordValue == turnOwner) connection = true;
+                    };
+                }
                 
             }
 
             if(placeValue != 'empty'){
                 playValid = false;
             } 
+
+            playValid = playValid && connection;
         }
 
         return {playValid, validCoordinates};
