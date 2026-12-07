@@ -160,7 +160,7 @@ function WarRoomChallenge(props){
 
                         const {playValid, validCoordinates} = validatePlay({cdX: cordX, cdY: cordY}, opt, board, currentPlayer);
                         if(playValid) SetResult = false;
-                        noPlaysLeft = false
+                        noPlaysLeft = false;
                     }
                 }
             }
