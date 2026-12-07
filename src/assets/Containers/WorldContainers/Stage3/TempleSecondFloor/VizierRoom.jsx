@@ -1,9 +1,11 @@
+import { useDispatch, useSelector } from 'react-redux';
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
 import Vizir from '../Characters3/Vizir';
 
 export default function VizierRoom() {
+  const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
   return (
     <div className="SceneGrid TempleRoom VizierRoom">
       <ScenePiece at="E7" cols={8} rows={3}>
