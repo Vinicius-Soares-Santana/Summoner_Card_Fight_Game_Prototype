@@ -220,7 +220,9 @@ function WarRoomChallenge(props){
                 playValid = false;
             } 
 
-            playValid = playValid && connection && (plays.length < 3);
+            if(plays.length < 2) connection = true
+
+            playValid = playValid && connection;
         }
 
         return {playValid, validCoordinates};
