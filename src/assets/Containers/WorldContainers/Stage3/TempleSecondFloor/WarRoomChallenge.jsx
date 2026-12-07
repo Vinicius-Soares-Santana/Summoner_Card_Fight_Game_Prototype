@@ -395,6 +395,7 @@ function WarRoomChallenge(props){
 
                             if(playsMade.length > 5){
                                 for(let opt2 of sizeOptions){
+                                    if(lockBigger && opt2 > 2) continue
                                     for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
                                         for(let cordX2 = 0; cordX2 <= maxCordX; cordX2++){
                                             const {playValid: playValid2, validCoordinates: validCoordinates2} = validatePlay({cdY: cordY2, cdX: cordX2}, opt2, resultBoard, 'player');
