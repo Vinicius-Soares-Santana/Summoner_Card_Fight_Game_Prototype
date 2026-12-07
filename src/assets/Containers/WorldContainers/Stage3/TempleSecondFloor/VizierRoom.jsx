@@ -11,7 +11,6 @@ import Vizir from '../Characters3/Vizir';
 export default function VizierRoom() {
   const dispatch = useDispatch();
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
-  const playerPreviousAppearance = useSelector((state) => state.playerWorld.Appearance);
 
   function handleClickVizirRobe(playerCurrentAppearance){
 
