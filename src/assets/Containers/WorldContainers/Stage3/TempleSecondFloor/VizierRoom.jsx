@@ -50,6 +50,7 @@ export default function VizierRoom() {
           ) : (
           <ScenePiece at="F12" cols={2} rows={3}>
               <button className="VizirRobe" onClick={() => handleClickVizirRobe(playerCurrentAppearance)}>
+                Vizir's Robe
               </button>
           </ScenePiece>))}
 
