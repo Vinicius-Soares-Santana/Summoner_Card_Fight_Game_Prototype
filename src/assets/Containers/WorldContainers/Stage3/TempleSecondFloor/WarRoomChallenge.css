@@ -31,7 +31,7 @@
   /* O componente renderiza exatamente 100 botões em sequência. */
   .WarRoomChallenge .BoardDiv {
     display: grid;
-    grid-template-columns: repeat(10, minmax(0, 1fr));
+    grid-template-columns: repeat(14, minmax(0, 1fr));
     gap: clamp(2px, 0.5vw, 5px);
     width: min(100%, 40rem);
     padding: clamp(0.4rem, 1.5vw, 0.8rem);
