@@ -4,7 +4,6 @@ const initialState = {Health: 50,
                       MaxHealth: 70,
                       Gold: 0,
                       Appearance: 'normal',
-                      previousAppearance: 'normal',
                       availableAppearances: ['normal'],
                       Items: [],
                       availableCreatures: ['BabyDragon', 'Fluffy', 'Slime'],
@@ -149,9 +148,6 @@ const PlayerWorldSlice = createSlice({
     },
     changeAppearence: (state, action) => {
       state.Appearance = action.payload;
-    },
-    changePreviousAppearence: (state, action) => {
-      state.previousAppearance = action.payload;
     },
     addAvailableAppearence: (state, action) => {
       if(!state.availableAppearances.includes(action.payload)){
