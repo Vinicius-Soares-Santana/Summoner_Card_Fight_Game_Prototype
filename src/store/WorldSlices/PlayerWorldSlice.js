@@ -154,7 +154,9 @@ const PlayerWorldSlice = createSlice({
       state.previousAppearance = action.payload;
     },
     addAvailableAppearence: (state, action) => {
-      state.availableAppearances.push(action.payload);
+      if(!state.availableAppearances.includes(action.payload)){
+        state.availableAppearances.push(action.payload);
+      }
     },
   },
 });
