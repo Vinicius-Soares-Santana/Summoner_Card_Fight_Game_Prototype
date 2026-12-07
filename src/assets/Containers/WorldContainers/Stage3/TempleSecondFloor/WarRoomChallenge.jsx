@@ -394,6 +394,8 @@ function WarRoomChallenge(props){
                             
 
                             if(playsMade.length > 5){
+                                let numOfResponses = 0;
+                                let responseTotalScore = 0;
                                 for(let opt2 of sizeOptions){
                                     if(lockBigger && opt2 > 2) continue
                                     for(let cordY2 = 1; cordY2 <= maxCordY; cordY2++){
@@ -410,12 +412,16 @@ function WarRoomChallenge(props){
                                                     emptyScoreEnemy: emptyScoreEnemy2} = checkTotalScore(resultResponse)
 
 
-                                                if(PlayerScore2 > EnemyScore2) {score += EnemyScore2 + emptyScoreEnemy2} else {score += EnemyScore2};
+                                                if(PlayerScore2 > EnemyScore2) {responseTotalScore += EnemyScore2 + emptyScoreEnemy2} else {responseTotalScore += EnemyScore2};
+
+                                                numOfResponses += 1;
 
                                             }
                                         }
                                     }
                                 }
+
+                                score += responseTotalScore/((numOfResponses > 0)? numOfResponses : 1);
                             }
 
                             score = score > 0 ? score : 1;
