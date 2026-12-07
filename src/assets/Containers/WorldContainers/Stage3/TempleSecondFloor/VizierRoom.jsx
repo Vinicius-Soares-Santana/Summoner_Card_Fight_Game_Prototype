@@ -12,6 +12,8 @@ export default function VizierRoom() {
   const dispatch = useDispatch();
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
   const playerAvailableAppearances = useSelector((state) => state.playerWorld.availableAppearances);
+  const EnemiesDefeated = useSelector((state) => state.playerWorld.EnemiesDefeated);
+  const Quests = useSelector((state) => state.worldState.quests);
 
   function handleClickVizirRobe(playerCurrentAppearance){
     if(!playerAvailableAppearances.includes('vizir')) {
@@ -28,6 +30,9 @@ export default function VizierRoom() {
     dispatch(playerWorldActions.changeAppearence('vizir'));
   }
 
+
+  const vizirDeafeated = EnemiesDefeated?.includes('VizyrBoss') && (Quests?['VizirEncounter']?.questStatus == 'complete' : false);
+
   return (
     <div className="SceneGrid TempleRoom VizierRoom">
       <ScenePiece at="E7" cols={8} rows={3}>
@@ -38,9 +43,15 @@ export default function VizierRoom() {
         <RoyalGuardEncounter />
       </ScenePiece>
 
-      <ScenePiece at="F12" cols={2} rows={3}>
-        <Vizir />
-      </ScenePiece>
+      {(!vizirDeafeated? (
+          <ScenePiece at="F12" cols={2} rows={3}>
+            <Vizir />
+          </ScenePiece>
+          ) : (
+          <ScenePiece at="F12" cols={2} rows={3}>
+              <button className="VizirRobe" onClick={() => handleClickVizirRobe(playerCurrentAppearance)}>
+              </button>
+          </ScenePiece>))}
 
       <ScenePiece at="I14" cols={4} rows={2}>
         <NextSceneButton destination="/game/stage3/royalritualroom" buttonText="Royal Ritual Room" />
