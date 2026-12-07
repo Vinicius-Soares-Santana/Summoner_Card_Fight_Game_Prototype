@@ -277,7 +277,6 @@ function WarRoomChallenge(props){
 
         setBoard(newBoard);
         setPreviewBoard(newBoard);
-        checkEndGame(result, newBoard);
         
     }
 
@@ -434,6 +433,11 @@ function WarRoomChallenge(props){
                 
         }
     }, [turn, board, result])
+
+
+    useEffect(() => {
+        checkEndGame(result, board);
+    }, [turn])
 
 
 
