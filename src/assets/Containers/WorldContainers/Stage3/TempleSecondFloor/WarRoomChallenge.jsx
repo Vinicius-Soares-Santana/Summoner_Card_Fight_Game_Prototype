@@ -268,7 +268,7 @@ function WarRoomChallenge(props){
            
             
             for(let opt of sizeOptions){
-                if(setLockBiggerIA && opt > 2) continue
+                if(lockBiggerIA && opt > 2) continue
                 for(let cordY = 1; cordY <= maxCordY; cordY++){
                     for(let cordX = 0; cordX <= maxCordX; cordX++){
 
