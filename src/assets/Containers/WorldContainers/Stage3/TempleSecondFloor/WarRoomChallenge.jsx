@@ -298,6 +298,12 @@ function WarRoomChallenge(props){
 
 
     useEffect(() => {
+        checkEndGame(result, board);
+    }, [turn])
+
+    
+
+    useEffect(() => {
         if(turn == 'enemy' && result == null){
             let listOfPlays = [];
             const maxCordY = Object.keys(board).length;
@@ -435,9 +441,7 @@ function WarRoomChallenge(props){
     }, [turn, board, result])
 
 
-    useEffect(() => {
-        checkEndGame(result, board);
-    }, [turn])
+   
 
 
 
