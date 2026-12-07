@@ -1,4 +1,4 @@
-import react from 'react';
+import react, { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -13,15 +13,17 @@ import './CeremonialPreparingRoom.css';
 
 function CeremonialPreparingRoom(props){
     const PlayerCurrentApperance = useSelector((state) => state.playerWorld.Appearance);
+    const playerAvailableAppearances = useSelector((state) => state.playerWorld.Appearance);
     const dispatch = useDispatch();
 
-    function handleClickWardrobe(currentVisual){
-        if(currentVisual === 'normal'){
-            dispatch(playerWorldActions.changeAppearence('ceremonial'));
-        } else if (currentVisual === 'ceremonial') {
-            dispatch(playerWorldActions.changeAppearence('normal'));
-        }
+    function handleClickWardrobe(PlayerCurrentApperance){
+      if(!playerAvailableAppearances.includes('ceremonial')) dispatch(playerAvailableAppearances.addAvailableAppearence('ceremonial'))
+
+      if(PlayerCurrentApperance != 'ceremonial') dispatch(playerWorldActions.changeAppearence('ceremonial'));
+
     }
+
+
 
     return (
         <div className="SceneGrid CeremonialPreparingRoom">
