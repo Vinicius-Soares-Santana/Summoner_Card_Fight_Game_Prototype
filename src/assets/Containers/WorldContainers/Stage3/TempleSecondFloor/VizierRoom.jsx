@@ -14,7 +14,17 @@ export default function VizierRoom() {
   const playerAvailableAppearances = useSelector((state) => state.playerWorld.Appearance);
 
   function handleClickVizirRobe(playerCurrentAppearance){
-    if(!playerAvailableAppearances.includes('vizir')) dispatch(playerAvailableAppearances.addAvailableAppearence('vizir'));
+    if(!playerAvailableAppearances.includes('vizir')) {
+      dispatch(playerAvailableAppearances.addAvailableAppearence('vizir'))
+      dispatch(playerWorldActions.changeDialog({
+        image: '',
+        title: 'Shop Updated',
+        message: 'You\'ve obtained the vizir\'s robe, you can change appearances in the team building menu.',
+        eventName: '',
+        options: ['Ok'],
+        proceedStep: false,
+      }));
+    };
     dispatch(playerAvailableAppearances.changeAppearence('vizir'));
   }
 

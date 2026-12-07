@@ -17,7 +17,17 @@ function CeremonialPreparingRoom(props){
     const dispatch = useDispatch();
 
     function handleClickWardrobe(PlayerCurrentApperance){
-      if(!playerAvailableAppearances.includes('ceremonial')) dispatch(playerAvailableAppearances.addAvailableAppearence('ceremonial'))
+      if(!playerAvailableAppearances.includes('ceremonial')){ 
+        dispatch(playerAvailableAppearances.addAvailableAppearence('ceremonial'));
+        dispatch(playerWorldActions.changeDialog({
+          image: '',
+          title: 'Shop Updated',
+          message: 'You\'ve found a ceremonial robe, you can change appearances in the team building menu.',
+          eventName: '',
+          options: ['Ok'],
+          proceedStep: false,
+        }));
+      }
 
       if(PlayerCurrentApperance != 'ceremonial') dispatch(playerWorldActions.changeAppearence('ceremonial'));
 
