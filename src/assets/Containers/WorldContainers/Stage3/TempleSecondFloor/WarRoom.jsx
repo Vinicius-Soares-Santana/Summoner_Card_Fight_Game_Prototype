@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { gainItemQuest } from '../../../../../World/worldActions';
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
+import { playerWorldActions } from '../../../../../store/WorldSlices/PlayerWorldSlice';
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
