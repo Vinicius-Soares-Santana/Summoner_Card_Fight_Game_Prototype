@@ -2,6 +2,7 @@ import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
+import NextSceneButton from '../../../NextSceneButton';
 import './WarRoomChallenge.css';
 
 function WarRoomChallenge(props){
@@ -506,6 +507,10 @@ function WarRoomChallenge(props){
             </div>}
 
             {result && <p>{result}</p>}
+
+            <div className="ReturnButtonWarChallenge">
+                <NextSceneButton destination='warroom' buttonText='War Room' />
+            </div>
 
 
         </div>

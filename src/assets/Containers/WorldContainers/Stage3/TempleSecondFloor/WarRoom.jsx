@@ -45,6 +45,10 @@ export default function WarRoom() {
         <RoyalGuardEncounter />
       </ScenePiece>
 
+      <ScenePiece at="I10" cols={4} rows={2}>
+        <NextSceneButton destination="/game/stage3/warroomchallenge" buttonText="War Planning Table" />
+      </ScenePiece>
+
       {showRune && (<ScenePiece at="M12" cols={2} rows={3}>
         <button onClick={() => handleClickRune(warPuzzleStatus)}>Rune</button>
       </ScenePiece>)}
