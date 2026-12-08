@@ -1,4 +1,4 @@
-import react, { useEffect } from 'react';
+import react, { useEffect, useState  } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { CardsList } from '../../../CardsList';
@@ -7,6 +7,7 @@ import NextSceneButton from '../../../Containers/NextSceneButton';
 import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSlice';
 import { worldStateActions } from '../../../../store/WorldSlices/WorldStateSlice';
 import { upgradeShop } from '../../../../World/worldActions';
+import { startCampaignBattle } from '../../../../Battle/battleActions';
 
 import RandomEncounterManager from '../../RandomEncounterManager';
 import DialogManager from '../../DialogManager';
@@ -21,6 +22,12 @@ function Stage3Main(props){
   const currentWorldLevel = useSelector((state) => state.worldState.worldCurrentLevel);
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
   const currentShopLevel = useSelector((state) => state.shop.ShopLevel);
+  const battleStatus = useSelector((state) => state.battle.status);
+  const dialogTitle = useSelector(
+    (state) => state.playerWorld.dialogScreen.title
+  );
+
+  const [pendingGuard, setPendingGuard] = useState(null);
   
 
   const navigate = useNavigate();
@@ -32,6 +39,29 @@ function Stage3Main(props){
   }
 
 
+  function startRoyalGuardBattle(enemyId = 'royalShieldGuard') {
+    if (battleStatus !== 'idle') return;
+  
+    const result = dispatch(startCampaignBattle(enemyId));
+  
+    if (!result.ok) {
+      dispatch(playerWorldActions.changeDialog({
+        image: '',
+        title: 'Battle unavailable',
+        message: result.error,
+        eventName: '',
+        options: ['Ok'],
+        proceedStep: false,
+      }));
+  
+      return;
+    }
+  
+    dispatch(playerWorldActions.changeDialog(null));
+    navigate('/arena');
+  }
+
+
   const allowPassage = playerCurrentAppearance == 'vizir';
 
   function handleClosedDoorRoyalHall(currentAppearance){
@@ -39,6 +69,8 @@ function Stage3Main(props){
       case '':
         break;
       case 'normal':
+        setPendingGuard('royalShieldGuard');
+      
         dispatch(playerWorldActions.changeDialog({
           image: '',
           title: 'Guard',
@@ -47,6 +79,7 @@ function Stage3Main(props){
           options: ['Ok'],
           proceedStep: false,
         }));
+      
         break;
       case 'ceremonial':
           dispatch(playerWorldActions.changeDialog({
@@ -80,6 +113,15 @@ function Stage3Main(props){
       }
     }
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!pendingGuard || dialogTitle) return;
+  
+    const enemyId = pendingGuard;
+  
+    setPendingGuard(null);
+    startRoyalGuardBattle(enemyId);
+  }, [pendingGuard, dialogTitle, startRoyalGuardBattle]);
   
 
   return  <div className='SceneGrid Stage3Main'>
