@@ -1,8 +1,12 @@
 import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import './WarRoomChallenge.css';
 
 function WarRoomChallenge(props){
+    const dispatch = useDispatch();
+
     const [board, setBoard] =  useState({
                                         14: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
                                         13: ['empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty', 'empty'],
@@ -41,6 +45,8 @@ function WarRoomChallenge(props){
     const [turn, setTurn] = useState('player');
     const [result, setResult] = useState(null);
     const sizeOptions = [2, 5, 9];
+
+    const warPuzzleStatus = useSelector((state) => state.worldState.stage3WarPuzzle ?? {})
 
     
     
@@ -302,6 +308,12 @@ function WarRoomChallenge(props){
     useEffect(() => {
         checkEndGame(result, board);
     }, [turn])
+
+    useEffect(() => {
+        if(result == 'player' && !warPuzzleStatus.solved){
+            dispatch(setWarPuzzleSolved)
+        }
+    }, [result])
 
 
 
