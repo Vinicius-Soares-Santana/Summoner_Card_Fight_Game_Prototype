@@ -19,7 +19,14 @@ export default function WarRoom() {
     if(puzzleResult.solved && !puzzleResult.reward){
       dispatch(gainItemQuest('AncientDragon'));
       dispatch(worldStateActions.setWarPuzzleReward());
-
+      dispatch(playerWorldActions.changeDialog({
+        image: '',
+        title: 'Shop Updated',
+        message: 'You\'ve obtained the Ancient Dragon rune',
+        eventName: '',
+        options: ['Ok'],
+        proceedStep: false,
+      }));
     }
   }
 
