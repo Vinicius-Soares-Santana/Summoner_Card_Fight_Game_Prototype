@@ -82,15 +82,15 @@ function Stage3Main(props){
       
         break;
       case 'ceremonial':
-          dispatch(playerWorldActions.changeDialog({
-            image: '',
-            title: 'Guard',
-            message: 'Back off, only the Vizyr can procede until the beggining of the ritual.',
-            eventName: '',
-            options: ['Ok'],
-            proceedStep: false,
-          }));
-          break;
+        dispatch(playerWorldActions.changeDialog({
+          image: '',
+          title: 'Guard',
+          message: 'Back off, only the Vizyr can procede until the beggining of the ritual.',
+          eventName: '',
+          options: ['Ok'],
+          proceedStep: false,
+        }));
+        break;
     }
   }
   
