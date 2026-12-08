@@ -1,7 +1,6 @@
 import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import './WarRoomChallenge.css';
 
