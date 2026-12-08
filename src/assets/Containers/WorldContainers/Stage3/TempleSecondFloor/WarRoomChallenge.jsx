@@ -509,7 +509,7 @@ function WarRoomChallenge(props){
             {result && <p>{result}</p>}
 
             <div className="ReturnButtonWarChallenge">
-                <NextSceneButton destination='warroom' buttonText='War Room' />
+                <NextSceneButton destination='/game/stage3/warroom' buttonText='War Room' />
             </div>
 
 
