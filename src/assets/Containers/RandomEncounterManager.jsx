@@ -56,7 +56,7 @@ function RandomEncounterManager(props){
     const guardImgLink = RandomGuardImages[`./Images/Runes/${selectedGuard}.png`] ?? '';
 
     useEffect(() => {
-        if(randonEncounterSetter < ChanceAjuster && PlayerCurrentApperance !== 'ceremonial' && ArenaStatus == 'idle'){
+        if(randonEncounterSetter < ChanceAjuster && PlayerCurrentApperance === 'normal' && ArenaStatus == 'idle'){
 
             dispatch(playerWorldActions.changeDialog({
                 image: '',
