@@ -17,6 +17,7 @@ const initialState = {
     quests: {'QuestTest': { name: 'QuestTest', questStatus: 'active', currentObjective: '',},},
     mazeMonsterPosition: {x: 3, y:4},
     stage2ManaPuzzlesSolved: [],
+    stage3WarPuzzle: {solved: false, reward: false},
 };
 
 const WorldStateSlice = createSlice({
@@ -95,6 +96,12 @@ const WorldStateSlice = createSlice({
 
             state.worldPreviousScenarioPath = action.payload;
 
+        },
+        setWarPuzzleSolved: (state, action) => {
+            state.stage3WarPuzzle.solved = true;
+        },
+        setWarPuzzleReward: (state, action) => {
+            state.stage3WarPuzzle.reward = true;
         },
     },
 });
