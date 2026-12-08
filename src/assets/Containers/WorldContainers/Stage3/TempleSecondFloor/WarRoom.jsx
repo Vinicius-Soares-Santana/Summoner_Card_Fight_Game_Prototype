@@ -1,3 +1,6 @@
+import react, { useEffect, useState }  from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from 'react-redux';
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
