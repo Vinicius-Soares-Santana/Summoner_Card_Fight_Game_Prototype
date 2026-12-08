@@ -22,6 +22,9 @@ export default function WarRoom() {
     }
   }
 
+
+  const showRune = warPuzzleSolved && !warPuzzleRewarded;
+
   
 
   return (
@@ -34,9 +37,9 @@ export default function WarRoom() {
         <RoyalGuardEncounter />
       </ScenePiece>
 
-      <ScenePiece at="I10" cols={2} rows={3}>
-        <button>Rune</button>
-      </ScenePiece>
+      {showRune && (<ScenePiece at="M12" cols={2} rows={3}>
+        <button onClick={() => handleClickRune(warPuzzleStatus)}>Rune</button>
+      </ScenePiece>)}
 
       <ScenePiece at="A8" cols={4} rows={2}>
         <NextSceneButton destination="/game/stage3" buttonText="Main Hall" />
