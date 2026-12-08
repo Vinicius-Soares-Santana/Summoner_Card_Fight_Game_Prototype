@@ -30,6 +30,36 @@ function Stage3Main(props){
   function onClickTest(event){
     dispatch(playerWorldActions.gainGold(100));
   }
+
+
+  const allowPassage = playerCurrentAppearance == 'vizir';
+
+  function handleClosedDoorRoyalHall(currentAppearance){
+    switch(currentAppearance){
+      case '':
+        break;
+      case 'normal':
+        dispatch(playerWorldActions.changeDialog({
+          image: '',
+          title: 'Guard',
+          message: 'HEY, WHO ARE YOU? WHAT ARE YOU DOING HERE?',
+          eventName: '',
+          options: ['Ok'],
+          proceedStep: false,
+        }));
+        break;
+      case 'ceremonial':
+          dispatch(playerWorldActions.changeDialog({
+            image: '',
+            title: 'Guard',
+            message: 'Back off, only the Vizyr can procede until the beggining of the ritual.',
+            eventName: '',
+            options: ['Ok'],
+            proceedStep: false,
+          }));
+          break;
+    }
+  }
   
 
  
@@ -90,9 +120,15 @@ function Stage3Main(props){
               <NextSceneButton destination='/game/stage2' buttonText='Main Hall' />
             </ScenePiece>
 
-            <ScenePiece at="G1" cols={1} rows={1}>
-              <NextSceneButton destination='/game/stage3/royalhall' buttonText='Royal Hall' />
-            </ScenePiece>
+            {allowPassage ? (
+              <ScenePiece at="G1" cols={1} rows={1}>
+                <NextSceneButton destination='/game/stage3/royalhall' buttonText='Royal Hall' />
+              </ScenePiece>
+              ) : (
+              <ScenePiece at="G1" cols={1} rows={1}>
+                <button className="ClosedDoorRoyalHall" onClick={() => handleClosedDoorRoyalHall(playerCurrentAppearance)}></button>
+              </ScenePiece>
+              )}
             
           </div>
 }
