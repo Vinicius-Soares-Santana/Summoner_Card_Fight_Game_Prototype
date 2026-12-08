@@ -1,11 +1,29 @@
 import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
+import { gainItemQuest } from '../../../../World/worldActions';
+import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
 
 export default function WarRoom() {
+  const dispatch = useDispatch()
+  const warPuzzleStatus = useSelector((state) => state.worldState.stage3WarPuzzle ?? {})
+
+  const warPuzzleSolved = warPuzzleStatus.solved;
+  const warPuzzleRewarded = warPuzzleStatus.reward;
+
+  function handleClickRune(puzzleResult = {solved: false, reward: false}){
+    if(puzzleResult.solved && !puzzleResult.reward){
+      dispatch(gainItemQuest('AncientDragon'));
+      dispatch(worldStateActions.setWarPuzzleReward());
+
+    }
+  }
+
+  
+
   return (
     <div className="SceneGrid TempleRoom WarRoom">
       <ScenePiece at="E7" cols={8} rows={3}>
@@ -14,6 +32,10 @@ export default function WarRoom() {
 
       <ScenePiece at="I10" cols={2} rows={3}>
         <RoyalGuardEncounter />
+      </ScenePiece>
+
+      <ScenePiece at="I10" cols={2} rows={3}>
+        <button>Rune</button>
       </ScenePiece>
 
       <ScenePiece at="A8" cols={4} rows={2}>
