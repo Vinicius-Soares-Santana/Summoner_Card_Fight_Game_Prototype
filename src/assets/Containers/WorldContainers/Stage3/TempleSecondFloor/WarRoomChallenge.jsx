@@ -2,6 +2,7 @@ import react, { useEffect, useState }  from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate } from 'react-router-dom';
+import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import './WarRoomChallenge.css';
 
 function WarRoomChallenge(props){
@@ -311,7 +312,7 @@ function WarRoomChallenge(props){
 
     useEffect(() => {
         if(result == 'player' && !warPuzzleStatus.solved){
-            dispatch(setWarPuzzleSolved)
+            dispatch(worldStateActions.setWarPuzzleSolved())
         }
     }, [result])
 
