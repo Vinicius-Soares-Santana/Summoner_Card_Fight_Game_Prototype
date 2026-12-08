@@ -22,7 +22,7 @@ export default function WarRoom() {
       dispatch(playerWorldActions.changeDialog({
         image: '',
         title: 'Shop Updated',
-        message: 'You\'ve obtained the Ancient Dragon rune',
+        message: 'You\'ve obtained the Ancient Dragon rune, he\' now available at the team building menu.',
         eventName: '',
         options: ['Ok'],
         proceedStep: false,
