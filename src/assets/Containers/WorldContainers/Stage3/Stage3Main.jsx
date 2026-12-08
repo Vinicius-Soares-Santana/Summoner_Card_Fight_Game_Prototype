@@ -126,7 +126,7 @@ function Stage3Main(props){
               </ScenePiece>
               ) : (
               <ScenePiece at="G1" cols={1} rows={1}>
-                <button className="ClosedDoorRoyalHall" onClick={() => handleClosedDoorRoyalHall(playerCurrentAppearance)}></button>
+                <button className="ClosedDoorRoyalHall" onClick={() => handleClosedDoorRoyalHall(playerCurrentAppearance)}>Closed Door Royal Hall</button>
               </ScenePiece>
               )}
             
