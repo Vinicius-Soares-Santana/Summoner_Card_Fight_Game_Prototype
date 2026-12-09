@@ -1,4 +1,5 @@
 import NPC from '../../../NPC';
+import { useSelector } from 'react-redux';
 import './Vizir.css';
 
 const Sorcerer1Normal = {
@@ -40,5 +41,10 @@ const Sorcerer1Normal = {
 };
 
 export default function Sorcerer1() {
-  return <NPC character={Sorcerer1Normal} />;
+  const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
+
+  const dialogsObj = {'normal': Sorcerer1Normal,}
+
+
+  return <NPC character={dialogsObj[playerCurrentAppearance] ?? {}} />;
 }
