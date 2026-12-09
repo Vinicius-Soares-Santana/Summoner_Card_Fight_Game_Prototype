@@ -46,5 +46,5 @@ export default function Sorcerer1() {
   const dialogsObj = {'normal': Sorcerer1Normal,}
 
 
-  return <NPC character={dialogsObj[playerCurrentAppearance] ?? {}} />;
+  return <NPC character={dialogsObj[playerCurrentAppearance] ?? Sorcerer1Normal} />;
 }
