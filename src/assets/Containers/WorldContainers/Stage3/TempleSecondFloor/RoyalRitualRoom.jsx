@@ -21,7 +21,7 @@ export default function RoyalRitualRoom() {
           <NextSceneButton destination="/game/stage3" buttonText="Main Hall" />
         </ScenePiece>
 
-        <ScenePiece at="I10" cols={2} rows={3}>
+        <ScenePiece at="C10" cols={2} rows={3}>
           <Sorcerer1 />
         </ScenePiece>
 
