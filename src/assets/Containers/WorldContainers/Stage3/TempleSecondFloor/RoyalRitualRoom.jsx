@@ -1,5 +1,6 @@
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
+import Sorcerer1 from '../Characters3/Sorcerer1';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
 import './Stage3RoomViewport.css';
 
@@ -18,6 +19,10 @@ export default function RoyalRitualRoom() {
 
         <ScenePiece at="M8" cols={4} rows={2}>
           <NextSceneButton destination="/game/stage3" buttonText="Main Hall" />
+        </ScenePiece>
+
+        <ScenePiece at="I10" cols={2} rows={3}>
+          <Sorcerer1 />
         </ScenePiece>
 
         <ScenePiece at="I10" cols={2} rows={3}>
