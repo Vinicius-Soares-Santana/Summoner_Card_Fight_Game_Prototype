@@ -49,7 +49,7 @@ const Sorcerer1Vizir = {
 export default function Sorcerer1() {
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
 
-  const dialogsObj = {'normal': Sorcerer1Normal, 'ceremonial': Sorcerer1Ceremonial,}
+  const dialogsObj = {'normal': Sorcerer1Normal, 'ceremonial': Sorcerer1Ceremonial, 'vizir': Sorcerer1Vizir,}
 
 
   return <NPC character={dialogsObj[playerCurrentAppearance] ?? Sorcerer1Normal} />;
