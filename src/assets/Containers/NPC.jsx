@@ -101,7 +101,9 @@ function processNpcEvent(character) {
       if (status !== 'fightRequested' && status !== 'waitingResult') return false;
   
       const won = state.playerWorld.EnemiesDefeated.includes(battle.enemyId);
-      if (won || currentQuest?.questStatus === 'complete') {
+      const considerWon = battle.considerWon ?? true;
+
+      if ((considerWon && won) || currentQuest?.questStatus === 'complete') {
         startQuest();
         showEnding();
         return false;
