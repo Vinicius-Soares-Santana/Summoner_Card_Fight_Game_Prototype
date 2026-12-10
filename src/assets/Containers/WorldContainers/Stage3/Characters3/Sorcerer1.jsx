@@ -35,6 +35,17 @@ const Sorcerer1Ceremonial = {
   },
 };
 
+const Sorcerer1Vizir = {
+  id: 'Sorcerer1Vizir',
+  name: 'Sorcerer',
+
+  dialogue: {
+    standard: [
+        "Sir, the preparations are on the way.",
+    ],
+  },
+};
+
 export default function Sorcerer1() {
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
 
