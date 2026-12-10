@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import './Vizir.css';
 
 const Sorcerer1Normal = {
-  id: 'Sorcerer1',
+  id: 'Sorcerer1Normal',
   name: 'Sorcerer',
 
   dialogue: {
@@ -24,7 +24,7 @@ const Sorcerer1Normal = {
 };
 
 const Sorcerer1Ceremonial = {
-  id: 'Sorcerer1',
+  id: 'Sorcerer1Ceremonial',
   name: 'Sorcerer',
 
   dialogue: {
