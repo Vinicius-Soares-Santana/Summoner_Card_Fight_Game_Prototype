@@ -3,6 +3,26 @@ import { useSelector } from 'react-redux';
 import './Vizir.css';
 
 const Sorcerer1Normal = {
+  id: 'Sorcerer1',
+  name: 'Sorcerer',
+
+  dialogue: {
+    standard: [
+      {
+        text: 'INTRUDER!!!',
+        fight: '...',
+      },
+    ],
+  },
+
+  battle: {
+    enemyId: 'royalCrossbowGuard',
+    difficulty: 'hard',
+  },
+
+};
+
+const Sorcerer1Ceremonial = {
   id: 'Vizyr',
   name: 'Vizyr',
 
@@ -43,7 +63,7 @@ const Sorcerer1Normal = {
 export default function Sorcerer1() {
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
 
-  const dialogsObj = {'normal': Sorcerer1Normal,}
+  const dialogsObj = {'normal': Sorcerer1Normal, 'ceremonial': Sorcerer1Ceremonial,}
 
 
   return <NPC character={dialogsObj[playerCurrentAppearance] ?? Sorcerer1Normal} />;
