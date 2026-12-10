@@ -24,40 +24,14 @@ const Sorcerer1Normal = {
 };
 
 const Sorcerer1Ceremonial = {
-  id: 'Vizyr',
-  name: 'Vizyr',
+  id: 'Sorcerer1',
+  name: 'Sorcerer',
 
   dialogue: {
     standard: [
-        "Interesting, I did feel a weird presence in the castle...",
-      "but you from all people?",
-      'Wasn\'t the shame in your village enough?',
-      'Couldn\'t you just accept the mercy we gave you and move on?',
-      'Well, that\'s a shame,',
-      {
-        text: 'I guess we will have to end this here.',
-        fight: '...',
-      },
+        "I don't know how much stronger our king will become after the ritual...",
+        "but the last extraction got something different, the energy had something unusual in it, don't you think?",
     ],
-    CONGRATULATIONS: [
-      {
-        text: 'If you think you won, what awaits you is worse than...',
-        options: ["I know what awaits me"],
-        status: 'complete',
-      },
-    ],
-  },
-
-  battle: {
-    enemyId: 'VizyrBoss',
-    difficulty: 'hard',
-  },
-
-  quest: {
-    id: 'VizirEncounter',
-    objective: 'Defeat the Vizyr',
-    reward: 'Crawler',
-    completedBranch: 'CONGRATULATIONS',
   },
 };
 
