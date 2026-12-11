@@ -9,7 +9,7 @@ import '../CardsList';
 function Table(props) {
   const hits = props.hits ?? {};
   const onHitEnd = props.onHitEnd;
-  
+
   const TablePositions = useSelector((state) => state.table);
 
   return (
@@ -20,6 +20,8 @@ function Table(props) {
           space={0}
           className="player1side"
           handSide="player1hand"
+          hit={hits['player1side:0']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player1side[1]}
