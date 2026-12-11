@@ -118,7 +118,7 @@ function Arena(props) {
     if (battleType == 'campaign') {
 
       return (
-        <div id="Arena">
+        <div id="Arena" inert={battleStatus !== 'playing' ? true : undefined}>
           <PlayerStatsUI className="player2" />
           <SummonRelic handToShow="player2hand" playerId="player2" />
           <CardHand handToShow="player2hand" playerId="player2" />
@@ -133,7 +133,7 @@ function Arena(props) {
     } else {
 
       return (
-        <div id="Arena">
+        <div id="Arena" inert={battleStatus !== 'playing' ? true : undefined}>
           <PlayerStatsUI className="player2" />
           <SummonRelic handToShow="player2hand" playerId="player2" />
           <CardHand handToShow="player2hand" />
