@@ -10,14 +10,7 @@ import './TutorialHit.css';
 
 const formatDamage = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
 
-const shakeFrames = [
-  { translate: '0' },
-  { translate: '-5px' },
-  { translate: '4px' },
-  { translate: '-3px' },
-  { translate: '2px' },
-  { translate: '0' },
-];
+const shakeOffsets = [0, -1, 0.8, -0.55, 0.3, 0];
 
 function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
   const dispatch = useDispatch();
@@ -54,7 +47,13 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
       ':scope > .CreatureCard:not(.Empty)'
     );
   
-    const motion = element?.animate?.(shakeFrames, {
+    const amplitude = 2 + Math.min(hit.damage, 20) * 0.7;
+
+    const frames = [0, -1, 0.8, -0.55, 0.3, 0].map((offset) => ({
+      translate: `${offset * amplitude}px`,
+    }));
+
+    const motion = element?.animate?.(frames, {
       duration: 260,
       easing: 'ease-out',
     });
