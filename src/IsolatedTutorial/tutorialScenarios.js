@@ -42,8 +42,8 @@ const battle = {
   firstPlayer: 'player1',
   playerHealth: 100,
   enemyHealth: 60,
-  playerTeam: { tier1: ['BabyDragon', 'Slime', 'Goblin'], tier2: [], tier3: [] },
-  enemyTeam: { tier1: ['Minion', 'BabyDragon', 'Fluffy'], tier2: [], tier3: [] },
+  playerTeam: { tier1: ['BabyDragon', 'Slime', 'Goblin', 'Gnome'], tier2: [], tier3: [] },
+  enemyTeam: { tier1: ['Minion', 'BabyDragon', 'Fluffy', 'Gnome'], tier2: [], tier3: [] },
 };
 
 export const tutorialScenarios = {
