@@ -1,0 +1,53 @@
+.TutorialSlot {
+  position: relative;
+}
+
+.TutorialHit {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: min(100%, 15rem);
+  height: min(100%, 8rem);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.TutorialHitFlash {
+  position: absolute;
+  inset: 0;
+  border-radius: 8px;
+  background: radial-gradient(ellipse, #ff77566b, #ff3b490d 70%, transparent);
+  box-shadow: inset 0 0 14px #ff6655, 0 0 12px #ff4a5099;
+  animation: tutorial-hit-flash 360ms ease-out both;
+}
+
+.TutorialHitNumber {
+  position: absolute;
+  inset: 28% 0 auto;
+  text-align: center;
+  color: #ffd0bf;
+  font: 800 clamp(16px, 3vw, 32px)/1 system-ui, sans-serif;
+  text-shadow: 0 2px 3px #1b0710, 0 0 8px #a31820, 0 0 1px #1b0710;
+  animation: tutorial-hit-number 650ms ease-out both;
+}
+
+@keyframes tutorial-hit-flash {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes tutorial-hit-number {
+  0% { opacity: 0; transform: translateY(6px) scale(.82); }
+  15% { opacity: 1; transform: translateY(0) scale(1.1); }
+  65% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-22px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .TutorialHitFlash { display: none; }
+  .TutorialHitNumber { animation: tutorial-hit-still 650ms linear both; }
+}
+
+@keyframes tutorial-hit-still {
+  0%, 80% { opacity: 1; }
+  100% { opacity: 0; }
+}

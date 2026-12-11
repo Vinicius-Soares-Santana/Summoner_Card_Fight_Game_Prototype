@@ -5,8 +5,11 @@ import { playAction } from '../Battle/battleActions';
 import { cardAttackCursorActions as cursorActions } from '../store/CardAttackCursor';
 import '../assets/Containers/Table.css';
 import '../assets/Containers/TableSlot.css';
+import './TutorialHit.css';
 
-function TutorialSlot({ creature, position, side }) {
+const formatDamage = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+
+function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
   const dispatch = useDispatch();
   const mine = side === 'player1side';
   const stage = useSelector((state) => state.turn.stage);
@@ -52,24 +55,32 @@ function TutorialSlot({ creature, position, side }) {
     control = <button onClick={() => dispatch(cursorActions.addDamage({ choosenTarget: creature }))}>Aim</button>;
   }
 
-  return <div className={`TableSlot ${side} ${highlight} ${card?.status ?? ''}`}>
+  return <div className={`TableSlot TutorialSlot ${side} ${highlight} ${card?.status ?? ''}`}>
     <CreatureCard Creature={creature} />
     {control}
+    {hit && <div key={hit.id} className="TutorialHit" aria-hidden="true">
+      <span className="TutorialHitFlash" />
+      <span className="TutorialHitNumber" onAnimationEnd={() => onHitEnd(`${side}:${position}`, hit.id)}>
+        −{formatDamage.format(hit.damage)}
+      </span>
+    </div>}
   </div>;
 }
 
-export default function TutorialTable() {
+export default function TutorialTable({ hits, onHitEnd }) {
   const { player1side, player2side } = useSelector((state) => state.table);
 
   return <div id="Table" data-guide="field">
     <div id="Player1TableSide">
       {player1side.map((creature, position) =>
-        <TutorialSlot key={position} creature={creature} position={position} side="player1side" />,
+        <TutorialSlot key={position} creature={creature} position={position} side="player1side"
+          hit={hits[`player1side:${position}`]} onHitEnd={onHitEnd} />,
       )}
     </div>
     <div id="Player2TableSide">
       {player2side.map((creature, position) =>
-        <TutorialSlot key={position} creature={creature} position={position} side="player2side" />,
+        <TutorialSlot key={position} creature={creature} position={position} side="player2side"
+          hit={hits[`player2side:${position}`]} onHitEnd={onHitEnd} />,
       )}
     </div>
   </div>;
