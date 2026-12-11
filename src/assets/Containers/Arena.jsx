@@ -69,7 +69,7 @@ function Arena(props) {
     }
   };
 
-  if (battleResultWinner === 'player2') {
+  if (canShowResult && battleResultWinner === 'player2') {
     dispatch(cardSlotCursorActions.resetCardSlotCursor());
     dispatch(tableActions.resetTable());
     dispatch(creatureCardActions.resetCreatureCardSlice());
@@ -84,7 +84,7 @@ function Arena(props) {
         <button onClick={onClick}>Return to Main Menu</button>
       </div>
     );
-  } else if (battleResultWinner === 'player1') {
+  } else if (canShowResult && battleResultWinner === 'player1') {
     dispatch(cardSlotCursorActions.resetCardSlotCursor());
     dispatch(tableActions.resetTable());
     dispatch(creatureCardActions.resetCreatureCardSlice());
@@ -99,7 +99,7 @@ function Arena(props) {
         <button onClick={onClick}>Return to Main Menu</button>
       </div>
     );
-  } else if (battleResultWinner === 'draw') {
+  } else if (canShowResult && battleResultWinner === 'draw') {
     dispatch(cardSlotCursorActions.resetCardSlotCursor());
     dispatch(tableActions.resetTable());
     dispatch(creatureCardActions.resetCreatureCardSlice());
