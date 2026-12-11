@@ -28,7 +28,7 @@ function MainMenu(props) {
       />
       <Button
         className="PlayButton"
-        HandleClick={() => navigate('/tutorial/tutorial')}
+        HandleClick={() => navigate('/tutorial')}
         ButtonText="Tutorials"
       />
     </div>
