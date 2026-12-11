@@ -38,7 +38,7 @@ const basics = [
 
 const battle = {
   enemyId: 'Acolite1',
-  difficulty: 'stupid',
+  difficulty: 'normal',
   firstPlayer: 'player1',
   playerHealth: 100,
   enemyHealth: 60,
