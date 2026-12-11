@@ -1,4 +1,4 @@
-import react from 'react';
+import react, { useEffect, useRef } from 'react';
 import { Store } from '../../store/Store';
 import { useSelector, useDispatch } from 'react-redux';
 import { cardSlotCursorActions } from '../../store/CardSlotCursor';
@@ -15,6 +15,10 @@ import CreatureCard from '../Presentational/CreatureCard';
 import { playAction } from '../../Battle/battleActions';
 import { EffectsList } from '../EffectsList';
 import './TableSlot.css';
+import '../../IsolatedTutorial/TutorialHit.css'
+
+const formatDamage = new Intl.NumberFormat('en', { maximunFractionDigits: 2 });
+const shakeOffsets = [0, -1, 0.8, -0.55, 0.3, 0];
 
 function TableSlot(props) {
   //Updates the creature in the current slot
@@ -47,6 +51,33 @@ function TableSlot(props) {
   const poisonApplicationStatus = useSelector((state) => state.turn.poisonApplied);
 
   const dispatch = useDispatch();
+
+  //Setup for the damage animation (Number and shake)
+
+  const slotRef = useRef(null);
+  const { hit, onHitEnd } = props;
+
+  useEffect(()=>{
+    if(!hit || hit.creatureId !== creature) return;
+    if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const element = slotRef.current?.querySelector(
+      ':scope > .CreatureCard:not(.Empty)'
+    );
+
+    const amplitude = 2 + Math.min(hit.damage, 20) * 0.7;
+
+    const frames = shakeOffsets.map((offset) => ({
+      translate: `${offset * amplitude}px`,
+    }));
+
+    const motion = element?.animate?.(frames, {
+      duration: 260,
+      easing: 'ease-out',
+    });
+
+    return () => motion?.cancel();
+  }, [creature, hit]);
 
   //Includes classes for dynamic styling and player feedback
   let mutableClass = '';
