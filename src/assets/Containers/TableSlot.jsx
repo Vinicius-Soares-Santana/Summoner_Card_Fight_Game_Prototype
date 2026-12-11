@@ -166,10 +166,27 @@ function TableSlot(props) {
   };
 
   return (
-    <div className={`TableSlot ${props.className} ${mutableClass} ${cardsInGame[creature]?.status ?? ''}`}>
+    <div
+      ref={slotRef}
+      className={`TableSlot TutorialSlot ${props.className} ${mutableClass} ${cardsInGame[creature]?.status ?? ''}`}>
       {<CreatureCard Creature={creature} />}
       {buttonCreatorAttack(creature)}
       {buttonCreatorTarget(creature)}
+
+      { hit && (
+        <div key={hit.id} className="TutorialHit" aria-hidden="true">
+          <span className="TutorialHitFlash" />
+          <span
+            className="TutorialHitNumber"
+            onAnimationEnd={() =>
+              onHitEnd?.(`${props.className}:${props.space}`, hit.id)
+            }
+          >
+            -{formatDamage.format(hit.damage)}
+          </span>
+        </div>
+      )}
+
     </div>
   );
 }
