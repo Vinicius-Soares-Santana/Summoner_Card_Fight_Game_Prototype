@@ -1,4 +1,5 @@
 import { useDispatch, useSelector } from 'react-redux';
+import { useEffect, useRef } from 'react';
 import CreatureCard from '../assets/Presentational/CreatureCard';
 import { availableTargets, canHumanControl, validateAction } from '../Battle/battleRules';
 import { playAction } from '../Battle/battleActions';
@@ -8,6 +9,15 @@ import '../assets/Containers/TableSlot.css';
 import './TutorialHit.css';
 
 const formatDamage = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+
+const shakeFrames = [
+  { translate: '0' },
+  { translate: '-5px' },
+  { translate: '4px' },
+  { translate: '-3px' },
+  { translate: '2px' },
+  { translate: '0' },
+];
 
 function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
   const dispatch = useDispatch();
@@ -19,6 +29,7 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
   const cursor = useSelector((state) => state.cardattackcursor);
   const isAttacker = Boolean(creature && cursor.attacker === creature);
   const isTarget = Boolean(creature && cursor.damage.includes(creature));
+  const slotRef = useRef(null);
   const canAim = useSelector((state) => Boolean(
     !mine && creature && cursor.attacker && canControl && stage === 'Attack' &&
     availableTargets(state, 'player1', cursor.attacker).includes(creature),
@@ -34,6 +45,22 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
     )
   ));
   const highlight = isAttacker ? 'Attacker' : isTarget ? 'Target' : canAim ? 'PotentialTarget' : '';
+
+  useEffect(() => {
+    if (!hit || hit.creatureId !== creature) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  
+    const element = slotRef.current?.querySelector(
+      ':scope > .CreatureCard:not(.Empty)'
+    );
+  
+    const motion = element?.animate?.(shakeFrames, {
+      duration: 260,
+      easing: 'ease-out',
+    });
+  
+    return () => motion?.cancel();
+  }, [creature, hit]);
 
   function selectAttacker() {
     if (cursor.attacker) dispatch(cursorActions.resetCardAttackCursor());
@@ -63,7 +90,7 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
     control = <button data-action-hint onClick={() => dispatch(cursorActions.addDamage({ choosenTarget: creature }))}>Aim</button>;
   }
 
-  return <div className={`TableSlot TutorialSlot ${side} ${highlight} ${card?.status ?? ''}`}>
+  return <div ref={slotRef} className={`TableSlot TutorialSlot ${side} ${highlight} ${card?.status ?? ''}`}>
     <CreatureCard Creature={creature} />
     {control}
     {hit && <div key={hit.id} className="TutorialHit" aria-hidden="true">

@@ -28,7 +28,11 @@ export default function useTutorialHits() {
           const damage = lifeBefore - lifeAfter;
           if (!Number.isFinite(damage) || damage <= 0) return;
 
-          updates[`${side}:${position}`] = { id: ++sequence.current, damage };
+          updates[`${side}:${position}`] = {
+            id: ++sequence.current,
+            creatureId: creature,
+            damage,
+          };
         });
       }
       if (Object.keys(updates).length) setHits((current) => ({ ...current, ...updates }));
