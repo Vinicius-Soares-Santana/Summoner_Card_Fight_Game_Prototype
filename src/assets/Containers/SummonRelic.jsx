@@ -70,7 +70,7 @@ function SummonRelic(props) {
 
   if(canControl){
     return (
-      <div className={`SummonRelic ${props.handToShow} ${creatureName}`}>
+      <div className={`SummonRelic ${props.handToShow} ${creatureName} ${Turn}`}>
         {
           showCreaturePreview && 
             <div  className="CreaturePreview" >
