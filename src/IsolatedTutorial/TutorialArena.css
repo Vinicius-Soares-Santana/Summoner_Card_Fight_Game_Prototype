@@ -1,74 +1,108 @@
 .LessonScreen {
+  min-height: 100dvh;
+  color: #fff3de;
+  background: #1c1518;
+}
+
+.LessonScreen:has(> #Arena) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100dvh;
+}
+
+.LessonScreen #Arena {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+}
+
+.LessonToolbar,
+.LessonToolbar nav,
+.LessonActions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.LessonToolbar {
+  justify-content: space-between;
+  padding: 6px clamp(8px, 2vw, 24px);
+  background: #1c1518;
+  border-bottom: 1px solid #5d4b39;
+}
+
+.LessonToolbar h1 {
+  margin: 0;
+  font: 600 16px/1.25 Georgia, serif;
+  letter-spacing: normal;
+  color: #f5dfb6;
+}
+
+.LessonScene {
   box-sizing: border-box;
   min-height: 100dvh;
-  padding: clamp(16px, 4vw, 42px);
-  color: #f5eadb;
-  background: radial-gradient(ellipse at top, #36283e, #121019 65%);
-  font-family: system-ui, sans-serif;
-  overflow: auto;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 12px;
+  padding: 24px;
+  background:
+    linear-gradient(#130f17a8, #130f17e0),
+    url('../assets/Images/Arena/ArenaBackground.png') center / cover;
 }
-.LessonScreen h1, .LessonScreen h2 {
-  margin: 0;
-  font-family: Georgia, serif;
-  color: #f6ddb3;
+
+.LessonScenePanel {
+  box-sizing: border-box;
+  max-width: 540px;
+  padding: clamp(18px, 4vw, 34px);
+  border: 1px solid #a68557;
+  border-radius: 10px;
+  background: #231b22f5;
 }
-.LessonHeader, .LessonArena, .LessonIntro, .LessonResult {
-  max-width: 920px;
-  margin: 0 auto 18px;
+
+.LessonScenePanel :is(h1, h2) {
+  margin: 0 0 12px;
+  color: #f5dfb6;
+  font: 600 clamp(24px, 5vw, 38px)/1.15 Georgia, serif;
+  letter-spacing: normal;
 }
-.LessonHeader, .LessonHeader nav, .LessonControls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
+
+.LessonScenePanel p {
+  margin: 0 0 18px;
 }
-.LessonHeader { justify-content: space-between; }
-.LessonScreen button, .LessonScreen input {
-  border: 1px solid #826d88;
-  border-radius: 8px;
-  padding: 8px 12px;
-  background: #2b2235;
+
+.LessonToolbar button,
+.LessonScene button {
+  border: 1px solid #a68557;
+  border-radius: 6px;
+  background: #2d2327;
   color: #fff3de;
+  padding: 5px 10px;
   font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }
-.LessonScreen button:enabled { cursor: pointer; }
-.LessonScreen button:enabled:hover { border-color: #f0c989; background: #493751; }
-.LessonScreen button:disabled { opacity: .5; }
-.LessonScreen input { width: 5ch; }
-.LessonScreen a { color: #f0c989; }
-.LessonCombatant, .LessonIntro, .LessonResult {
-  padding: 14px;
-  margin-bottom: 10px;
-  border: 1px solid #574462;
-  border-radius: 12px;
-  background: #201927;
+
+.LessonToolbar button:hover,
+.LessonScene button:hover {
+  background: #523d35;
 }
-.LessonCombatant p { margin: 8px 0; }
-.LessonSlots {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
-  list-style: none;
-  padding: 0;
+
+.LessonActions button:first-child {
+  background: #eed29a;
+  color: #201625;
+}
+
+.LessonScreen[data-theme="nightmare"] .LessonScenePanel {
+  border-color: #89627f;
+  background: #201724fa;
+}
+
+.LessonError {
   margin: 0;
-}
-.LessonSlots li {
-  padding: 8px;
-  min-height: 58px;
-  display: grid;
-  gap: 4px;
-  border: 1px solid #684f72;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-.LessonSlots small { color: #d4bddc; }
-.LessonControls { margin-bottom: 12px; min-height: 42px; }
-.LessonIntro button + button { margin-inline-start: 8px; }
-.LessonScreen[data-theme="nightmare"] {
-  background: radial-gradient(ellipse at top, #412736, #0c0911 67%);
-}
-.LessonScreen[data-theme="nightmare"] :is(.LessonIntro, .LessonResult) {
-  font-family: Georgia, serif;
-  font-size: 1.2rem;
-  line-height: 1.6;
+  padding: 8px 16px;
+  background: #412025;
 }

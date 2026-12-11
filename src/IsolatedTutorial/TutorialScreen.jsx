@@ -48,25 +48,38 @@ function TutorialSession({ scenario }) {
   }
 
   return <main className="LessonScreen" data-theme={scenario.theme}>
-    <header className="LessonHeader">
-      <h1>{scenario.title}</h1>
-      <nav aria-label="Tutorial controls" inert={guide ? true : undefined}>
-        {session && <button onClick={() => start(false)}>Restart battle</button>}
-        <button onClick={exit}>{scenario.exitLabel}</button>
-      </nav>
-    </header>
-    {error && <p role="alert">{error}</p>}
+    {error && <p className="LessonError" role="alert">{error}</p>}
     {session ? <>
       <Provider store={session.store} key={session.id}>
-        <TutorialArena scenario={scenario} paused={guide} arenaRef={arenaRef} onExit={exit} onReplay={steps.length ? replay : undefined} />
+        <TutorialArena
+          scenario={scenario}
+          paused={guide}
+          arenaRef={arenaRef}
+          onExit={exit}
+          onReplay={steps.length ? replay : undefined}
+          onRestart={() => start(false)}
+        />
       </Provider>
-      <TutorialManager key={`${session.id}:${guideRun}`} active={guide} rootRef={arenaRef}
-        steps={steps} labels={scenario.labels} theme={scenario.theme} allowSkip={scenario.allowSkip !== false}
-        onComplete={() => setGuide(false)} />
-    </> : <section className="LessonIntro">
-      <p>{scenario.intro}</p>
-      <button onClick={() => start(true)}>{steps.length ? 'Begin tutorial' : 'Begin battle'}</button>
-      {steps.length > 0 && scenario.allowSkip !== false && <button onClick={() => start(false)}>Skip to combat</button>}
+      <TutorialManager
+        key={`${session.id}:${guideRun}`}
+        active={guide}
+        rootRef={arenaRef}
+        steps={steps}
+        labels={scenario.labels}
+        theme={scenario.theme}
+        allowSkip={scenario.allowSkip !== false}
+        onComplete={() => setGuide(false)}
+      />
+    </> : <section className="LessonScene">
+      <div className="LessonScenePanel">
+        <h1>{scenario.title}</h1>
+        <p>{scenario.intro}</p>
+        <div className="LessonActions">
+          <button onClick={() => start(true)}>{steps.length ? 'Begin tutorial' : 'Begin battle'}</button>
+          {steps.length > 0 && scenario.allowSkip !== false && <button onClick={() => start(false)}>Skip to combat</button>}
+          <button onClick={exit}>{scenario.exitLabel}</button>
+        </div>
+      </div>
     </section>}
   </main>;
 }

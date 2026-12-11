@@ -1,8 +1,39 @@
 const basics = [
-  { id: 'mana', title: 'Life fuels magic', text: 'During Preparation or End, trade HP for mana. Try charging 10 mana to afford your first summon.', target: '[data-guide="mana"]' },
-  { id: 'summon', title: 'Summon a creature', text: 'Advance to Summon and choose an affordable creature. It goes into your hand.', target: '[data-guide="moves"]' },
-  { id: 'place', title: 'Choose a slot', text: 'Place the creature in an empty slot on your side. Its position and range determine what it can reach.', target: '[data-guide="field"]' },
-  { id: 'attack', title: 'Attack and end your turn', text: 'Choose a legal attack from the list, or advance the phase. A defeated creature costs its owner HP and gives the opponent mana. Once the opening turns are over, you can attack an opponent with an empty field directly.', target: '[data-guide="moves"]' },
+  {
+    id: 'mana',
+    title: 'Life fuels magic',
+    text: 'During Preparation or End, enter an amount in Charge Mana and press Charge. Try 10 mana for your first summon. Use Next Stage to continue.',
+    target: '.SummonRelic.player1hand',
+    placement: 'top',
+  },
+  {
+    id: 'summon',
+    title: 'Summon a creature',
+    text: 'When your phase is Summon, open Select Creature in the relic, pick an affordable creature and press Summon. It goes into your hand.',
+    target: '.SummonRelic.player1hand',
+    placement: 'top',
+  },
+  {
+    id: 'place',
+    title: 'Choose a slot',
+    text: 'Press Select Card on a creature in your hand, then Add Monster on one of these empty slots. Its position and range determine what it can reach.',
+    target: '#Player1TableSide',
+    placement: 'top',
+  },
+  {
+    id: 'attack',
+    title: 'Aim and attack',
+    text: 'Press Select Attacker, then Aim on an enemy in range and Attack. A defeated creature costs its owner HP and gives the opponent mana. After the opening turns, an empty enemy field lets you attack directly.',
+    target: '#Table',
+    placement: 'top',
+  },
+  {
+    id: 'end',
+    title: 'Finish the turn',
+    text: 'Use Next Stage to advance or skip a phase. On End, you can charge more mana before passing the turn to your opponent.',
+    target: '.PlayerStatsUI.player1',
+    placement: 'top',
+  },
 ];
 
 const battle = {
