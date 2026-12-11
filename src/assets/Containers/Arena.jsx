@@ -122,7 +122,7 @@ function Arena(props) {
           <PlayerStatsUI className="player2" />
           <SummonRelic handToShow="player2hand" playerId="player2" />
           <CardHand handToShow="player2hand" playerId="player2" />
-          <Table />
+          <Table hits={hits} onHitEnd={clearHit} />
           <CardHand handToShow="player1hand" />
           <SummonRelic handToShow="player1hand" playerId="player1" />
           <PlayerStatsUI className="player1" />
@@ -137,7 +137,7 @@ function Arena(props) {
           <PlayerStatsUI className="player2" />
           <SummonRelic handToShow="player2hand" playerId="player2" />
           <CardHand handToShow="player2hand" />
-          <Table />
+          <Table hits={hits} onHitEnd={clearHit} />
           <CardHand handToShow="player1hand" />
           <SummonRelic handToShow="player1hand" playerId="player1" />
           <PlayerStatsUI className="player1" />
