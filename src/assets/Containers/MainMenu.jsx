@@ -26,6 +26,11 @@ function MainMenu(props) {
         HandleClick={handleClickPlay}
         ButtonText="Play"
       />
+      <Button
+    className="PlayButton"
+    HandleClick={() => navigate('/tutorial/playtest')}
+    ButtonText="Combat practice"
+  />
     </div>
   );
 }
