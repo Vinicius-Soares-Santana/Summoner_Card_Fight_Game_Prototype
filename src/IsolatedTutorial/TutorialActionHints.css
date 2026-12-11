@@ -1,0 +1,28 @@
+/* The walkthrough has its own spotlight. These cues are for live play. */
+#Arena[data-action-hints] .PlayerStatsUI.player1 button:enabled {
+  outline: 1px solid var(--tutorial-action-ring, #edc47e);
+  outline-offset: 2px;
+}
+
+#Arena:is([data-action-hints="initialState"], [data-action-hints="End"]) .PlayerStatsUI.player1 button:enabled,
+#Arena[data-charge-hint] .SummonRelic.player1hand .chargeManaForm button:enabled,
+#Arena[data-summon-hint] .SummonRelic.player1hand .SelectCreatureMenuShow:enabled,
+#Arena[data-place-hint="hand"] .CardHand.player1hand .handCardSelectButton:enabled,
+#Arena[data-place-hint="slot"] .TutorialSlot.player1side button[data-action-hint]:enabled,
+#Arena[data-action-hints="Attack"] .TutorialSlot button[data-action-hint]:enabled {
+  outline: 2px solid var(--tutorial-action-ring, #ffe3a4);
+  outline-offset: 2px;
+  box-shadow: 0 0 12px 2px #f1ae565e;
+  background: #f2d28e;
+  color: #2b1b16;
+}
+
+#Arena[data-charge-hint] .SummonRelic.player1hand .chargeManaForm input:enabled,
+#Arena[data-summon-hint] .SummonRelic.player1hand :is(.SelectedTeamSummon, .summonForm button[type="submit"]:enabled) {
+  outline: 2px solid var(--tutorial-action-ring, #ffe3a4);
+  outline-offset: 2px;
+}
+
+#Arena[data-action-hints] :is(button, input):focus-visible {
+  --tutorial-action-ring: #90ddff;
+}

@@ -25,6 +25,14 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
   ));
   const attack = { type: 'ATTACK', attackerId: creature, targetIds: [...cursor.damage], direct: cursor.damage.length === 0 };
   const canAttack = useSelector((state) => isAttacker && validateAction(state, 'player1', attack));
+  const canStrikeWithCard = useSelector((state) => Boolean(
+    mine && creature && canControl && stage === 'Attack' && (
+      availableTargets(state, 'player1', creature).length > 0 ||
+      validateAction(state, 'player1', {
+        type: 'ATTACK', attackerId: creature, targetIds: [], direct: true,
+      })
+    )
+  ));
   const highlight = isAttacker ? 'Attacker' : isTarget ? 'Target' : canAim ? 'PotentialTarget' : '';
 
   function selectAttacker() {
@@ -44,15 +52,15 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
 
   let control;
   if (canControl && mine && !creature && stage === 'Place' && selected) {
-    control = <button onClick={() => play({ type: 'PLACE', creatureId: selected, position })}>Add Monster</button>;
+    control = <button data-action-hint onClick={() => play({ type: 'PLACE', creatureId: selected, position })}>Add Monster</button>;
   } else if (canControl && mine && card && stage === 'Attack' && !['paralised', 'paralysed'].includes(card.status)) {
     control = isAttacker
-      ? <button onClick={() => play(attack)} disabled={!canAttack}>Attack</button>
-      : <button onClick={selectAttacker}>Select Attacker</button>;
+      ? <button data-action-hint onClick={() => play(attack)} disabled={!canAttack}>Attack</button>
+      : <button data-action-hint={canStrikeWithCard ? true : undefined} onClick={selectAttacker}>Select Attacker</button>;
   } else if (canAim && isTarget) {
     control = <button onClick={() => dispatch(cursorActions.removeDamage({ choosenTarget: creature }))}>Remove Target</button>;
   } else if (canAim && cursor.damage.length < cursor.simultaneousAttackMax) {
-    control = <button onClick={() => dispatch(cursorActions.addDamage({ choosenTarget: creature }))}>Aim</button>;
+    control = <button data-action-hint onClick={() => dispatch(cursorActions.addDamage({ choosenTarget: creature }))}>Aim</button>;
   }
 
   return <div className={`TableSlot TutorialSlot ${side} ${highlight} ${card?.status ?? ''}`}>

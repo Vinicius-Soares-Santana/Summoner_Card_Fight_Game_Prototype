@@ -1,16 +1,38 @@
-import { useSelector } from 'react-redux';
+import { shallowEqual, useSelector } from 'react-redux';
 import PlayerStatsUI from '../assets/Containers/PlayerStatsUI';
 import CardHand from '../assets/Containers/CardHand';
 import SummonRelic from '../assets/Containers/SummonRelic';
 import AIController from '../Battle/AIController';
 import TutorialTable from './TutorialTable';
 import useTutorialHits from './useTutorialHits';
+import { canHumanControl, canSummon, teamNames, validateAction } from '../Battle/battleRules';
 import '../assets/Containers/Arena.css';
+import './TutorialActionHints.css';
+
+const playerId = 'player1';
+
+function selectActionHints(state) {
+  if (!canHumanControl(state, playerId)) return null;
+
+  const { stage } = state.turn;
+  const canCharge = validateAction(state, playerId, { type: 'CHARGE', amount: 1 });
+  const canPickSummon = stage === 'Summon' &&
+    teamNames(state.battle.participants[playerId].team).some((name) => canSummon(state, playerId, name));
+
+  let placeStep;
+  if (stage === 'Place' && state.table.player1side.includes(null) && state.hand.player1hand.length) {
+    placeStep = state.hand.player1hand.includes(state.cardslotcursor.selected) ? 'slot' : 'hand';
+  }
+
+  return { stage, canCharge, canPickSummon, placeStep };
+}
 
 export default function TutorialArena({ scenario, paused, arenaRef, onExit, onReplay, onRestart }) {
   const battle = useSelector((state) => state.battle);
   const { status, winner, error } = battle;
   const { hits, clearHit } = useTutorialHits();
+  const actionHints = useSelector(selectActionHints, shallowEqual);
+  const showHints = !paused && actionHints !== null;
   const playing = status === 'playing';
 
   if (!playing && Object.keys(hits).length === 0) {
@@ -37,7 +59,16 @@ export default function TutorialArena({ scenario, paused, arenaRef, onExit, onRe
         <button onClick={onExit}>{scenario.exitLabel}</button>
       </nav>
     </header>
-    <div id="Arena" ref={arenaRef} inert={paused || !playing ? true : undefined} aria-label="Tutorial arena">
+    <div
+      id="Arena"
+      ref={arenaRef}
+      inert={paused || !playing ? true : undefined}
+      aria-label="Tutorial arena"
+      data-action-hints={showHints ? actionHints.stage : undefined}
+      data-charge-hint={showHints && actionHints.canCharge ? '' : undefined}
+      data-summon-hint={showHints && actionHints.canPickSummon ? '' : undefined}
+      data-place-hint={showHints ? actionHints.placeStep : undefined}
+    >
       <PlayerStatsUI className="player2" />
       <SummonRelic handToShow="player2hand" playerId="player2" />
       <CardHand handToShow="player2hand" />
