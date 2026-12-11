@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   RouterProvider,
   createBrowserRouter,
+  createHashRouter,
   createRoutesFromElements,
   Route,
 } from 'react-router-dom';
@@ -39,7 +40,11 @@ import PlayerUDI from './assets/Containers/PlayerUDI';
 import './App.css';
 import './assets/Containers/WorldContainers/SceneGrid.css';
 
-const router = createBrowserRouter(
+const createRouter = import.meta.env.VITE_GITHUB_PAGES === 'true'
+  ? createHashRouter
+  : createBrowserRouter;
+
+const router = createRouter(
   createRoutesFromElements(
     <Route path="/" element={<Root />}>
       <Route index element={<MainMenu />} />
