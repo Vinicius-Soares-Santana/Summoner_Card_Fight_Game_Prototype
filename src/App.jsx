@@ -7,7 +7,7 @@ import {
 } from 'react-router-dom';
 import Root from './assets/Containers/Root';
 import MainMenu from './assets/Containers/MainMenu';
-import TutorialScreen from './IsolatedTutorial/TutorialScreen';
+import TutorialPortal from './IsolatedTutorial/TutorialPortal';
 import Arena from './assets/Containers/Arena';
 import Stage1Main from './assets/Containers/WorldContainers/Stage1/Stage1Main';
 import CastleFieldsLeft1 from './assets/Containers/WorldContainers/Stage1/CastleFieldsLeft1';
@@ -77,7 +77,7 @@ const router = createBrowserRouter(
 
       </Route>
       <Route path="arena" element={<Arena />} />
-      <Route path="tutorial/:scenarioId" element={<TutorialScreen />} />
+      <Route path="tutorial/:scenarioId?" element={<TutorialScreen />} />
       <Route path="selectcreatures" element={<SelectCreaturesScreen />} />
       <Route path="shop" element={<Shop />} />
     </Route>

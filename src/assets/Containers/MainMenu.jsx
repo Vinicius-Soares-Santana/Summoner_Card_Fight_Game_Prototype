@@ -27,10 +27,10 @@ function MainMenu(props) {
         ButtonText="Play"
       />
       <Button
-    className="PlayButton"
-    HandleClick={() => navigate('/tutorial/playtest')}
-    ButtonText="Combat practice"
-  />
+        className="PlayButton"
+        HandleClick={() => navigate('/tutorial/tutorial')}
+        ButtonText="Tutorials"
+      />
     </div>
   );
 }
