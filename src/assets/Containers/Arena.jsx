@@ -7,6 +7,7 @@ import Table from './Table';
 import SummonRelic from './SummonRelic';
 import EffectManager from './EffectManager';
 import AIController from '../../Battle/AIController';
+import useTutorialHits from '../../IsolatedTutorial/useTutorialHits';
 import { cardSlotCursorActions } from '../../store/CardSlotCursor';
 import { tableActions } from '../../store/TableSlice';
 import { playerActions } from '../../store/PlayerSlice';
@@ -30,6 +31,9 @@ function Arena(props) {
   const PlayersState = useSelector((state) => state.player);
 
   const leavingArena = useRef(false);
+
+  const { hits, clearHit } = useTutorialHits();
+  constcanShowResult = Object.keys(hits).length === 0;
 
   const { mana: player1Mana, health: player1Health } = PlayersState.player1;
   const { mana: player2Mana, health: player2Health } = PlayersState.player2;
