@@ -14,7 +14,7 @@ const arenaPractice = {
 const lessons = [
   { path: 'playtest', title: 'Card Battle', copy: 'Charge mana, summon creatures and fight a full match against the AI.' },
   { path: 'world', title: 'Explore the World', copy: 'Speak to a villager, complete a quest and add its reward to your team.' },
-  { path: 'mana', title: 'Mana Charge', copy: 'Manage two platforms and outlast two sigils in the Red challenge.' },
+  { path: 'mana', title: 'Sigil Break Minigame', copy: 'Manage two platforms and outlast two sigils in the Red challenge.' },
 ];
 
 export default function TutorialPortal() {
