@@ -77,7 +77,7 @@ const router = createBrowserRouter(
 
       </Route>
       <Route path="arena" element={<Arena />} />
-      <Route path="tutorial/:scenarioId?" element={<TutorialScreen />} />
+      <Route path="tutorial/:scenarioId?" element={<TutorialPortal />} />
       <Route path="selectcreatures" element={<SelectCreaturesScreen />} />
       <Route path="shop" element={<Shop />} />
     </Route>
