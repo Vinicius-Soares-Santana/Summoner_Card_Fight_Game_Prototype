@@ -2,27 +2,45 @@ import { useRef, useState } from 'react';
 import { Provider, useDispatch, useSelector } from 'react-redux';
 import { Link, useSearchParams } from 'react-router-dom';
 import SelectCreaturesScreen from '../assets/Containers/SelectCreaturesScreen';
-import villagerArt from '../assets/Images/Stage1/villager.webp';
+import { Stage1MainScene } from '../assets/Containers/WorldContainers/Stage1/Stage1Main';
+import ScenePiece from '../assets/Containers/WorldContainers/ScenePiece';
+import jamesSprite from '../assets/Images/Stage1/james.webp';
+import jamesPortrait from '../assets/Images/Stage1/james-portrait.webp';
+import waymarker from '../assets/Images/Stage1/waymarker.webp';
+import runeArt from '../assets/Images/Runes/Archer.png';
 import { playerWorldActions } from '../store/WorldSlices/PlayerWorldSlice';
 import { worldStateActions } from '../store/WorldSlices/WorldStateSlice';
 import { createTutorialStore } from './createTutorialStore';
 import TutorialManager from './TutorialManager';
+import '../assets/Containers/WorldContainers/SceneGrid.css';
+import '../assets/Containers/WorldContainers/Stage1/Stage1.css';
+import '../assets/Containers/WorldContainers/Stage1/CastleFieldsRight1.css';
 
 const questId = 'The Lost Rune';
 const reward = 'Archer';
 const worldPath = '/tutorial/world';
 
+function MapAction({ image, children, onClick, guideTarget, expanded, kind }) {
+  return (
+    <button className={`Stage1MapButton ${kind ?? ''}`} data-world-guide={guideTarget}
+      type="button" aria-expanded={expanded} onClick={onClick}>
+      <img src={image} alt="" />
+      <span>{children}</span>
+    </button>
+  );
+}
+
 const steps = [
   {
     id: 'talk',
     title: 'Talk to people',
-    text: 'Click a character to open their dialogue. This villager needs help finding a lost rune.',
+    text: 'Click a character to open their dialogue. James needs help finding a lost rune.',
     target: '[data-world-guide="villager"]',
   },
   {
     id: 'quest',
     title: 'Follow the objective',
-    text: 'After accepting, check the quest log. Use the path to the fields, interact with the rune, then return to the villager to claim your reward.',
+    text: 'After accepting, check the quest log. Use the path to the fields, interact with the rune, then return to James to claim your reward.',
     target: ['[data-world-guide="quests"]', '[data-world-guide="path"]'],
   },
   {
@@ -70,7 +88,7 @@ function WorldPractice({ onRestart }) {
 
   function collectRune() {
     setRuneFound(true);
-    dispatch(worldStateActions.changeQuestObjective({ questName: questId, newQuestObjective: 'Return the rune to the villager.' }));
+    dispatch(worldStateActions.changeQuestObjective({ questName: questId, newQuestObjective: 'Return the rune to James.' }));
   }
 
   function turnIn() {
@@ -100,39 +118,53 @@ function WorldPractice({ onRestart }) {
         <SelectCreaturesScreen />
       </> : (
         <div ref={root} className="PracticeContent" inert={guide ? true : undefined}>
-          <div className="PracticeWorldScene" data-room={room}>
-            <h2>{room === 'village' ? 'Practice Village' : 'Castle Fields'}</h2>
-            <div className="PracticeWorldInteractions">
-              {room === 'village' ? <>
-                <button className="PracticeVillager" data-world-guide="villager" type="button"
-                  aria-expanded={conversation} onClick={() => setConversation((open) => !open)}>
-                  <img src={villagerArt} alt="" />
-                  Talk to Villager
-                </button>
-                <button data-world-guide="path" type="button" onClick={() => travel('fields')}>Go to Castle Fields</button>
-              </> : <>
-                <button type="button" onClick={() => travel('village')}>Return to Village</button>
-                {quest && !runeFound && <button type="button" onClick={collectRune}>Pick up the Lost Rune</button>}
-                {!quest && <p>Talk to the villager to find out what you’re looking for.</p>}
-                {runeFound && !questDone && <p>Rune found. Take it back to the villager.</p>}
-              </>}
+          <h2 className="PracticeMapTitle">{room === 'village' ? 'Stage 1 · Village' : 'Castle Fields Right'}</h2>
+          {room === 'village' ? (
+            <Stage1MainScene
+              practice
+              questGiver={
+                <MapAction kind="Stage1Npc" image={jamesSprite} guideTarget="villager"
+                  expanded={conversation} onClick={() => setConversation((open) => !open)}>
+                  James
+                </MapAction>
+              }
+              rightExit={
+                <MapAction image={waymarker} guideTarget="path" onClick={() => travel('fields')}>
+                  Castle Fields Right
+                </MapAction>
+              }
+            />
+          ) : (
+            <div className="SceneGrid Stage1Scene CastleFieldsRight1">
+              <ScenePiece at="A9">
+                <MapAction image={waymarker} onClick={() => travel('village')}>Village</MapAction>
+              </ScenePiece>
+              {quest && !runeFound && (
+                <ScenePiece at="D6" cols={2} rows={2}>
+                  <MapAction image={runeArt} onClick={collectRune}>Pick up the Lost Rune</MapAction>
+                </ScenePiece>
+              )}
             </div>
-            {conversation && (
-              <section className="PracticeDialog" aria-label="Villager dialogue">
-                <h3>Villager</h3>
-                {!quest ? <>
-                  <p>I lost a rune in the fields. Bring it back and I’ll introduce you to my Archer.</p>
-                  <button type="button" onClick={acceptQuest}>Accept Quest</button>
-                </> : questDone ? (
-                  <p>Thanks for finding my rune. Archer is now in your collection.</p>
-                ) : runeFound ? <>
-                  <p>You found it! Here’s the reward I promised.</p>
-                  <button type="button" onClick={turnIn}>Turn In Quest</button>
-                </> : <p>Try looking near the path in the fields.</p>}
-                <button type="button" onClick={() => setConversation(false)}>Close Dialogue</button>
-              </section>
-            )}
-          </div>
+          )}
+
+          {room === 'fields' && !quest && <p className="PracticeNotice">Speak to James in the village first.</p>}
+          {room === 'fields' && runeFound && !questDone && <p className="PracticeNotice">Rune found. Take it back to James.</p>}
+          {conversation && (
+            <section className="PracticeDialog PracticeQuestDialogue" aria-label="James dialogue">
+              <img src={jamesPortrait} alt="" />
+              <h3>James</h3>
+              {!quest ? <>
+                <p>I lost my rune in the fields. Could you find it for me? I’ll introduce you to Archer if you bring it back.</p>
+                <button type="button" onClick={acceptQuest}>Accept Quest</button>
+              </> : questDone ? (
+                <p>Thanks for finding my rune. Archer is now in your collection.</p>
+              ) : runeFound ? <>
+                <p>You found it! Here’s the reward I promised.</p>
+                <button type="button" onClick={turnIn}>Turn In Quest</button>
+              </> : <p>Try looking near the path in the fields.</p>}
+              <button type="button" onClick={() => setConversation(false)}>Close Dialogue</button>
+            </section>
+          )}
 
           <div className="PracticeRow">
             <button data-world-guide="quests" type="button" aria-expanded={logOpen}
@@ -144,7 +176,7 @@ function WorldPractice({ onRestart }) {
             <section className="PracticePanel" aria-label="Quest log" aria-live="polite">
               <h3>Quest Log</h3>
               {quest ? <p><strong>{questId}</strong> · {questDone ? 'Completed' : quest.currentObjective}</p>
-                : <p>No quests accepted. Speak to the villager.</p>}
+                : <p>No quests accepted. Speak to James.</p>}
             </section>
           )}
           {practiceDone ? <p className="PracticeNotice" role="status">Practice complete! You turned in a quest and added Archer to your team.</p>
