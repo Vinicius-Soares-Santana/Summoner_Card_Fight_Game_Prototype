@@ -28,18 +28,24 @@ function Table(props) {
           space={1}
           className="player1side"
           handSide="player1hand"
+          hit={hits['player1side:1']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player1side[2]}
           space={2}
           className="player1side"
           handSide="player1hand"
+          hit={hits['player1side:2']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player1side[3]}
           space={3}
           className="player1side"
           handSide="player1hand"
+          hit={hits['player1side:3']}
+          onHitEnd={onHitEnd}
         />
       </div>
       <div id="Player2TableSide">
@@ -48,24 +54,32 @@ function Table(props) {
           space={0}
           className="player2side"
           handSide="player2hand"
+          hit={hits['player2side:0']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player2side[1]}
           space={1}
           className="player2side"
           handSide="player2hand"
+          hit={hits['player2side:1']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player2side[2]}
           space={2}
           className="player2side"
           handSide="player2hand"
+          hit={hits['player2side:2']}
+          onHitEnd={onHitEnd}
         />
         <TableSlot
           creature={TablePositions?.player2side[3]}
           space={3}
           className="player2side"
           handSide="player2hand"
+          hit={hits['player2side:3']}
+          onHitEnd={onHitEnd}
         />
       </div>
     </div>
