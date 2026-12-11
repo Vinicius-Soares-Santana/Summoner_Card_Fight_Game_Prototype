@@ -94,7 +94,7 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
     {control}
     {hit && <div key={hit.id} className="TutorialHit" aria-hidden="true">
       <span className="TutorialHitFlash" />
-      <span className="TutorialHitNumber" onAnimationEnd={() => onHitEnd(`${side}:${position}`, hit.id)}>
+      <span className="TutorialHitNumber" style={{ fontSize: `${18 + Math.min(hit.damage, 20) * 0.8}px` }} onAnimationEnd={() => onHitEnd(`${side}:${position}`, hit.id)}>
         −{formatDamage.format(hit.damage)}
       </span>
     </div>}
