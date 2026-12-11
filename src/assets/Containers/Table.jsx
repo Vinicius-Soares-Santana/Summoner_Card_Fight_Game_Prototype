@@ -7,6 +7,9 @@ import './Table.css';
 import '../CardsList';
 
 function Table(props) {
+  const hits = props.hits ?? {};
+  const onHitEnd = props.onHitEnd;
+  
   const TablePositions = useSelector((state) => state.table);
 
   return (
