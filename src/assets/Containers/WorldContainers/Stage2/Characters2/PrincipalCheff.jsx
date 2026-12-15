@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 const PrincipalCheffNormal = {
   id: 'PrincipalCheffNormal',
-  name: 'Principal Cheff',
+  name: 'Head Cheff',
 
   dialogue: {
     standard: [
@@ -28,7 +28,7 @@ const PrincipalCheffNormal = {
 
 const PrincipalCheffCeremonial = {
   id: 'PrincipalCheffCeremonial',
-  name: 'Principal Cheff',
+  name: 'Head Cheff',
 
   dialogue: {
     standard: [
@@ -60,7 +60,7 @@ const PrincipalCheffCeremonial = {
 
 const PrincipalCheffVizir = {
   id: 'PrincipalCheffVizir',
-  name: 'Principal Cheff',
+  name: 'Head Cheff',
 
   dialogue: {
     standard: [
