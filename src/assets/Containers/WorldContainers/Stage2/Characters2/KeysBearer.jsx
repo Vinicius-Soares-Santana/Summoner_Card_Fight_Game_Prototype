@@ -33,7 +33,7 @@ const KeysBearerVizir = {
 
   dialogue: {
     standard: [
-        "I would not cry for one who lost the true meaning of the cycle we live in,",
+        "I would not cry for one who lost the true meaning of the cycle we live in, these vests fit better on you.",
         "I hope you don't regret the choise you make at the end.",
     ],
   },
