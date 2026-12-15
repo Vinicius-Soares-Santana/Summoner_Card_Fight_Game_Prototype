@@ -21,8 +21,8 @@ const KeysBearerCeremonial = {
 
   dialogue: {
     standard: [
-        "That\'s a clever choice of clothing.",
-        "I presume you\'re close to your enlightment.",
+        "That\'s a clever choise of clothing.",
+        "I presume you\'re close to your enlightenment.",
     ],
   },
 };
