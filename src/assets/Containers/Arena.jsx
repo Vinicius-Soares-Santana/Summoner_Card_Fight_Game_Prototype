@@ -33,7 +33,7 @@ function Arena(props) {
   const leavingArena = useRef(false);
 
   const { hits, clearHit } = useTutorialHits();
-  constcanShowResult = Object.keys(hits).length === 0;
+  const canShowResult = Object.keys(hits).length === 0;
 
   const { mana: player1Mana, health: player1Health } = PlayersState.player1;
   const { mana: player2Mana, health: player2Health } = PlayersState.player2;
