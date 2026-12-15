@@ -8,7 +8,7 @@ const Sorcerer2Normal = {
   dialogue: {
     standard: [
       {
-        text: 'INTRUDER!!!',
+        text: 'Who are you?!?!',
         fight: '...',
       },
     ],
@@ -28,8 +28,8 @@ const Sorcerer2Ceremonial = {
 
   dialogue: {
     standard: [
-        "I don't know how much stronger our king will become after the ritual...",
-        "but the last extraction got something different, the energy had something unusual in it, don't you think?",
+        "If you go to the deposit, can you bring me some more salt?",
+        "I think we will need it here.",
     ],
   },
 };
