@@ -7,7 +7,7 @@ const KeysBearerNormal = {
 
   dialogue: {
     standard: [
-        "All shall seek enlightment",
+        "All shall seek enlightenment",
         "Even the ones lost",
         "I\'ll not say a word, find what you seek in the chambers of truth.",
     ],
@@ -21,7 +21,7 @@ const KeysBearerCeremonial = {
 
   dialogue: {
     standard: [
-        "That\'s a clever choise of clothing.",
+        "That\'s a clever choice of clothing.",
         "I presume you\'re close to your enlightment.",
     ],
   },
