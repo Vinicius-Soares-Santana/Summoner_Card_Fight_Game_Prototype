@@ -1,0 +1,49 @@
+import NPC from '../../../NPC';
+import { useSelector } from 'react-redux';
+
+const KeysBearerNormal = {
+  id: 'KeysBearerNormal',
+  name: 'Keys Bearer',
+
+  dialogue: {
+    standard: [
+        "All shall seek enlightment",
+        "Even the ones lost",
+        "I\'ll not say a word, find what you seek in the chambers of truth.",
+    ],
+  },
+
+};
+
+const KeysBearerCeremonial = {
+  id: 'KeysBearerCeremonial',
+  name: 'Keys Bearer',
+
+  dialogue: {
+    standard: [
+        "That\'s a clever choise of clothing.",
+        "I presume you\'re close to your enlightment.",
+    ],
+  },
+};
+
+const KeysBearerVizir = {
+  id: 'KeysBearerVizir',
+  name: 'Keys Bearer',
+
+  dialogue: {
+    standard: [
+        "I would not cry for one who lost the true meaning of the cycle we live in,",
+        "I hope you don't regret the choise you make at the end.",
+    ],
+  },
+};
+
+export default function KeysBearer() {
+  const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
+
+  const dialogsObj = {'normal': KeysBearerNormal, 'ceremonial': KeysBearerCeremonial, 'vizir': KeysBearerVizir,}
+
+
+  return <NPC character={dialogsObj[playerCurrentAppearance] ?? KeysBearerNormal} />;
+}
