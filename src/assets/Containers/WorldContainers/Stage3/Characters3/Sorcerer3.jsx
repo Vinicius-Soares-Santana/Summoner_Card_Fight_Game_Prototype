@@ -8,14 +8,14 @@ const Sorcerer3Normal = {
   dialogue: {
     standard: [
       {
-        text: 'Who are you?!?!',
+        text: '...',
         fight: '...',
       },
     ],
   },
 
   battle: {
-    enemyId: 'royalTitheGuard',
+    enemyId: 'royalCryptGuard',
     difficulty: 'hard',
     considerWon: false,
   },
@@ -28,8 +28,8 @@ const Sorcerer3Ceremonial = {
 
   dialogue: {
     standard: [
-        "If you go to the deposit, can you bring me some more salt?",
-        "I think we will need it here.",
+        "The amount of runes we can carry is tied to how much life energy we have",
+        "It is impossible to break that limit, but I believe is possible to work around it...",
     ],
   },
 };
