@@ -10,7 +10,7 @@ const KeysBearerNormal = {
         "All shall seek enlightenment",
         "Even the ones lost",
         "Although not all information is of real interest, if you know what I mean.",
-        "I\'ll not say a word, find what you seek in the chambers of truth.",
+        "I\'ll not say a word about you, find what you seek in the chambers of truth.",
     ],
   },
 
