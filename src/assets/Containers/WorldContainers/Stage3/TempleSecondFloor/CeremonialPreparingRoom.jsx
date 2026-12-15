@@ -8,6 +8,8 @@ import { playerWorldActions } from '../../../../../store/WorldSlices/PlayerWorld
 import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import { upgradeShop } from '../../../../../World/worldActions';
 
+import Sorcerer4 from '../Characters3/Sorcerer4';
+
 
 import './CeremonialPreparingRoom.css';
 
@@ -40,6 +42,10 @@ function CeremonialPreparingRoom(props){
 
             <ScenePiece at="F10" cols={1} rows={1}>
               <button onClick={() => handleClickWardrobe(PlayerCurrentApperance)}>Wardrobe</button>
+            </ScenePiece>
+
+            <ScenePiece at="B9" cols={2} rows={3}>
+              <Sorcerer4 />
             </ScenePiece>
 
             <ScenePiece at="P12" cols={1} rows={1}>
