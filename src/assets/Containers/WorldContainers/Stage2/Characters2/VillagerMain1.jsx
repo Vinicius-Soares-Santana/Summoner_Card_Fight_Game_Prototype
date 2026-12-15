@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 
 const VillagerMain1Normal = {
   id: 'VillagerMain1Normal',
-  name: 'Sorcerer',
+  name: 'Villager',
 
   dialogue: {
     standard: [
@@ -16,7 +16,7 @@ const VillagerMain1Normal = {
 
 const VillagerMain1Ceremonial = {
   id: 'VillagerMain1Ceremonial',
-  name: 'Sorcerer',
+  name: 'Villager',
 
   dialogue: {
     standard: [
@@ -27,7 +27,7 @@ const VillagerMain1Ceremonial = {
 
 const VillagerMain1Vizir = {
   id: 'VillagerMain1Vizir',
-  name: 'Sorcerer',
+  name: 'Villager',
 
   dialogue: {
     standard: [
