@@ -23,7 +23,7 @@ import purpleOff from '../../../Images/Stage2/BossGate/gate-purple-off.png';
 import './BossGate.css'
 
 function BossGate(props){
-    const destination = '/'
+    const destination = '//game/stage3'
     const navigate = useNavigate();
     const {pathname, search, hash } = useResolvedPath(destination);
 
