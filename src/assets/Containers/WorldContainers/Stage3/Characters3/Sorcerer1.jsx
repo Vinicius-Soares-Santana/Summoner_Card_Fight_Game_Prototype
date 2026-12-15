@@ -1,6 +1,5 @@
 import NPC from '../../../NPC';
 import { useSelector } from 'react-redux';
-import './Vizir.css';
 
 const Sorcerer1Normal = {
   id: 'Sorcerer1Normal',
