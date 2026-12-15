@@ -35,7 +35,7 @@ const Sorcerer3Ceremonial = {
 };
 
 const Sorcerer3Vizir = {
-  id: 'Sorcerer2Vizir',
+  id: 'Sorcerer3Vizir',
   name: 'Sorcerer',
 
   dialogue: {
