@@ -13,4 +13,13 @@ function isWorldScene(path) {
     );
 }
 
+export function canSaveGame(scenePath, state) {
+    const dialog = state.payerWorld.dialogScreen;
 
+    return (
+        isWorldScene(scenePath) &&
+        state.battle.status === 'idle' &&
+        !dialog.title &&
+        !dialog.message
+    );
+}
