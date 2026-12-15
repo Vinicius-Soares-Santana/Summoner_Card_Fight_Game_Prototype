@@ -11,6 +11,9 @@ import { upgradeShop } from '../../../../World/worldActions';
 import RandomEncounterManager from '../../../Containers/RandomEncounterManager';
 import DialogManager from '../../DialogManager';
 import ScenePiece from '../ScenePiece';
+
+import VillagerMain1 from './Characters2/VillagerMain1';
+
 import './Stage2Main.css';
 
 
@@ -92,6 +95,10 @@ function Stage2Main(props){
 
             <ScenePiece at="H7" cols={1} rows={1}>
               <button onClick={clue1Challenge}>Clue</button>
+            </ScenePiece>
+
+            <ScenePiece at="J7" cols={1} rows={1}>
+              <VillagerMain1 />
             </ScenePiece>
 
             <ScenePiece at="L12" cols={2} rows={3}>
