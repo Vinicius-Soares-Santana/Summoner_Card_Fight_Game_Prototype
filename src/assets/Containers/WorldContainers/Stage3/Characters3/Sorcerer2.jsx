@@ -15,7 +15,7 @@ const Sorcerer2Normal = {
   },
 
   battle: {
-    enemyId: 'royalCrossbowGuard',
+    enemyId: 'royalTitheGuard',
     difficulty: 'hard',
     considerWon: false,
   },
