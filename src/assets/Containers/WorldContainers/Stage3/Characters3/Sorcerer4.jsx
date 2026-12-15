@@ -45,7 +45,7 @@ const Sorcerer4Vizir = {
   },
 };
 
-export default function Sorcerer3() {
+export default function Sorcerer4() {
   const playerCurrentAppearance = useSelector((state) => state.playerWorld.Appearance);
 
   const dialogsObj = {'normal': Sorcerer4Normal, 'ceremonial': Sorcerer4Ceremonial, 'vizir': Sorcerer4Vizir,}
