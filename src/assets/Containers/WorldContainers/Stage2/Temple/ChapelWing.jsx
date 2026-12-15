@@ -1,6 +1,7 @@
 import ScenePiece from '../../ScenePiece';
 import NextSceneButton from '../../../NextSceneButton';
 import RandomEncounterManager from '../../../../Containers/RandomEncounterManager';
+import KeysBearer from '../Characters2/KeysBearer';
 import './ChapelWing.css';
 
 export default function ChapelWing() {
@@ -17,8 +18,12 @@ export default function ChapelWing() {
         />
       </ScenePiece>
 
-      <ScenePiece at="I10" cols={2} rows={3} >
+      <ScenePiece at="I10" cols={1} rows={1} >
         <RandomEncounterManager />
+      </ScenePiece>
+
+      <ScenePiece at="I11" cols={2} rows={3} >
+        <KeysBearer />
       </ScenePiece>
 
       <ScenePiece at="A8" cols={4} rows={2}>
