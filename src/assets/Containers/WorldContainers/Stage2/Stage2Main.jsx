@@ -33,7 +33,7 @@ function Stage2Main(props){
     dispatch(playerWorldActions.gainGold(300));
     dispatch(worldStateActions.addManaPuzzle('red'));
     dispatch(worldStateActions.addManaPuzzle('blue'));
-    dispatch(worldStateActions.addManaPuzzle('grey'));
+    dispatch(worldStateActions.addManaPuzzle('gray'));
     dispatch(upgradeShop(3));
     dispatch(upgradeShop(2));
     dispatch(upgradeShop(1));
