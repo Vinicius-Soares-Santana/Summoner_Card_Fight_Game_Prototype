@@ -139,3 +139,26 @@
         width: min(340px, calc(100vw - 32px));
     }
 }
+
+
+.UDITestMode {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.UDITestMode > summary {
+    cursor: pointer;
+}
+
+.UDITestModeOptions {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 8px);
+    display: grid;
+    gap: 6px;
+    padding: 8px 12px;
+    background: #211e19;
+    border: 1px solid #655844;
+    border-radius: 8px;
+    white-space: nowrap;
+}
