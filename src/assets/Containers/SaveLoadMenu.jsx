@@ -120,8 +120,23 @@ export default function SaveLoadMenu({scenePath = null}){
                         <p>{status === 'empty' ? 'Empty' : 'Save unavailable'}</p>
                         )}
                     </p>
+
+                    {scenePath && (
+                        <button disabled={!canSave} onClick={()=> save(slot)}>
+                            Save
+                        </button>
+                    )}
+
+                    <button disabled={status !== 'ready'} onClick={() => load(slot)}>
+                        Load
+                    </button>
+
                 </div>
             ))}
+
+            <p role="status">{message}</p>
+
+            {!scenePath && <button onClick={() => navigate('/')}>Back</button>}
 
         </section>
     )
