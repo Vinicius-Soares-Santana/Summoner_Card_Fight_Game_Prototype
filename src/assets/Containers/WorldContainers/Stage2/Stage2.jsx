@@ -11,10 +11,21 @@ import { worldStateActions } from '../../../../store/WorldSlices/WorldStateSlice
 import { upgradeShop } from '../../../../World/worldActions';
 import DialogManager from '../../DialogManager';
 
-import { Outlet } from 'react-router-dom';
+import { Outlet, Navigate } from 'react-router-dom';
 import './Stage2.css';
 
 function Stage2(props) {
+
+  const testMode = useSelector((state) => state.worldState.testMode);
+
+  const highestUnlockedStage = useSelector(
+    (state) => state.worldState.highestUnlockedStage 
+  );
+
+  const levelAuthorization = (highestUnlockedStage >= 2) || testMode;
+
+
+  if(!levelAuthorization) return <Navigate to="/" replace />;
 
   return <div className="Stage2"><Outlet /></div>;
 }
