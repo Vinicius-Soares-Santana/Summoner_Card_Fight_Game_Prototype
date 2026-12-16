@@ -59,7 +59,7 @@ function BossGate(props){
 
         dispatch(worldStateActions.changeQuestStatus({questName: 'GateOpenQuest', newQuestStatus: 'complete'}));
 
-        dispatch(A.worldStateActions.unlockWorldLevel(3));
+        dispatch(worldStateActions.unlockWorldLevel(3));
 
         dispatch(gainItemQuest('Amphisbaena'));
 
