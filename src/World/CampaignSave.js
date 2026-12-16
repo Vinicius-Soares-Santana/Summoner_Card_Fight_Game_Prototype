@@ -14,7 +14,7 @@ function isWorldScene(path) {
 }
 
 export function canSaveGame(scenePath, state) {
-    const dialog = state.payerWorld.dialogScreen;
+    const dialog = state.playerWorld.dialogScreen;
 
     return (
         isWorldScene(scenePath) &&
