@@ -76,7 +76,9 @@ function PlayerUDI(props){
                 <summary>Save/Load</summary>
                 <SaveLoadMenu scenePath={location.pathname} />
             </details>
+
             <Outlet key={location.state?.campaignLoaded ? location.key : 'scene'} />
+            
             <div className="PlayerUDIBar" >
                 <img src={playerLookIdle} alt="PlayerImage" />
                 <div id="UDIBasicStats">
