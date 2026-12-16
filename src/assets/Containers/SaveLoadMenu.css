@@ -1,0 +1,153 @@
+.SaveLoadMenu,
+.CampaignSaves {
+  --save-panel: #1c1c1b;
+  --save-tile: #272521;
+  --save-text: #eee5d6;
+  --save-muted: #b9ad9b;
+  --save-gold: #dfb766;
+  --save-border: #655844;
+}
+
+.SaveLoadMenu {
+  box-sizing: border-box;
+  width: min(960px, calc(100% - 24px));
+  margin: 24px auto;
+  padding: clamp(14px, 3vw, 24px);
+
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 14px;
+
+  color: var(--save-text);
+  background: radial-gradient(ellipse at top left, #b7722920, transparent 65%),
+    var(--save-panel);
+  border: 1px solid var(--save-border);
+  border-radius: 8px;
+  box-shadow: 0 12px 36px #0006;
+}
+
+.SaveLoadMenu > h2,
+.SaveLoadMenu > [role="status"],
+.SaveLoadMenu > button {
+  grid-column: 1 / -1;
+}
+
+.SaveLoadMenu h2,
+.SaveLoadMenu h3 {
+  margin: 0;
+  color: var(--save-gold);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.SaveLoadMenu .SaveSlot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto 1fr auto;
+  align-items: start;
+  gap: 10px;
+  min-width: 0;
+  padding: 12px;
+
+  background: #25221d;
+  border: 1px solid var(--save-border);
+  border-top: 2px solid var(--save-gold);
+  border-radius: 6px;
+}
+
+.SaveSlot > h3,
+.SaveSlot > p,
+.SaveSlot > .SaveSlotPreview,
+.SaveSlot > button:only-of-type {
+  grid-column: 1 / -1;
+}
+
+.SaveSlotPreview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.SaveSlotPreview p {
+  margin: 8px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.SaveSlotPreview p:nth-of-type(2) {
+  color: var(--save-muted);
+  font-size: 13px;
+}
+
+.SaveSlotPreview ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.SaveSlotPreview li {
+  padding: 6px 8px;
+  background: #0003;
+  border-radius: 4px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.SaveLoadMenu button,
+.CampaignSaves summary {
+  box-sizing: border-box;
+  min-height: 44px;
+  padding: 8px 12px;
+  color: var(--save-text);
+  background: var(--save-tile);
+  border: 1px solid var(--save-border);
+  border-radius: 5px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.SaveLoadMenu button:hover:not(:disabled),
+.CampaignSaves summary:hover {
+  background: #373025;
+  border-color: var(--save-gold);
+}
+
+.SaveLoadMenu button:focus-visible,
+.CampaignSaves summary:focus-visible {
+  outline: 2px solid var(--save-gold);
+  outline-offset: 3px;
+}
+
+.SaveLoadMenu button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.SaveLoadMenu > button {
+  justify-self: start;
+}
+
+.SaveLoadMenu > [role="status"] {
+  margin: 0;
+  color: var(--save-gold);
+}
+
+.SaveLoadMenu > [role="status"]:empty {
+  display: none;
+}
+
+.CampaignSaves {
+  margin: 12px;
+}
+
+.CampaignSaves summary {
+  width: fit-content;
+}
+
+.CampaignSaves .SaveLoadMenu {
+  width: min(960px, 100%);
+  margin: 10px 0 0;
+}
