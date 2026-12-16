@@ -13,6 +13,7 @@ import './PlayerUDI.css';
 function PlayerUDI(props){
     const playerInfo = useSelector((state) => state.playerWorld);
     const messageBoxInfo = playerInfo.dialogScreen;
+    const testMode = useSelector((state) => state.worldState.testMode);
     const dispatch = useDispatch();
     const location = useLocation();
 
@@ -100,6 +101,30 @@ function PlayerUDI(props){
                     })}
                 </div>
                 <SelectCreaturesButton />
+                <details className="UDITestMode">
+                    <summary>Test Mode</summary>
+                    <div className="UDITestModeOptions">
+                        <label>
+                            <input 
+                                type="radio"
+                                name="udi-game-mode"
+                                checked={!testMode}
+                                onChange={() => dispatch(worldStateActions.toggleTestMode())}
+                            />
+                            Normal
+                        </label>
+
+                        <label>
+                            <input 
+                                type="radio"
+                                name="udi-game-mode"
+                                checked={testMode}
+                                onChange={() => dispatch(worldStateActions.toggleTestMode())}
+                            />
+                            Test
+                        </label>
+                    </div>
+                </details>
             </div>
         </div>
     )
