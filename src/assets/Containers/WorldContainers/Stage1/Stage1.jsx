@@ -1,5 +1,6 @@
 import React from 'react';
 import { Outlet, Navigate } from 'react-router-dom';
+import { useSelector } from 'react-redux';
 import './Stage1.css';
 
 function Stage1(props) {
@@ -13,8 +14,9 @@ function Stage1(props) {
   const levelAuthorization = (worldCurrentLevel <= 1) || testMode;
 
 
-  if(levelAuthorization) return <div className="Stage1"><Outlet /></div>;
-  else return <Navigate to="/" replace />;
+  if(!levelAuthorization) return <Navigate to="/" replace />;
+  
+  return <div className="Stage1"><Outlet /></div>;
 }
 
 export default Stage1;
