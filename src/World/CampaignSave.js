@@ -30,7 +30,7 @@ export function writeSlot(slot, scenePath, state) {
         throw new Error('Save from a world scene with the dialog closed.');
     }
 
-    const { playerWorld, worlsState, shop } = state;
+    const { playerWorld, worldState, shop } = state;
 
     const save = {
         version: SAVE_VERSION,
