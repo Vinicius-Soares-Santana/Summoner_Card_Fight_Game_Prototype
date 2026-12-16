@@ -72,13 +72,13 @@ function PlayerUDI(props){
     return(
         <div className="PlayerUDILayer">
 
-            <details key={location.key} className="CampaignSaves">
+            <details key={`saves-${location.key}`} className="CampaignSaves">
                 <summary>Save/Load</summary>
                 <SaveLoadMenu scenePath={location.pathname} />
             </details>
 
             <Outlet key={location.state?.campaignLoaded ? location.key : 'scene'} />
-            
+
             <div className="PlayerUDIBar" >
                 <img src={playerLookIdle} alt="PlayerImage" />
                 <div id="UDIBasicStats">
