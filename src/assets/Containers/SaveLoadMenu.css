@@ -151,3 +151,46 @@
   width: min(960px, 100%);
   margin: 10px 0 0;
 }
+
+.CampaignSaves {
+    --save-bottom: 88px;
+  
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 90;
+    margin: 0;
+  }
+  
+  .CampaignSaves > summary {
+    display: block;
+    list-style: none;
+    white-space: nowrap;
+  }
+  
+  .CampaignSaves > summary::-webkit-details-marker {
+    display: none;
+  }
+  
+  .CampaignSaves[open] > summary {
+    background: #373025;
+    border-color: var(--save-gold);
+  }
+  
+  .CampaignSaves > .SaveLoadMenu {
+    position: fixed;
+    bottom: var(--save-bottom);
+    left: 50%;
+    transform: translateX(-50%);
+  
+    width: min(760px, calc(100% - 32px));
+    max-height: min(62dvh, calc(100dvh - var(--save-bottom) - 72px));
+    margin: 0;
+    overflow: auto;
+  }
+  
+  @media (max-width: 1000px) {
+    .CampaignSaves {
+      --save-bottom: 152px;
+    }
+  }
