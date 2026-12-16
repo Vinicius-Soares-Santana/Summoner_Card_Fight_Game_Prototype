@@ -102,7 +102,7 @@ function PlayerUDI(props){
                 </div>
                 <SelectCreaturesButton />
                 <details className="UDITestMode">
-                    <summary>Test Mode</summary>
+                    <summary>{testMode? 'Test' : 'Normal'}</summary>
                     <div className="UDITestModeOptions">
                         <label>
                             <input 
