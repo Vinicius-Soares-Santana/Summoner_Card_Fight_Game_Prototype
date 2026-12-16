@@ -11,7 +11,7 @@ function Stage1(props) {
     (state) => state.worldState.highestUnlockedStage 
   );
 
-  const levelAuthorization = (highestUnlockedStage <= 1) || testMode;
+  const levelAuthorization = (highestUnlockedStage >= 1) || testMode;
 
 
   if(!levelAuthorization) return <Navigate to="/" replace />;
