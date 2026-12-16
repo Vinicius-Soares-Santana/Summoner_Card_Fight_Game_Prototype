@@ -34,37 +34,37 @@ return tier >= 1 && tier <= 3;
 const totalCreatures = Object.keys(CardsList).filter(isCollectible).length;
 
 function SaveSlotPreview({ data }) {
-const path = data.scenePath.replace(/\/+$/, '');
-const [, , stageKey, roomKey] = path.split('/');
-const stage = stages[stageKey];
-const scene = scenes[path];
+    const path = data.scenePath.replace(/\/+$/, '');
+    const [, , stageKey, roomKey] = path.split('/');
+    const stage = stages[stageKey];
+    const scene = scenes[path];
 
-const roomName = scene?.name ?? (
-    roomKey
-    ? roomKey.replaceAll('-', ' ').replace(/^./, (letter) => letter.toUpperCase())
-    : 'Main Hall'
-);
+    const roomName = scene?.name ?? (
+        roomKey
+        ? roomKey.replaceAll('-', ' ').replace(/^./, (letter) => letter.toUpperCase())
+        : 'Main Hall'
+    );
 
-const player = data.world.playerWorld;
-const creatureNames = Array.isArray(player.availableCreatures)
-    ? player.availableCreatures
-    : [];
-const ownedCreatures = new Set(creatureNames.filter(isCollectible)).size;
+    const player = data.world.playerWorld;
+    const creatureNames = Array.isArray(player.availableCreatures)
+        ? player.availableCreatures
+        : [];
+    const ownedCreatures = new Set(creatureNames.filter(isCollectible)).size;
 
-return (
-    <div className="SaveSlotPreview">
-    <img src={scene?.image ?? stage.image} alt="" loading="lazy" />
-    <p><strong>{stage.name} · {roomName}</strong></p>
-    <p>{new Date(data.savedAt).toLocaleString()}</p>
+    return (
+        <div className="SaveSlotPreview">
+        <img src={scene?.image ?? stage.image} alt="" loading="lazy" />
+        <p><strong>{stage.name} · {roomName}</strong></p>
+        <p>{new Date(data.savedAt).toLocaleString()}</p>
 
-    <ul>
-        <li>Gold: {player.Gold ?? '—'}</li>
-        <li>HP: {player.Health ?? '—'} / {player.MaxHealth ?? '—'}</li>
-        <li>Runes: {ownedCreatures} / {totalCreatures}</li>
-        <li>Items: {player.Items?.length ?? 0}</li>
-    </ul>
-    </div>
-);
+        <ul>
+            <li>Gold: {player.Gold ?? '—'}</li>
+            <li>HP: {player.Health ?? '—'} / {player.MaxHealth ?? '—'}</li>
+            <li>Runes: {ownedCreatures} / {totalCreatures}</li>
+            <li>Items: {player.Items?.length ?? 0}</li>
+        </ul>
+        </div>
+    );
 }
 
 
