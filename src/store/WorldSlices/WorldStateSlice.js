@@ -4,6 +4,7 @@ const initialState = {
     currentWorldStage: 'beggining',
     testMode: false,
     worldCurrentLevel: 1,
+    highestUnlockedStage: 1,
     fluffySacrificed: false,
     worldPreviousScenarioPath: '/',
     worldEvents: { 
@@ -113,8 +114,8 @@ const WorldStateSlice = createSlice({
             }
         },
         unlockWorldLevel: (state, action) => {
-            state.worldCurrentLevel = Math.max(
-              state.worldCurrentLevel,
+            state.highestUnlockedStage  = Math.max(
+              state.highestUnlockedStage,
               action.payload
             );
           },

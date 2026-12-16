@@ -8,14 +8,14 @@ function Stage1(props) {
   const testMode = useSelector((state) => state.worldState.testMode);
 
   const worldCurrentLevel = useSelector(
-    (state) => state.worldState.worldCurrentLevel
+    (state) => state.worldState.highestUnlockedStage 
   );
 
   const levelAuthorization = (worldCurrentLevel <= 1) || testMode;
 
 
   if(!levelAuthorization) return <Navigate to="/" replace />;
-  
+
   return <div className="Stage1"><Outlet /></div>;
 }
 
