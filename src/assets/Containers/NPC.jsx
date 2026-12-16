@@ -7,7 +7,7 @@ import { startCampaignBattle } from '../../Battle/battleActions';
 import { worldStateActions } from '../../store/WorldSlices/WorldStateSlice';
 import { playerWorldActions } from '../../store/WorldSlices/PlayerWorldSlice';
 
-function buildScript(dialogue) {
+function buildScript(dialogue, rewardChoice) {
   const linesOrBranches = typeof dialogue === 'string' ? [dialogue] : dialogue;
   const branches = Array.isArray(linesOrBranches) ? { standard: linesOrBranches } : linesOrBranches;
   const script = {};
@@ -26,6 +26,9 @@ function buildScript(dialogue) {
       } else if (line.turnIn) {
         status = 'turnInRequested';
         options = [line.turnIn];
+      } else if (line.claimReward && rewardChoice) {
+        status = 'rewardRequested';
+        options = Object.keys(rewardChoice.options);
       }
 
       steps[index + 1] = {
@@ -34,7 +37,8 @@ function buildScript(dialogue) {
           message: line.text,
           options,
           status,
-          proceedStep: status === 'dialog' || (status === 'idle' && Boolean(line.nextBranch)),
+          proceedStep: status === 'dialog' || status === 'rewardRequested'
+                        || (status === 'idle' && Boolean(line.nextBranch)),
           branch: line.nextBranch,
         },
       };
@@ -145,7 +149,7 @@ function processNpcEvent(character) {
           eventName={id}
           characterName={name}
           characterImage={portrait}
-          characterScript={script ?? buildScript(dialogue)}
+          characterScript={script ?? buildScript(dialogue, character.quest?.rewardChoice)}
         />
         {children}
       </div>

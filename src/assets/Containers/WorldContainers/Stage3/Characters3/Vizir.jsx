@@ -1,6 +1,8 @@
 import NPC from '../../../NPC';
 import './Vizir.css';
 
+export const vizirRuneRewardQuestId = 'VizirRuneReward';
+
 const VizirChar = {
   id: 'Vizyr',
   name: 'Vizyr',
@@ -22,6 +24,7 @@ const VizirChar = {
         text: 'If you think you won, what awaits you is worse than...',
         options: ["I know what awaits me"],
         status: 'complete',
+        claimReward: true,
       },
     ],
   },
@@ -36,6 +39,15 @@ const VizirChar = {
     objective: 'Defeat the Vizyr',
     reward: 'Crawler',
     completedBranch: 'CONGRATULATIONS',
+  },
+
+  rewardChoice: {
+    questId: vizirRuneRewardQuestId,
+    objective: 'Claim a rune from the Vizyr',
+    options: {
+      'Claim Hydra Rune': 'Hydra',
+      'Claim Fenrir Rune': 'Fenrir',
+    },
   },
 };
 
