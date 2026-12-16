@@ -108,13 +108,13 @@ export default function SaveLoadMenu({scenePath = null}){
     }
 
     return (
-        <section>
+        <section className="SaveLoadMenu">
             <h2>Save / Load</h2>
 
             {slots.map(({ slot, status, data }) => (
-                <div key={slot}>
+                <div key={slot} className="SaveSlot">
                     <h3> Slot {slot}</h3>
-                    
+
                     {status === 'ready' ? (
                     <SaveSlotPreview data={data} />
                     ) : (
