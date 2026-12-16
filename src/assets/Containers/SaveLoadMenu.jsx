@@ -53,16 +53,16 @@ function SaveSlotPreview({ data }) {
 
     return (
         <div className="SaveSlotPreview">
-        <img src={scene?.image ?? stage.image} alt="" loading="lazy" />
-        <p><strong>{stage.name} · {roomName}</strong></p>
-        <p>{new Date(data.savedAt).toLocaleString()}</p>
+            <img src={scene?.image ?? stage.image} alt="" loading="lazy" />
+            <p><strong>{stage.name} · {roomName}</strong></p>
+            <p>{new Date(data.savedAt).toLocaleString()}</p>
 
-        <ul>
-            <li>Gold: {player.Gold ?? '—'}</li>
-            <li>HP: {player.Health ?? '—'} / {player.MaxHealth ?? '—'}</li>
-            <li>Runes: {ownedCreatures} / {totalCreatures}</li>
-            <li>Items: {player.Items?.length ?? 0}</li>
-        </ul>
+            <ul>
+                <li>Gold: {player.Gold ?? '—'}</li>
+                <li>HP: {player.Health ?? '—'} / {player.MaxHealth ?? '—'}</li>
+                <li>Runes: {ownedCreatures} / {totalCreatures}</li>
+                <li>Items: {player.Items?.length ?? 0}</li>
+            </ul>
         </div>
     );
 }
