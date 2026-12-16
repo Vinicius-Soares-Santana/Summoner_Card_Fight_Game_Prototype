@@ -114,13 +114,13 @@ export default function SaveLoadMenu({scenePath = null}){
             {slots.map(({ slot, status, data }) => (
                 <div key={slot}>
                     <h3> Slot {slot}</h3>
-                    <p>
-                        {status === 'ready' ? (
-                        <SaveSlotPreview data={data} />
-                        ) : (
-                        <p>{status === 'empty' ? 'Empty' : 'Save unavailable'}</p>
-                        )}
-                    </p>
+                    
+                    {status === 'ready' ? (
+                    <SaveSlotPreview data={data} />
+                    ) : (
+                    <p>{status === 'empty' ? 'Empty' : 'Save unavailable'}</p>
+                    )}
+
 
                     {scenePath && (
                         <button disabled={!canSave} onClick={()=> save(slot)}>

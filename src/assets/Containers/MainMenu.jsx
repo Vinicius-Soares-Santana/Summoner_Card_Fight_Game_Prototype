@@ -24,7 +24,7 @@ function MainMenu(props) {
       <Button
         className="PlayButton"
         HandleClick={handleClickPlay}
-        ButtonText="Play"
+        ButtonText="New Game"
       />
       <Button
         className="PlayButton"
