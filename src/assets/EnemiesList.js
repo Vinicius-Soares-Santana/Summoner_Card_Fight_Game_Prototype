@@ -117,6 +117,7 @@ export const EnemiesList = {
     },
     goldLoot: 100,
     itemLoot: ['Elixir'],
+    unlocksWorldLevel: 2,
   },
 
 

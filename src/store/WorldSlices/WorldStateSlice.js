@@ -112,6 +112,12 @@ const WorldStateSlice = createSlice({
                 state.testMode = true;
             }
         },
+        unlockWorldLevel: (state, action) => {
+            state.worldCurrentLevel = Math.max(
+              state.worldCurrentLevel,
+              action.payload
+            );
+          },
     },
 });
 

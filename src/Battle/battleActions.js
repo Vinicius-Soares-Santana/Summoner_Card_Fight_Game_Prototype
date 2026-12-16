@@ -114,6 +114,9 @@ function finishIfNeeded(dispatch, getState) {
     const enemyData = EnemiesList[enemyId];
 
     dispatch(A.playerWorldActions.addEnemiesDefeated(enemyId));
+    if (Number.isInteger(enemyData.unlocksWorldLevel)) {
+      dispatch(A.worldStateActions.unlockWorldLevel(enemyData.unlocksWorldLevel));
+    }
     dispatch(A.playerWorldActions.gainGold(enemyData.goldLoot));
 
     for (const item of enemyData.itemLoot) {
