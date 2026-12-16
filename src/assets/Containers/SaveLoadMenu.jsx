@@ -7,6 +7,7 @@ import villageImage from '../Images/Stage1/Stage1MainBackground.png';
 import mazeImage from '../Images/Stage1/Maze/path-up.png';
 import templeImage from '../Images/Stage2/BossGate/boss-gate-background.png';
 import upperTempleImage from '../Images/Stage2/BossGate/BossGate_Open.png';
+import './SaveLoadMenu.css';
 
 
 

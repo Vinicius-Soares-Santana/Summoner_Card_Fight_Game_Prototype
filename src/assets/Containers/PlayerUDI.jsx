@@ -1,18 +1,20 @@
 import react from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { worldStateActions } from '../../store/WorldSlices/WorldStateSlice';
 import { playerWorldActions } from '../../store/WorldSlices/PlayerWorldSlice';
 import SelectCreaturesButton from '../Presentational/SelectCreaturesButton';
 import summonerIdle from '../Images/WorldStatsBar/Summoner_Idle.gif';
 import SummonerCeremonialIdle from '../Images/WorldStatsBar/Summoner_Ceremonial_Idle.gif';
 import SummonerVizirIdle from '../Images/WorldStatsBar/Summoner_Vizir_Idle.gif';
+import SaveLoadMenu from './SaveLoadMenu';
 import './PlayerUDI.css';
 
 function PlayerUDI(props){
     const playerInfo = useSelector((state) => state.playerWorld);
     const messageBoxInfo = playerInfo.dialogScreen;
     const dispatch = useDispatch();
+    const location = useLocation();
 
     let playerLookIdle;
 
@@ -69,7 +71,12 @@ function PlayerUDI(props){
 
     return(
         <div className="PlayerUDILayer">
-            <Outlet />
+
+            <details key={location.key}>
+                <summary>Save/Load</summary>
+                <SaveLoadMenu scenePath={location.pathname} />
+            </details>
+            <Outlet key={location.state?.campaignLoaded ? location.key : 'scene'} />
             <div className="PlayerUDIBar" >
                 <img src={playerLookIdle} alt="PlayerImage" />
                 <div id="UDIBasicStats">

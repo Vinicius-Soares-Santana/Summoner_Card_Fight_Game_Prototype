@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 import Root from './assets/Containers/Root';
 import MainMenu from './assets/Containers/MainMenu';
+import SaveLoadMenu from './assets/Containers/SaveLoadMenu';
 import TutorialPortal from './IsolatedTutorial/TutorialPortal';
 import Arena from './assets/Containers/Arena';
 import Stage1Main from './assets/Containers/WorldContainers/Stage1/Stage1Main';
@@ -85,6 +86,7 @@ const router = createRouter(
       <Route path="tutorial/:scenarioId?" element={<TutorialPortal />} />
       <Route path="selectcreatures" element={<SelectCreaturesScreen />} />
       <Route path="shop" element={<Shop />} />
+      <Route path="saves" element={<SaveLoadMenu />} />
     </Route>
   )
 );
