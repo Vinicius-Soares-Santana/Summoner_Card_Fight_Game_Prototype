@@ -7,6 +7,26 @@ export function withBattleReducer(existingReducers){
 
   return (state, action) => {
 
+    if(action.type === 'campaign/load'){
+      const fresh = combined(undefined, { type: '@@campaign/initial' });
+      const { scenePath, world } = action.payload;
+
+      return {
+        ...fresh,
+        playerWorld: { ...fresh.playerWorld, ...world.playerWorld },
+        worldState: {
+          ...fresh.worldState,
+          ...world.worldState,
+          worldPreviousScenarioPath: scenePath,
+        },
+        shop: { ...fresh.shop, ...world.shop },
+      };
+    }
+
+    if(action.type === 'campaign/new'){
+      return combined(undefined, { type: '@@campaign/initial' });
+    }
+
 
     if(action.type === 'battle/start') {
       const fresh = combined(undefined, {type: '@@battle/initial'});
