@@ -2,6 +2,7 @@ import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
     currentWorldStage: 'beggining',
+    testMode: false,
     worldCurrentLevel: 1,
     fluffySacrificed: false,
     worldPreviousScenarioPath: '/',
@@ -102,6 +103,14 @@ const WorldStateSlice = createSlice({
         },
         setWarPuzzleReward: (state, action) => {
             state.stage3WarPuzzle.reward = true;
+        },
+        toggleTestMode: (state, action) => {
+            const currentTestMode = state.testMode;
+            if(currentTestMode){
+                state.testMode = false;
+            } else {
+                state.testMode = true;
+            }
         },
     },
 });
