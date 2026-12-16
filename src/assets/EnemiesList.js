@@ -340,7 +340,7 @@ export const EnemiesList = {
     team: {
       tier1: ['Traitor', 'Raider', 'Lich', 'Fluffy'],
       tier2: ['Crawler', 'AncientDragon', 'Gashadokuro'],
-      tier3: ['DragonKing', 'SoulEater'],
+      tier3: ['Hydra', 'Fenrir'],
     },
     goldLoot: 100,
     itemLoot: ['SuperiorPotion', 'SuperiorPotion'],
