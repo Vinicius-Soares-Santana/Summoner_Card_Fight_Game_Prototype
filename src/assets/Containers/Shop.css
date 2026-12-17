@@ -83,3 +83,16 @@
   }
 
   
+  .returnShop {
+    display: block;
+    min-width: 140px;
+    margin-top: 28px;
+  
+    color: var(--sc-muted);
+    background: #181918;
+    text-align: center;
+  }
+  
+  .SelectCreatureScreen .returnShop:hover:not(:disabled) {
+    color: var(--sc-text);
+  }
