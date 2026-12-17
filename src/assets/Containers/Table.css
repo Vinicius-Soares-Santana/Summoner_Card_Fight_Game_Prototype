@@ -22,3 +22,30 @@
   align-self: center;
   justify-self: center;
 }
+
+
+#Arena #Table:has(> .turnVisualizer) {
+  grid-template-areas:
+    "Player2side"
+    "turn"
+    "Player1side";
+  grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  row-gap: 6px;
+}
+
+#Table > .turnVisualizer {
+  grid-area: turn;
+  justify-self: center;
+  padding: 4px 14px;
+
+  color: #f3d49a;
+  background: #211727;
+  border: 1px solid #8a6a44;
+  border-radius: 999px;
+}
+
+#Table > .turnVisualizer > p {
+  margin: 0;
+  font: 700 clamp(10px, 1.2vw, 13px)/1.2 system-ui, sans-serif;
+  letter-spacing: 0.04em;
+}
