@@ -4,6 +4,7 @@ export const otherPlayer = (id) => { if(id === 'player1'){return 'player2'} else
 export const sideOf = (id) => `${id}side`;
 export const handOf = (id) => `${id}hand`;
 export const teamNames = (team) => Object.values(team).flat();
+export const MAX_HAND_SIZE = 4;
 
 export function canHumanControl(state, playerId = state.turn.sideTurn){
   return state.battle?.status === 'playing' && !state.battle.resolving && state.turn.sideTurn === playerId && state.battle.participants[playerId]?.controller.type === 'human';
@@ -16,7 +17,7 @@ export function canSummon(state, playerId, name){
   const player = state.player[playerId];
 
   return Boolean(card && card.tier > 0 && teamNames(participant.team).includes(name) &&
-    card.tier <= player.manaTier && card.manaCost <= player.mana && state.table[sideOf(playerId)].includes(null) &&
+    card.tier <= player.manaTier && card.manaCost <= player.mana && state.hand[handOf(playerId)].length < MAX_HAND_SIZE &&
     !(card.tier === 3 && state.battle.usedTier3[playerId].includes(name)));
 }
 
