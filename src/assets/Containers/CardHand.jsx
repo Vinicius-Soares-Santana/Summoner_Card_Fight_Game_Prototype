@@ -8,13 +8,16 @@ function CardHand(props) {
   const dispatch = useDispatch();
   const currentHand = useSelector((state) => state.hand[props.handToShow]);
   const currentStage = useSelector((state) => state.turn.stage);
+  const currentSideTurn = useSelector((state) => state.turn.sideTurn);
 
   const handEmpty = currentHand.every((slot) => slot == null);
 
   const placingTurn = currentStage == 'Place';
+
+  const isThisSideTurn = props.handToShow.includes(currentSideTurn);
   
   useEffect(() => {
-    if(handEmpty && placingTurn){
+    if(handEmpty && placingTurn && isThisSideTurn){
       dispatch(TurnActions.NextStage());
     }
   }, [currentStage])
