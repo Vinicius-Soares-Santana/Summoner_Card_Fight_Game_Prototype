@@ -72,8 +72,7 @@ function SummonRelic(props) {
   const showChargeManaMenu = Turn.stage === 'End' || Turn.stage === 'initialState'
 
 
-  if(canControl){
-    return (
+  const relic = canControl ? (
       <div className={`SummonRelic ${props.handToShow} ${creatureName} ${Turn}`}>
         {
           showCreaturePreview && 
@@ -155,11 +154,8 @@ function SummonRelic(props) {
           <button type="submit" disabled={!canControl}>Charge</button>
         </form>)}
 
-        <TierProgress tier={playerTier} totalMana={manaEnergyTotal} />
       </div>
-    );
-  } else {
-    return (
+    ) : (
       <div className={`SummonRelic ${props.handToShow}`}>
         <h2>{`${props.handToShow}`}</h2>
         <form className="summonForm" onSubmit={handleSubmit}>
@@ -184,10 +180,18 @@ function SummonRelic(props) {
           <button type="submit" disabled={!canControl}>Charge</button>
         </form>
 
+      </div>
+    );
+
+
+
+    return (
+      <div className={`SummonRelicGroup ${props.handToShow}`} data-stage={Turn.stage}>
+        {relic}
         <TierProgress tier={playerTier} totalMana={manaEnergyTotal} />
       </div>
     );
-  }
+  
 
 }
 
