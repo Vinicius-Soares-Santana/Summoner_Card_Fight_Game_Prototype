@@ -20,7 +20,7 @@ function CardHand(props) {
   
   useEffect(() => {
     if(handEmpty && placingTurn && isThisSideTurn){
-      dispatch(advanceStage(dispatch, getState));
+      advanceStage(dispatch, getState);
     }
   }, [currentStage])
  
