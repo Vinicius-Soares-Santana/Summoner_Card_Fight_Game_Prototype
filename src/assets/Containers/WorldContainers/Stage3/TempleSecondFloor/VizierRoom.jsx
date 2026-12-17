@@ -6,7 +6,7 @@ import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSl
 import NextSceneButton from '../../../NextSceneButton';
 import ScenePiece from '../../ScenePiece';
 import RoyalGuardEncounter from './RoyalGuardEncounter';
-import Vizir from '../Characters3/Vizir';
+import Vizir, { vizirRuneRewardQuestId } from '../Characters3/Vizir';
 
 export default function VizierRoom() {
   const dispatch = useDispatch();
@@ -31,7 +31,7 @@ export default function VizierRoom() {
   }
 
 
-  const vizirDeafeated = EnemiesDefeated?.includes('VizyrBoss') && (Quests?.['VizirEncounter']?.questStatus == 'complete');
+  const vizirDeafeated = EnemiesDefeated?.includes('VizyrBoss') && (Quests?.['VizirEncounter']?.questStatus == 'complete') && Quest?.[vizirRuneRewardQuestId]?.questStatus === 'complete';
 
   return (
     <div className="SceneGrid TempleRoom VizierRoom">
