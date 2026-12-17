@@ -89,6 +89,8 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
     control = <button data-action-hint onClick={() => dispatch(cursorActions.addDamage({ choosenTarget: creature }))}>Aim</button>;
   }
 
+
+
   return <div ref={slotRef} className={`TableSlot TutorialSlot ${side} ${highlight} ${card?.status ?? ''}`}>
     <CreatureCard Creature={creature} />
     {control}
@@ -103,6 +105,7 @@ function TutorialSlot({ creature, position, side, hit, onHitEnd }) {
 
 export default function TutorialTable({ hits, onHitEnd }) {
   const { player1side, player2side } = useSelector((state) => state.table);
+  const turn = useSelector((state) => state.turn);
 
   return <div id="Table" data-guide="field">
     <div id="Player1TableSide">
@@ -110,6 +113,9 @@ export default function TutorialTable({ hits, onHitEnd }) {
         <TutorialSlot key={position} creature={creature} position={position} side="player1side"
           hit={hits[`player1side:${position}`]} onHitEnd={onHitEnd} />,
       )}
+    </div>
+    <div className="turnVisualizer">
+      <p>{turn.sideTurn} - {turn.stage}</p>
     </div>
     <div id="Player2TableSide">
       {player2side.map((creature, position) =>
