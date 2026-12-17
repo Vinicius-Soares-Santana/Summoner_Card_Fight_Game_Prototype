@@ -50,3 +50,48 @@
     display: none;
 }
 
+
+
+#Arena .PlayerStatsUI {
+    gap: clamp(3px, 0.7dvh, 6px);
+    padding: clamp(6px, 1.2dvh, 12px);
+  }
+  
+  #Arena .PlayerStatsUI > :is(h3, h4, h5) {
+    font-size: clamp(10px, 1.2vw, 14px);
+    line-height: 1.15;
+    mix-blend-mode: normal;
+    opacity: 1;
+    text-shadow: 0 1px 3px #000b;
+  }
+  
+  #Arena .PlayerStatsUI > h3 { color: #ffc1b5; }
+  #Arena .PlayerStatsUI > h4 { color: #dfc4ff; }
+  #Arena .PlayerStatsUI > h5 { color: #f3d49a; }
+  
+  #Arena .PlayerStatsUI > button {
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 26px;
+    margin-top: 3px;
+    padding: 4px 10px;
+  
+    color: #f3d49a;
+    background: #302039;
+    border: 1px solid #8a6a44;
+    border-radius: 6px;
+  
+    font: 700 clamp(10px, 1vw, 12px)/1.2 system-ui, sans-serif;
+    cursor: pointer;
+  }
+  
+  #Arena .PlayerStatsUI > button:hover {
+    color: #fff1d4;
+    background: #49334b;
+    border-color: #e2be76;
+  }
+  
+  #Arena .PlayerStatsUI > button:focus-visible {
+    outline: 2px solid #f3d49a;
+    outline-offset: 2px;
+  }
