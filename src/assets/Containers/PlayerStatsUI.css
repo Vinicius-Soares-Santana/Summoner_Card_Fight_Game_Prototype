@@ -60,14 +60,12 @@
   #Arena .PlayerStatsUI > :is(h3, h4, h5) {
     font-size: clamp(10px, 1.2vw, 14px);
     line-height: 1.15;
-    mix-blend-mode: normal;
-    opacity: 1;
-    text-shadow: 0 1px 3px #000b;
+    color: #ec29ec;
+    mix-blend-mode: screen;
+    opacity: 0.7;
+    text-shadow: 0 0 3px rgb(194 100 255 / 35%);
   }
   
-  #Arena .PlayerStatsUI > h3 { color: #ffc1b5; }
-  #Arena .PlayerStatsUI > h4 { color: #dfc4ff; }
-  #Arena .PlayerStatsUI > h5 { color: #f3d49a; }
   
   #Arena .PlayerStatsUI > button {
     box-sizing: border-box;
