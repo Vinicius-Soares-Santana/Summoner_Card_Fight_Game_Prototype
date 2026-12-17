@@ -18,8 +18,8 @@
       'stats1 stats1 stats1 cards1 cards1 cards1 cards1 cards1 summon1 summon1 summon1 summon1';
 }
 
-.SummonRelic.player2hand { grid-area: summon2; }
-.SummonRelic.player1hand { grid-area: summon1; }
+.SummonRelicGroup.player1hand { grid-area: summon1; }
+.SummonRelicGroup.player2hand { grid-area: summon2; }
 
 .CardHand.player2hand { grid-area: cards2; }
 .CardHand.player1hand { grid-area: cards1; }
