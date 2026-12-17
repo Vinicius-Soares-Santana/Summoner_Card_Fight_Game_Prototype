@@ -258,3 +258,29 @@
     }
 }
 
+
+.SummonRelic .SelectedTeamSummon button.SelectCreatureMenuBack {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    min-height: 30px;
+    margin: 10px auto 0 0;
+    padding: 4px 12px;
+
+    color: #f0d5a2;
+    background: #211a25;
+    border: 1px solid #806b49;
+    border-radius: 999px;
+}
+
+.SummonRelic .SelectCreatureMenuBack::before {
+    content: "←";
+}
+
+.SummonRelic .SelectedTeamSummon button.SelectCreatureMenuBack:hover {
+    color: #fff1d2;
+    background: #362a31;
+    border-color: #e2be76;
+    box-shadow: none;
+}
