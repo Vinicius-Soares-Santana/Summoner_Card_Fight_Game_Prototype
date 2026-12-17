@@ -1,6 +1,6 @@
 import { CardsList, ItemsList, EffectsList, AllActions as A } from './ActionConnections';
 import { EnemiesList, DifficultyPresets } from '../assets/EnemiesList';
-import { otherPlayer, sideOf, handOf, validateAction, teamNames } from './battleRules'
+import { getLegalActions, otherPlayer, sideOf, handOf, validateAction, teamNames } from './battleRules'
 
 const patchBattle = (payload) => ({ type: 'battle/patch', payload });
 const copy = (value) => structuredClone(value);
@@ -191,6 +191,21 @@ export function advanceStage(dispatch, getState) {
     dispatch(A.TurnActions.NextStage());
   }
   enterCurrentStage(dispatch, getState);
+
+  const nextState = getState();
+  if (nextState.battle.status !== 'playing' || nextState.turn.stage !== 'Attack') return;
+
+  const stateForCheck = {
+    ...nextState,
+    battle: { ...nextState.battle, resolving: false },
+  };
+
+  const hasLegalAttack = getLegalActions(stateForCheck, nextState.turn.sideTurn)
+    .some((action) => action.type === 'ATTACK');
+
+  if (!hasLegalAttack) {
+    advanceStage(dispatch, getState);
+  }
 }
 
 export const playAction = (playerId, action, ticket) => (dispatch, getState) => {
