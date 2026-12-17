@@ -112,7 +112,7 @@ function processNpcEvent(character) {
           dispatch(completeQuest(rewardChoice.questId, rewardChoice.options[option]));
           changeStatus('complete');
         } else {
-          changeStatus('dialog', quest.completeBranch);
+          changeStatus('dialog', quest.completedBranch);
         }
       }
 
