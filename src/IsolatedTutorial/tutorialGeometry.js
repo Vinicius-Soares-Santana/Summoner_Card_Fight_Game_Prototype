@@ -19,11 +19,14 @@ export function fitTutorialPanel({ targets, viewport, panel, placement = 'auto',
   };
   const centerX = (union.left + union.right) / 2;
   const centerY = (union.top + union.bottom) / 2;
+  const alignedX = clamp(centerX - width / 2, margin, viewport.width - width - margin);
+  const alignedY = clamp(centerY - height / 2, margin, viewport.height - height - margin);
+
   const options = {
-    right: { left: union.right + gap, top: centerY - height / 2 },
-    left: { left: union.left - gap - width, top: centerY - height / 2 },
-    bottom: { left: centerX - width / 2, top: union.bottom + gap },
-    top: { left: centerX - width / 2, top: union.top - gap - height },
+    right: { left: union.right + gap, top: alignedY },
+    left: { left: union.left - gap - width, top: alignedY },
+    bottom: { left: alignedX, top: union.bottom + gap },
+    top: { left: alignedX, top: union.top - gap - height },
   };
   const order = [...new Set([placement, 'bottom', 'top', 'right', 'left'])].filter((side) => options[side]);
   const fits = ({ left, top }) => left >= margin && top >= margin && left + width <= viewport.width - margin && top + height <= viewport.height - margin;
