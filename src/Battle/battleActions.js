@@ -193,17 +193,22 @@ export function advanceStage(dispatch, getState) {
   enterCurrentStage(dispatch, getState);
 
   const nextState = getState();
-  if (nextState.battle.status !== 'playing' || nextState.turn.stage !== 'Attack') return;
+  const { stage, sideTurn } = nextState.turn;
+
+  if (nextState.battle.status !== 'playing' || !['Summon', 'Attack'].includes(stage)) {
+    return;
+  }
 
   const stateForCheck = {
     ...nextState,
     battle: { ...nextState.battle, resolving: false },
   };
 
-  const hasLegalAttack = getLegalActions(stateForCheck, nextState.turn.sideTurn)
-    .some((action) => action.type === 'ATTACK');
+  const actionType = stage === 'Summon' ? 'SUMMON' : 'ATTACK';
+  const hasLegalAction = getLegalActions(stateForCheck, sideTurn)
+    .some((action) => action.type === actionType);
 
-  if (!hasLegalAttack) {
+  if (!hasLegalAction) {
     advanceStage(dispatch, getState);
   }
 }
