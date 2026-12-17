@@ -83,16 +83,24 @@
   }
 
   
-  .returnShop {
+  .ShopScreen .returnShop {
     display: block;
     min-width: 140px;
     margin-top: 28px;
+    padding: 10px 14px;
   
-    color: var(--sc-muted);
+    color: #b9ad9b;
     background: #181918;
+    border: 1px solid #655844;
+    border-radius: 5px;
+  
+    font: inherit;
     text-align: center;
+    cursor: pointer;
   }
   
-  .SelectCreatureScreen .returnShop:hover:not(:disabled) {
-    color: var(--sc-text);
+  .ShopScreen .returnShop:hover {
+    color: #eee5d6;
+    background: #373025;
+    border-color: #dfb766;
   }
