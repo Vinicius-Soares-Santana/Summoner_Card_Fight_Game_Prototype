@@ -10,8 +10,8 @@ const basics = [
     id: 'Tier',
     title: 'Boost your Summon Relic power',
     text: 'The more Mana you gain, the stronger your Summon Relic Becomes, allowing you to summon creatures of higuer tiers.',
-    target: '.TierProgress',
-    placement: 'top',
+    target: '.SummonRelicGroup.player1hand > .TierProgress',
+    placement: 'left',
   },
   {
     id: 'summon',
