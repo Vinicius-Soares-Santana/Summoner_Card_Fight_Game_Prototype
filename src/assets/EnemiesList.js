@@ -344,6 +344,7 @@ export const EnemiesList = {
     },
     goldLoot: 100,
     itemLoot: ['SuperiorPotion', 'SuperiorPotion'],
+    firstPlayer: 'player2'
   },
   
 

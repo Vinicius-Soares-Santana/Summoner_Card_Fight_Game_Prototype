@@ -59,6 +59,7 @@ export const startCampaignBattle = (enemyId, difficulty) => (dispatch, getState)
   }
   return dispatch(startBattle({
     mode: 'campaign',
+    firstPlayer: enemy.firstPlayer,
     participants: {
       player1: { health: world.Health, team: world.selectedCreatures, controller: { type: 'human' } },
       player2: { health: enemy.health, team: enemy.team,
