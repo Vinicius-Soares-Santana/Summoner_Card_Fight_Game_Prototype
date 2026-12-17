@@ -11,6 +11,7 @@ import { canHumanControl } from '../../Battle/battleRules';
 import { playAction } from '../../Battle/battleActions';
 import { getRuneImage } from '../RuneImages';
 import CreatureCard from '../Presentational/CreatureCard';
+import TierProgress from './TierProgress';
 import './SummonRelic.css';
 
 function getCardEffectDescription(card, allCards = CardsList, allEffects = EffectsList){
@@ -37,6 +38,9 @@ function SummonRelic(props) {
   const health = useSelector((state) => state.player[props.playerId].health);
   const mana = useSelector((state) => state.player[props.playerId].mana);
   const playerTier = useSelector((state) => state.player[props.playerId].manaTier);
+  const manaEnergyTotal = useSelector(
+    (state) => state.player[props.playerId].manaEnergyTotal
+  );
   const Turn = useSelector((state) => state.turn);
   const canControl = useSelector((state) => canHumanControl(state, props.playerId));
 
@@ -150,6 +154,8 @@ function SummonRelic(props) {
           />
           <button type="submit" disabled={!canControl}>Charge</button>
         </form>)}
+
+        <TierProgress tier={playerTier} totalMana={manaEnergyTotal} />
       </div>
     );
   } else {
@@ -177,6 +183,8 @@ function SummonRelic(props) {
           />
           <button type="submit" disabled={!canControl}>Charge</button>
         </form>
+
+        <TierProgress tier={playerTier} totalMana={manaEnergyTotal} />
       </div>
     );
   }

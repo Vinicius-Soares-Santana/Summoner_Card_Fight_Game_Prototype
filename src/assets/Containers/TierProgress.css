@@ -27,10 +27,3 @@
     background: #564072;
   }
   
-  /* A posição da barra no layout atual da relíquia. */
-  .SummonRelic > .TierProgress {
-    grid-area: 3 / 2 / 4 / 5;
-    align-self: center;
-    justify-self: center;
-    width: 90%;
-  }
