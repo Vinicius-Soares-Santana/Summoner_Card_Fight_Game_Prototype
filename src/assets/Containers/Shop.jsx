@@ -1,5 +1,6 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { CardsList } from '../CardsList';
 import { ItemsList } from '../ItemsList';
 import { buyItem } from '../../World/worldActions';
@@ -18,6 +19,7 @@ const itemImages = {
   
   function Shop({ sellerImage = merchant }) {
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const gold = useSelector((state) => state.playerWorld.Gold);
     const shopStock = useSelector((state) => state.shop.itemsAvailable);
@@ -28,6 +30,7 @@ const itemImages = {
 
     const shopCreatures = shopStock.filter((id) => CardsList[id]);
     const shopItems = shopStock.filter((id) => ItemsList[id]);
+    const previousScene = useSelector((state) => state.worldState.worldPreviousScenarioPath);
 
     const itemCounts = {};
 
@@ -129,6 +132,9 @@ const itemImages = {
                     )}
                 </section>
             </div>
+
+            <button className="returnShop" onClick={() => {navigate(previousScene)}}>Return</button>
+
         </div>
     );
 }
