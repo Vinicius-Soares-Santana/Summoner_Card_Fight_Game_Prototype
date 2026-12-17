@@ -255,7 +255,7 @@ export const playAction = (playerId, action, ticket) => (dispatch, getState) => 
     } else if (action.type === 'ATTACK') {
       const attacker = state.creatureCard[action.attackerId];
       if (action.direct) {
-        dispatch(A.playerActions.takeDamage({ player: otherPlayer(playerId), damage: 20 }));
+        dispatch(A.playerActions.takeDamage({ player: otherPlayer(playerId), damage: attacker.cardAttack, }));
       } else {
 
         for (const id of action.targetIds) {
