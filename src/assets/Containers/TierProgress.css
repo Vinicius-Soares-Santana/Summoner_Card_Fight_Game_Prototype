@@ -1,0 +1,36 @@
+.TierProgress {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 16px;
+    overflow: hidden;
+  
+    color: #f5e9ff;
+    background: #21182b;
+    border: 1px solid #7e6396;
+    border-radius: 999px;
+    font: 700 10px/1.2 system-ui, sans-serif;
+  }
+  
+  .TierProgressFill {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: #75509e;
+  }
+  
+  .TierProgressText {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .TierProgress--max {
+    background: #564072;
+  }
+  
+  /* A posição da barra no layout atual da relíquia. */
+  .SummonRelic > .TierProgress {
+    grid-area: 3 / 2 / 4 / 5;
+    align-self: center;
+    justify-self: center;
+    width: 90%;
+  }
