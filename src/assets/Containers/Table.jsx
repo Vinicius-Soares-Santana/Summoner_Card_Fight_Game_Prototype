@@ -10,6 +10,8 @@ function Table(props) {
   const hits = props.hits ?? {};
   const onHitEnd = props.onHitEnd;
 
+  const Turn = useSelector((state) => state.turn);
+
   const TablePositions = useSelector((state) => state.table);
 
   return (
@@ -48,6 +50,11 @@ function Table(props) {
           onHitEnd={onHitEnd}
         />
       </div>
+
+      <div className="turnVisualizer">
+        <p>{Turn.sideTurn} - {Turn.stage}</p>
+      </div>
+
       <div id="Player2TableSide">
         <TableSlot
           creature={TablePositions?.player2side[0]}

@@ -24,8 +24,6 @@ function PlayerStatsUI(props) {
       <h3>HP: {health}</h3>
       <h4>Mana: {mana}</h4>
       <h5>Tier: {tier}</h5>
-      <p>Side Turn: {Turn.sideTurn}</p>
-      {props.className == 'player1' ? <p>Stage: {Turn.stage}</p> : <p></p>}
       {canControl ? (
         <button onClick={handleClick}>Next Stage</button>
       ) : (
