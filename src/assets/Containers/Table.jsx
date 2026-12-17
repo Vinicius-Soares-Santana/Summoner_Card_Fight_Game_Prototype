@@ -52,7 +52,11 @@ function Table(props) {
       </div>
 
       <div className="turnVisualizer">
-        <p>{Turn.sideTurn} - {Turn.stage}</p>
+        <p>
+          {Turn.sideTurn === 'player1' ? 'Player 1' : 'Player 2'}
+          {' · '}
+          {Turn.stage === 'initialState' ? 'Preparation' : Turn.stage}
+        </p>
       </div>
 
       <div id="Player2TableSide">
