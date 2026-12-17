@@ -7,18 +7,18 @@ const basics = [
     placement: 'top',
   },
   {
-    id: 'Tier',
-    title: 'Boost your Summon Relic power',
-    text: 'The more Mana you gain, the stronger your Summon Relic Becomes, allowing you to summon creatures of higuer tiers.',
-    target: '.SummonRelicGroup.player1hand > .TierProgress',
-    placement: 'left',
-  },
-  {
     id: 'summon',
     title: 'Summon a creature',
     text: 'When your phase is Summon, open Select Creature in the relic, pick an affordable creature and press Summon. It goes into your hand.',
     target: '.SummonRelic.player1hand',
     placement: 'top',
+  },
+  {
+    id: 'Tier',
+    title: 'Boost your Summon Relic power',
+    text: 'The more Mana you gain, the stronger your Summon Relic Becomes, allowing you to summon creatures of higuer tiers.',
+    target: '.SummonRelicGroup.player1hand > .TierProgress',
+    placement: 'left',
   },
   {
     id: 'place',
