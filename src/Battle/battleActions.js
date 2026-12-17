@@ -176,7 +176,7 @@ function enterCurrentStage(dispatch, getState) {
   finishIfNeeded(dispatch, getState);
 }
 
-function advanceStage(dispatch, getState) {
+export function advanceStage(dispatch, getState) {
   if (getState().battle.status !== 'playing') return;
   const state = getState();
   dispatch(A.cardAttackCursorActions.resetCardAttackCursor());

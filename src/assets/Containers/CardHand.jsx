@@ -1,5 +1,6 @@
 import react, { useEffect } from 'react';
-import { useSelector, useDispatch  } from 'react-redux';
+import { useSelector, useDispatch, useStore } from 'react-redux';
+import { advanceStage } from '../../Battle/battleActions';
 import { TurnActions } from '../../store/TurnSlice';
 import HandZone from './HandZone';
 import './CardHand.css';
@@ -9,6 +10,7 @@ function CardHand(props) {
   const currentHand = useSelector((state) => state.hand[props.handToShow]);
   const currentStage = useSelector((state) => state.turn.stage);
   const currentSideTurn = useSelector((state) => state.turn.sideTurn);
+  const { getState } = useStore();
 
   const handEmpty = currentHand.every((slot) => slot == null);
 
@@ -18,7 +20,7 @@ function CardHand(props) {
   
   useEffect(() => {
     if(handEmpty && placingTurn && isThisSideTurn){
-      dispatch(TurnActions.NextStage());
+      dispatch(advanceStage(dispatch, getState));
     }
   }, [currentStage])
  
