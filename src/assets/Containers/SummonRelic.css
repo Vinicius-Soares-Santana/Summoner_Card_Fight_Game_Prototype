@@ -7,7 +7,7 @@
 
     display: grid;
     grid-template-columns: 4% 25% 42% 25% 4%;
-    grid-template-rows: 7% 12% minmax(18px, 10%) minmax(0, 1fr) 14%;
+    grid-template-rows: 7% 12% 7% 60% 14%;
 
     background: url('../Images/Arena/SummonRelicInterface.png')
         center / 100% 100% no-repeat;
@@ -235,10 +235,26 @@
     filter: drop-shadow(0 0 7px #aa62ed80);
 }
 
-.SummonRelic > .TierProgress {
-    grid-area: 3 / 2 / 4 / 5;
+.SummonRelicGroup {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
     place-self: center;
+    width: 100%;
+    max-width: min(280px, 26dvh);
+    gap: 6px;
+}
+
+.SummonRelicGroup > .TierProgress {
     box-sizing: border-box;
-    width: min(88%, 160px);
+    width: min(100%, 160px);
+}
+
+@media (min-width: 1100px) {
+    .SummonRelicGroup[data-stage="End"] {
+        grid-template-columns: minmax(0, 1fr) 100px;
+        max-width: min(390px, calc(27dvh + 106px));
+    }
 }
 
