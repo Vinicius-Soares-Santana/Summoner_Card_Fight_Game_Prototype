@@ -117,9 +117,9 @@ export default function TutorialTable({ hits, onHitEnd }) {
 
     <div className="turnVisualizer">
       <p>
-        {Turn.sideTurn === 'player1' ? 'Player 1' : 'Player 2'}
+        {turn.sideTurn === 'player1' ? 'Player 1' : 'Player 2'}
         {' · '}
-        {Turn.stage === 'initialState' ? 'Preparation' : Turn.stage}
+        {turn.stage === 'initialState' ? 'Preparation' : turn.stage}
       </p>
     </div>
 
