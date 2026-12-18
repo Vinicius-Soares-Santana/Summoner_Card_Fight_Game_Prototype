@@ -45,7 +45,7 @@ const basics = [
     id: 'skipping',
     title: 'Skipping Phases',
     text: 'If no action is possible, the specific phase will be automatically skipped until you\'re able to make a move.',
-    target: '.PlayerStatsUI.player1',
+    target: '.turnVisualizer',
     placement: 'top',
   },
 ];
