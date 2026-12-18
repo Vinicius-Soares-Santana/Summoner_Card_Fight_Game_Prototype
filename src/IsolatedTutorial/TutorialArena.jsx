@@ -1,4 +1,5 @@
 import { shallowEqual, useSelector } from 'react-redux';
+import { useParams } from 'react-router-dom';
 import PlayerStatsUI from '../assets/Containers/PlayerStatsUI';
 import CardHand from '../assets/Containers/CardHand';
 import SummonRelic from '../assets/Containers/SummonRelic';
@@ -34,6 +35,7 @@ export default function TutorialArena({ scenario, paused, arenaRef, onExit, onRe
   const actionHints = useSelector(selectActionHints, shallowEqual);
   const showHints = !paused && actionHints !== null;
   const playing = status === 'playing';
+  const { scenarioId } = useParams();
 
   if (!playing && Object.keys(hits).length === 0) {
     const result = { player1: 'Victory', player2: 'Defeat', draw: 'Draw' }[winner] ?? 'Battle stopped';
@@ -51,14 +53,14 @@ export default function TutorialArena({ scenario, paused, arenaRef, onExit, onRe
   }
 
   return <>
-    <header className="LessonToolbar" inert={paused ? true : undefined}>
+    {scenarioId !== 'nightmare' &&<header className="LessonToolbar" inert={paused ? true : undefined}>
       <h1>{scenario.title}</h1>
       <nav aria-label="Tutorial controls">
         {playing && onReplay && <button onClick={onReplay}>Replay guide</button>}
         <button onClick={onRestart}>Restart battle</button>
         <button onClick={onExit}>{scenario.exitLabel}</button>
       </nav>
-    </header>
+    </header>}
     <div
       id="Arena"
       ref={arenaRef}
