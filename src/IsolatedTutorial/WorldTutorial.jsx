@@ -154,12 +154,12 @@ function WorldPractice({ onRestart }) {
               <img src={jamesPortrait} alt="" />
               <h3>James</h3>
               {!quest ? <>
-                <p>I lost my rune in the fields. Could you find it for me? I’ll introduce you to Archer if you bring it back.</p>
+                <p>I lost a rune in the fields. Could you find it for me, please? It was important for my brother, he was a summoner like you.</p>
                 <button type="button" onClick={acceptQuest}>Accept Quest</button>
               </> : questDone ? (
-                <p>Thanks for finding my rune. Archer is now in your collection.</p>
+                <p>*Archer is now in your collection.*</p>
               ) : runeFound ? <>
-                <p>You found it! Here’s the reward I promised.</p>
+                <p>Thanks! You know what? you can keep it, it would be of more use to you than me anyway.</p>
                 <button type="button" onClick={turnIn}>Turn In Quest</button>
               </> : <p>Try looking near the path in the fields.</p>}
               <button type="button" onClick={() => setConversation(false)}>Close Dialogue</button>
