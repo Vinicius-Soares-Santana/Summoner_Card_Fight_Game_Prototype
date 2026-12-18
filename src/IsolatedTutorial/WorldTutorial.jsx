@@ -161,7 +161,7 @@ function WorldPractice({ onRestart }) {
               ) : runeFound ? <>
                 <p>Thanks! You know what? you can keep it, it would be of more use to you than me anyway.</p>
                 <button type="button" onClick={turnIn}>Turn In Quest</button>
-              </> : <p>Try looking near the path in the fields.</p>}
+              </> : <p>Try looking near the path in the fields, I was working there earlier.</p>}
               <button type="button" onClick={() => setConversation(false)}>Close Dialogue</button>
             </section>
           )}
