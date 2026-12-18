@@ -1,9 +1,11 @@
+import { useDispatch, useSelector } from 'react-redux';
 import ScenePiece from '../../ScenePiece';
 import NextSceneButton from '../../../NextSceneButton';
 import RandomEncounterManager from '../../../../Containers/RandomEncounterManager';
 import './FirstChapel.css';
 
 export default function FirstChapel() {
+  const dispatch = useDispatch();
 
   function book1Page(){
     dispatch(playerWorldActions.changeDialog(null));
