@@ -89,6 +89,23 @@ export const tutorialScenarios = {
         : step),
       { id: 'challenge', title: 'The second toll', text: 'The figure raises its head. Beneath the hood, you see the reflection of your own eyes.' },
     ],
+    checkpoints: [
+      {
+        id: 'first-summon',
+        when: (state) => state.hand.player1hand.length > 0,
+        steps: [
+          {
+            id: 'first-summon-line',
+            speaker: 'The hooded figure',
+            title: 'It heard you',
+            text: '“Now give it a place at the table.” Select the creature in your hand, then choose an empty slot.',
+            target: '#Player1TableSide',
+            placement: 'top',
+            nextLabel: 'Continue',
+          },
+        ],
+      },
+    ],
     endings: {
       player1: 'The figure laughs with your voice. “Remember that, when you wake.”',
       player2: 'The floor gives way. You wake before you hit the ground.',
