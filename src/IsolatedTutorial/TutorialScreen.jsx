@@ -83,7 +83,7 @@ function TutorialSession({ scenario }) {
       <Provider store={session.store} key={session.id}>
         <TutorialArena
           scenario={scenario}
-          paused={guide}
+          paused={guide !== null}
           arenaRef={arenaRef}
           onExit={exit}
           onReplay={steps.length ? replay : undefined}
@@ -92,13 +92,13 @@ function TutorialSession({ scenario }) {
       </Provider>
       <TutorialManager
         key={`${session.id}:${guideRun}`}
-        active={guide}
+        active={guide !== null}
         rootRef={arenaRef}
-        steps={steps}
+        steps={guide ?? []}
         labels={scenario.labels}
         theme={scenario.theme}
         allowSkip={scenario.allowSkip !== false}
-        onComplete={() => setGuide(false)}
+        onComplete={() => setGuide(null)}
       />
     </> : <section className="LessonScene">
       <div className="LessonScenePanel">
