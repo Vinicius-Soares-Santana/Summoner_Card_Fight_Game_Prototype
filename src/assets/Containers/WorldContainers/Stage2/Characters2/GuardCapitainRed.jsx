@@ -9,7 +9,7 @@ const red = {
     standard: [
         "YOU! You're still alive?",
       "You came all this way...",
-      'Did you come here after the Paladin\'s rune?',
+      'Did you come here after the Holy Knight\'s rune?',
       'Even if you take it, your people will be long gone before you come back',
       'But rest assure...',
       {
