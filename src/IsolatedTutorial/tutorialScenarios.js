@@ -1,15 +1,15 @@
 const basics = [
   {
     id: 'mana',
-    title: 'Life fuels magic',
-    text: 'During Preparation or End, enter an amount in Charge Mana and press Charge. Try 10 mana for your first summon. Use Next Stage to continue.',
+    title: 'HP and Mana',
+    text: 'During Preparation or End, enter an amount in Charge Mana and press Charge. That amount will be taken from your Health Points and charged as Mana. Use Next Stage to continue.',
     target: '.SummonRelic.player1hand',
     placement: 'top',
   },
   {
     id: 'summon',
     title: 'Summon a creature',
-    text: 'When your phase is Summon, open Select Creature in the relic, pick an affordable creature and press Summon. It goes into your hand.',
+    text: 'Summoning creatures requires Mana. When your phase is Summon, open Select Creature in the relic, pick an affordable creature and press Summon. It goes into your hand.',
     target: '.SummonRelic.player1hand',
     placement: 'top',
   },
@@ -23,7 +23,7 @@ const basics = [
   {
     id: 'place',
     title: 'Choose a slot',
-    text: 'Press Select Card on a creature in your hand, then Add Monster on one of these empty slots. Its position and range determine what it can reach.',
+    text: 'Press Select Card on a creature in your hand, then Add Monster on one of the empty slots. Its position and range determine what it can reach.',
     target: '#Player1TableSide',
     placement: 'top',
   },
@@ -38,6 +38,13 @@ const basics = [
     id: 'end',
     title: 'Finish the turn',
     text: 'Use Next Stage to advance or skip a phase. On End, you can charge more mana before passing the turn to your opponent.',
+    target: '.PlayerStatsUI.player1',
+    placement: 'top',
+  },
+  {
+    id: 'skipping',
+    title: 'Skipping Phases',
+    text: 'If no action is possible, the specific phase will be automatically skipped until you\'re able to make a move.',
     target: '.PlayerStatsUI.player1',
     placement: 'top',
   },
