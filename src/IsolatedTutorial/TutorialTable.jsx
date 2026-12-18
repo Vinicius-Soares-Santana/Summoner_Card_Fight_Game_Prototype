@@ -114,9 +114,15 @@ export default function TutorialTable({ hits, onHitEnd }) {
           hit={hits[`player1side:${position}`]} onHitEnd={onHitEnd} />,
       )}
     </div>
+
     <div className="turnVisualizer">
-      <p>{turn.sideTurn} - {turn.stage}</p>
+      <p>
+        {Turn.sideTurn === 'player1' ? 'Player 1' : 'Player 2'}
+        {' · '}
+        {Turn.stage === 'initialState' ? 'Preparation' : Turn.stage}
+      </p>
     </div>
+
     <div id="Player2TableSide">
       {player2side.map((creature, position) =>
         <TutorialSlot key={position} creature={creature} position={position} side="player2side"
