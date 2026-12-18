@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { startBattle } from '../Battle/battleActions';
@@ -12,7 +12,8 @@ function TutorialSession({ scenario }) {
   const navigate = useNavigate();
   const arenaRef = useRef(null);
   const [session, setSession] = useState(null);
-  const [guide, setGuide] = useState(false);
+  const [guide, setGuide] = useState(null);
+  const shownCheckpoints = useRef(new Set());
   const [guideRun, setGuideRun] = useState(0);
   const [error, setError] = useState('');
   const steps = scenario.steps ?? [];
@@ -39,13 +40,42 @@ function TutorialSession({ scenario }) {
     }
     setError('');
     setSession({ store, id: store.getState().battle.id });
-    setGuide(withGuide && steps.length > 0);
+    shownCheckpoints.current.clear();
+    setGuide(withGuide && steps.length > 0 ? steps : null);
   }
 
   function replay() {
     setGuideRun((run) => run + 1);
-    setGuide(true);
+    setGuide(steps)
   }
+
+  useEffect(() => {
+    if (!session || guide || !scenario.checkpoints?.length) return;
+  
+    const { store } = session;
+    let opened = false;
+  
+    function checkCheckpoint() {
+      if (opened) return;
+  
+      const state = store.getState();
+      if (state.battle.status !== 'playing' || state.battle.resolving) return;
+  
+      const next = scenario.checkpoints.find(({ id, when }) =>
+        !shownCheckpoints.current.has(id) && when(state)
+      );
+      if (!next) return;
+  
+      opened = true;
+      shownCheckpoints.current.add(next.id);
+      setGuideRun((run) => run + 1);
+      setGuide(next.steps);
+    }
+  
+    const unsubscribe = store.subscribe(checkCheckpoint);
+    checkCheckpoint();
+    return unsubscribe;
+  }, [session, guide, scenario.checkpoints]);
 
   return <main className="LessonScreen" data-theme={scenario.theme}>
     {error && <p className="LessonError" role="alert">{error}</p>}
