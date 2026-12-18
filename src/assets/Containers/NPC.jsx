@@ -59,6 +59,9 @@ function processNpcEvent(character) {
     const { status } = event;
     const currentQuest = quest && state.worldState.quests[quest.id];
 
+    const rewardChoice = quest?.rewardChoice;
+    const rewardQuest = rewardChoice && state.worldState.quests[rewardChoice.questId];
+
     function changeStatus(newStatus, newBranch) {
       dispatch(worldStateActions.changeEventStep({
         eventName: id,
@@ -86,8 +89,34 @@ function processNpcEvent(character) {
 
     function showEnding() {
       if (quest) dispatch(completeQuest(quest.id, quest.reward));
+      if (rewardChoice && !rewardQuest) {
+        dispatch(worldStateActions.addQuest({
+          questName: rewardChoice.questId,
+          currentObjective: rewardChoice.objective,
+        }));
+      }
       const branch = quest?.completedBranch ?? battle?.victoryBranch;
       changeStatus(branch ? 'dialog' : 'complete', branch);
+    }
+
+    if (rewardChoice && currentQuest?.questStatus === 'complete') {
+      if (!rewardQuest) {
+        showEnding();
+        return false;
+      }
+    
+      if (status === 'rewardRequested' && rewardQuest.questStatus === 'active') {
+        const option = Object.values(event.optionsChosen).at(-1);
+    
+        if (Object.hasOwn(rewardChoice.options, option)) {
+          dispatch(completeQuest(rewardChoice.questId, rewardChoice.options[option]));
+          changeStatus('complete');
+        } else {
+          changeStatus('dialog', quest.completedBranch);
+        }
+      }
+    
+      return false;
     }
 
     if (!battle) {

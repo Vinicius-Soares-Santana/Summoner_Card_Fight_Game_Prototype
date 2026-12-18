@@ -39,14 +39,13 @@ const VizirChar = {
     objective: 'Defeat the Vizyr',
     reward: 'Crawler',
     completedBranch: 'CONGRATULATIONS',
-  },
-
-  rewardChoice: {
-    questId: vizirRuneRewardQuestId,
-    objective: 'Claim a rune from the Vizyr',
-    options: {
-      'Claim Hydra Rune': 'Hydra',
-      'Claim Fenrir Rune': 'Fenrir',
+    rewardChoice: {
+      questId: vizirRuneRewardQuestId,
+      objective: 'Claim a rune from the Vizyr',
+      options: {
+        'Claim Hydra Rune': 'Hydra',
+        'Claim Fenrir Rune': 'Fenrir',
+      },
     },
   },
 };
