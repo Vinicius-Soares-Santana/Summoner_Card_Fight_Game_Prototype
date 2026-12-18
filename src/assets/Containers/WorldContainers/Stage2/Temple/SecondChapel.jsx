@@ -1,6 +1,7 @@
 import ScenePiece from '../../ScenePiece';
 import NextSceneButton from '../../../NextSceneButton';
 import ProtectionMagicBook from '../Characters2/ProtectionMagicBook';
+import RunesGuide from '../Characters2/RunesGuide';
 import RandomEncounterManager from '../../../../Containers/RandomEncounterManager';
 
 import './SecondChapel.css';
@@ -19,8 +20,11 @@ export default function SecondChapel() {
         <RandomEncounterManager />
       </ScenePiece>
 
-      <ScenePiece at="K10" cols={2} rows={3} >
+      <ScenePiece at="K10" cols={1} rows={1} >
         {ProtectionMagicBook()}
+      </ScenePiece>
+      <ScenePiece at="K11" cols={1} rows={1} >
+        {RunesGuide()}
       </ScenePiece>
 
       <ScenePiece at="M8" cols={4} rows={2}>
