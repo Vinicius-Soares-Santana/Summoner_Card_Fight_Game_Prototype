@@ -1,9 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-    currentWorldStage: 'beggining',
+    currentWorldStage: 'nightmare',
     testMode: false,
-    worldCurrentLevel: 1,
+    worldCurrentLevel: 0,
     highestUnlockedStage: 1,
     fluffySacrificed: false,
     worldPreviousScenarioPath: '/',
