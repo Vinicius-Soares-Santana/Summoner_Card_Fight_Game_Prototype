@@ -57,7 +57,7 @@ function PlayerUDI(props){
     const playerInfo = useSelector((state) => state.playerWorld);
     const messageBoxInfo = playerInfo.dialogScreen;
     const testMode = useSelector((state) => state.worldState.testMode);
-    const 
+    const worldStageName = useSelector((state) => state.worldState.currentWorldStage);
     const dispatch = useDispatch();
     const location = useLocation();
 
