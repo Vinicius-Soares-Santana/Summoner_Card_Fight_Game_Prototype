@@ -27,9 +27,12 @@ const scenes = {
 };
 
 function isCollectible(name) {
-const tier = CardsList[name]?.tier;
-return tier >= 1 && tier <= 3;
-}
+    const card = CardsList[name];
+  
+    return Boolean(
+      card && !card.nightmareOnly && card.tier >= 1 && card.tier <= 3
+    );
+  }
 
 const totalCreatures = Object.keys(CardsList).filter(isCollectible).length;
 
