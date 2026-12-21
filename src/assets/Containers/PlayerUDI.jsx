@@ -1,4 +1,4 @@
-import react from 'react';
+import react, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Outlet, useLocation } from 'react-router-dom';
 import { worldStateActions } from '../../store/WorldSlices/WorldStateSlice';
@@ -8,13 +8,15 @@ import summonerIdle from '../Images/WorldStatsBar/Summoner_Idle.gif';
 import SummonerCeremonialIdle from '../Images/WorldStatsBar/Summoner_Ceremonial_Idle.gif';
 import SummonerVizirIdle from '../Images/WorldStatsBar/Summoner_Vizir_Idle.gif';
 import SaveLoadMenu from './SaveLoadMenu';
+import { CutScenesList } from '../CutScenesList';
 import './PlayerUDI.css';
 
 
 
-function cutSceneManager({previousStageName, nextStageName}){
+function CutSceneManager({currentStageName, nextStageName}){
+    const [imgIndex, setImgIndex] = useState(0);
 
-    
+    const cutsceneImgsList = CutScenesList[currentStageName] ?? [];
 
 }
 
