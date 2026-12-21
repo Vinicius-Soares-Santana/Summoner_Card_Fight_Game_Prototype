@@ -1,4 +1,35 @@
 export const CardsList = {
+  RedSoldier: {
+    name: 'RedSoldier',
+    type: 'creature',
+    nightmareOnly: true,
+    price: 5,
+    group: ['Swarm', 'DeathValue', 'Graveyard'],
+    tier: 1,
+    status: 'normal',
+    cardLife: 10,
+    cardDefense: 2,
+    cardAttack: 8,
+    aim: 1,
+    simultaneousAttackMax: 1,
+    manaCost: 8,
+    cardEffectStart: {
+      OwnerId: null,
+      PlayerSideID: null,
+      OwnerPositionID: null,
+      effect: 'NoEffect',
+      effectString: '',
+    },
+    cardEffectEnd: {
+      OwnerId: null,
+      PlayerSideID: null,
+      OwnerPositionID: null,
+      effect: 'SlimeResidue',
+      effectString: 'Slime Residue',
+    },
+  },
+
+
   Slime: {
     name: 'Slime',
     type: 'creature',
