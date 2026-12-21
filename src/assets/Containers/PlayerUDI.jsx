@@ -120,7 +120,7 @@ function PlayerUDI(props){
 
 
 
-    if(cutScenesNames.contains(worldStageName)){
+    if(cutScenesNames.includes(worldStageName)){
          <CutSceneManager currentStageName={worldStageName} />
 
     } else {
