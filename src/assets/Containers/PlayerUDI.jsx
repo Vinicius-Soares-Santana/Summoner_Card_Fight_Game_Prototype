@@ -13,8 +13,12 @@ import './PlayerUDI.css';
 
 
 
-function CutSceneManager({currentStageName, nextStageName}){
+function CutSceneManager({currentStageName, nextStageName, nextStageNumber = null}){
+    const dispatch = useDispatch();
     const [imgIndex, setImgIndex] = useState(0);
+    const worldStateNumber = useSelector((state) => state.worldState.worldCurrentLevel);
+
+    const StageNumber = nextStageNumber ?? worldStateNumber;
 
     const completeSceneObject = CutScenesList[currentStageName] ?? {};
 
@@ -28,15 +32,19 @@ function CutSceneManager({currentStageName, nextStageName}){
 
     function handleNextButtonClick(event) {
         if(imgIndex <= endOfCutScene){
-
+            setImgIndex(imgIndex + 1);
         } else {
-            
+            dispatch(worldStateActions.nextStage({
+                StageName: 'Stage2Start',
+                StageNumber: nextStageNumber,
+              }));
         }
     }
 
     return (
         <div className="CutSceneManager">
             <img className="currentImage" src={imgToDisplay} alt={altToDisplay} />
+            <button className="nextImgButton" onClick={handleNextButtonClick} >Next</button>
         </div>
     )
 
