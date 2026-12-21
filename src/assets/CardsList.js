@@ -193,7 +193,7 @@ export const CardsList = {
       PlayerSideID: null,
       OwnerPositionID: null,
       effect: 'ParalyzeEnemyField',
-      effectString: '',
+      effectString: 'Paralyze Enemy Field',
     },
     cardEffectEnd: {
       OwnerId: null,
