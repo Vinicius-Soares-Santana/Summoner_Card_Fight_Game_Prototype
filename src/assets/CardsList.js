@@ -24,8 +24,8 @@ export const CardsList = {
       OwnerId: null,
       PlayerSideID: null,
       OwnerPositionID: null,
-      effect: 'SlimeResidue',
-      effectString: 'Slime Residue',
+      effect: 'NoEffect',
+      effectString: '',
     },
   },
 
