@@ -61,6 +61,7 @@ const battle = {
 };
 
 export const tutorialScenarios = {
+  
   playtest: {
     title: 'Combat practice',
     intro: 'Learn the basics, then play a full match against the AI.',
@@ -71,6 +72,7 @@ export const tutorialScenarios = {
     battle,
     steps: basics,
   },
+
   nightmare: {
     title: 'The bell beneath the temple',
     theme: 'nightmare',
