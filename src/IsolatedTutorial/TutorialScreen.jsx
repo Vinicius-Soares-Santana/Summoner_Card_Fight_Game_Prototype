@@ -1,15 +1,17 @@
 import { useRef, useState, useEffect } from 'react';
-import { Provider } from 'react-redux';
+import { Provider, useDispatch } from 'react-redux';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { startBattle } from '../Battle/battleActions';
 import { createTutorialStore } from './createTutorialStore';
 import { tutorialScenarios } from './tutorialScenarios';
+import { worldStateActions } from '../store/WorldSlices/WorldStateSlice';
 import TutorialArena from './TutorialArena';
 import TutorialManager from './TutorialManager';
 import './TutorialArena.css';
 
 function TutorialSession({ scenario }) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
   const arenaRef = useRef(null);
   const [session, setSession] = useState(null);
   const [guide, setGuide] = useState(null);
@@ -17,7 +19,13 @@ function TutorialSession({ scenario }) {
   const [guideRun, setGuideRun] = useState(0);
   const [error, setError] = useState('');
   const steps = scenario.steps ?? [];
-  const exit = () => navigate(scenario.returnTo ?? '/');
+  const exit = () => {
+    if (scenario.worldProgressOnExit) {
+      dispatch(worldStateActions.nextStage(scenario.worldProgressOnExit));
+    }
+  
+    navigate(scenario.returnTo ?? '/');
+  };
 
   function start(withGuide) {
     const store = createTutorialStore();

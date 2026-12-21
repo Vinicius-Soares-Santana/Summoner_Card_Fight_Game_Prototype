@@ -77,6 +77,10 @@ export const tutorialScenarios = {
     intro: 'You hear a bell in your sleep. The sound comes from beneath the floor.',
     opponent: 'The hooded figure',
     returnTo: '/game/stage1',
+    worldProgressOnExit: {
+      StageName: 'Stage1Start',
+      StageNumber: 1,
+    },
     exitLabel: 'Wake up',
     allowSkip: true,
     battle: { ...battle, enemyHealth: 50 },
