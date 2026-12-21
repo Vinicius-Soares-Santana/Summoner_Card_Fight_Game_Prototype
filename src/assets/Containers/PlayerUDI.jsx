@@ -16,7 +16,7 @@ import './PlayerUDI.css';
 function CutSceneManager({currentStageName}){
     const dispatch = useDispatch();
     const [imgIndex, setImgIndex] = useState(0);
-    
+
     const worldStateNumber = useSelector((state) => state.worldState.worldCurrentLevel);
 
     const completeSceneObject = CutScenesList[currentStageName] ?? {};
@@ -30,7 +30,7 @@ function CutSceneManager({currentStageName}){
     let altToDisplay = imgSceneObject["alt"];
 
     function handleNextButtonClick(imgIndexP, endOfCutSceneP) {
-        if(imgIndexP <= endOfCutSceneP){
+        if(imgIndexP < endOfCutSceneP){
             setImgIndex(imgIndexP + 1);
         } else {
             const nextSceneName = completeSceneObject["nextStage"] ?? {};
