@@ -78,7 +78,7 @@ export const tutorialScenarios = {
     opponent: 'The hooded figure',
     returnTo: '/game/stage1',
     worldProgressOnExit: {
-      StageName: 'Stage1Start',
+      StageName: 'beggining',
       StageNumber: 1,
     },
     exitLabel: 'Wake up',
