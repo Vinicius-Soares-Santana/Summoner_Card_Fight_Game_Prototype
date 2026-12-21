@@ -82,6 +82,7 @@ export const tutorialScenarios = {
       StageNumber: 1,
     },
     exitLabel: 'Wake up',
+    wakeAfterStep: 'brother-wake',
     allowSkip: true,
     battle: { ...battle, enemyHealth: 50 },
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
@@ -106,6 +107,37 @@ export const tutorialScenarios = {
             target: '#Player1TableSide',
             placement: 'top',
             nextLabel: 'Continue',
+          },
+        ],
+      },
+      {
+        id: 'brother-placed',
+        when: (state) =>
+          state.table.player1side.some(
+            (id) => state.creatureCard[id]?.name === 'Brother'
+          ),
+      
+        steps: [
+          {
+            id: 'brother-silence',
+            title: 'The field goes still',
+            text: 'The noise of the fight falls away. Your brother turns to you.',
+            target: '#Player2TableSide',
+            placement: 'bottom',
+            nextLabel: 'Continue',
+          },
+          {
+            id: 'brother-voice',
+            speaker: 'Brother',
+            title: 'A familiar voice',
+            text: '“Breathe. You always hold your breath when you’re scared.”',
+            nextLabel: 'Continue',
+          },
+          {
+            id: 'brother-wake',
+            title: 'The last toll',
+            text: 'You draw a breath to answer. The bell rings before you can speak.',
+            nextLabel: 'Wake up',
           },
         ],
       },
