@@ -18,6 +18,29 @@ export const EffectsList = {
     description: '',
   },
 
+  ParalyzeEnemyField: {
+    condition() {
+      return true;
+    },
+  
+    effect(actions, dispatch, state, _ownerId, playerSideId) {
+      const enemySide = playerSideId === 'player1side'
+        ? 'player2side'
+        : 'player1side';
+  
+      for (const id of state.table[enemySide]) {
+        if (!id || !state.creatureCard[id]) continue;
+  
+        dispatch(actions.creatureCardActions.changeStatus({
+          idCreature: id,
+          newStatus: 'paralysed',
+        }));
+      }
+    },
+  
+    description: 'When placed, paralyzes all enemy creatures on the field.',
+  },
+
   GoblinOrdeActivate: {
     condition(currentState, CardEffectOwnerId, PlayerSideID, OwnerPositionID) {
       return currentState.turn.stage === 'End';
