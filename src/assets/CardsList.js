@@ -180,7 +180,7 @@ export const CardsList = {
     nightmareOnly: true,
     price: 5,
     group: ['Swarm', 'Aggressive'],
-    tier: 1,
+    tier: 2,
     status: 'normal',
     cardLife: 25,
     cardDefense: 3,
