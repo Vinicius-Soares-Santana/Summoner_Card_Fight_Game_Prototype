@@ -85,7 +85,7 @@ export const tutorialScenarios = {
   },
 
   nightmare: {
-    title: 'The bell beneath the temple',
+    title: 'The night it all began',
     theme: 'nightmare',
     intro: 'You hear a bell in your sleep. The sound comes from beneath the floor.',
     opponent: 'The hooded figure',
