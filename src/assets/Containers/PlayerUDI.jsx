@@ -30,12 +30,12 @@ function CutSceneManager({currentStageName, nextStageName, nextStageNumber = nul
 
     let altToDisplay = imgSceneObject["alt"];
 
-    function handleNextButtonClick(imgIndexP, endOfCutSceneP, nextStaNemberP) {
+    function handleNextButtonClick(imgIndexP, endOfCutSceneP, nextStageNameP, nextStaNemberP) {
         if(imgIndexP <= endOfCutSceneP){
             setImgIndex(imgIndexP + 1);
         } else {
             dispatch(worldStateActions.nextStage({
-                StageName: 'Stage2Start',
+                StageName: nextStageNameP,
                 StageNumber: nextStaNemberP,
               }));
         }
@@ -44,7 +44,7 @@ function CutSceneManager({currentStageName, nextStageName, nextStageNumber = nul
     return (
         <div className="CutSceneManager">
             <img className="currentImage" src={imgToDisplay} alt={altToDisplay} />
-            <button className="nextImgButton" onClick={() => handleNextButtonClick(imgIndex, endOfCutScene, StageNumber)} >Next</button>
+            <button className="nextImgButton" onClick={() => handleNextButtonClick(imgIndex, endOfCutScene, nextStageName, StageNumber)} >Next</button>
         </div>
     )
 
@@ -57,6 +57,7 @@ function PlayerUDI(props){
     const playerInfo = useSelector((state) => state.playerWorld);
     const messageBoxInfo = playerInfo.dialogScreen;
     const testMode = useSelector((state) => state.worldState.testMode);
+    const 
     const dispatch = useDispatch();
     const location = useLocation();
 
