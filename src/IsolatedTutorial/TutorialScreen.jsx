@@ -106,7 +106,14 @@ function TutorialSession({ scenario }) {
         labels={scenario.labels}
         theme={scenario.theme}
         allowSkip={scenario.allowSkip !== false}
-        onComplete={() => setGuide(null)}
+        onComplete={({ stepId }) => {
+          if (scenario.wakeAfterStep && stepId === scenario.wakeAfterStep) {
+            exit();
+            return;
+          }
+        
+          setGuide(null);
+        }}
       />
     </> : <section className="LessonScene">
       <div className="LessonScenePanel">
