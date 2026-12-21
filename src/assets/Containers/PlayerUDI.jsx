@@ -30,13 +30,13 @@ function CutSceneManager({currentStageName, nextStageName, nextStageNumber = nul
 
     let altToDisplay = imgSceneObject["alt"];
 
-    function handleNextButtonClick(event) {
-        if(imgIndex <= endOfCutScene){
-            setImgIndex(imgIndex + 1);
+    function handleNextButtonClick(imgIndexP, endOfCutSceneP, nextStaNemberP) {
+        if(imgIndexP <= endOfCutSceneP){
+            setImgIndex(imgIndexP + 1);
         } else {
             dispatch(worldStateActions.nextStage({
                 StageName: 'Stage2Start',
-                StageNumber: nextStageNumber,
+                StageNumber: nextStaNemberP,
               }));
         }
     }
@@ -44,7 +44,7 @@ function CutSceneManager({currentStageName, nextStageName, nextStageNumber = nul
     return (
         <div className="CutSceneManager">
             <img className="currentImage" src={imgToDisplay} alt={altToDisplay} />
-            <button className="nextImgButton" onClick={handleNextButtonClick} >Next</button>
+            <button className="nextImgButton" onClick={() => handleNextButtonClick(imgIndex, endOfCutScene, StageNumber)} >Next</button>
         </div>
     )
 
