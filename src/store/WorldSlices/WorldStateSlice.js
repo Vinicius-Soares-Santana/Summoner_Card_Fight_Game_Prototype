@@ -118,7 +118,7 @@ const WorldStateSlice = createSlice({
               state.highestUnlockedStage,
               action.payload
             );
-          },
+        },
     },
 });
 
