@@ -1,6 +1,6 @@
 import { CardsList, ItemsList, EffectsList, AllActions as A } from './ActionConnections';
 import { EnemiesList, DifficultyPresets } from '../assets/EnemiesList';
-import { getLegalActions, otherPlayer, sideOf, handOf, validateAction, teamNames } from './battleRules'
+import { getLegalActions, getManaChargedThisPhase, otherPlayer, sideOf, handOf, validateAction, teamNames } from './battleRules'
 
 const patchBattle = (payload) => ({ type: 'battle/patch', payload });
 const copy = (value) => structuredClone(value);
@@ -229,6 +229,17 @@ export const playAction = (playerId, action, ticket) => (dispatch, getState) => 
     if (action.type === 'PASS') {
       advanceStage(dispatch, getState);
     } else if (action.type === 'CHARGE') {
+      if (state.battle.participants[playerId].manaChargeLimit != null) {
+        dispatch(patchBattle({
+          manaCharges: {
+            ...state.battle.manaCharges,
+            [playerId]: {
+              turnCount: state.turn.turnCount,
+              amount: getManaChargedThisPhase(state, playerId) + action.amount,
+            },
+          },
+        }));
+      }
       dispatch(A.playerActions.takeDamage({ player: playerId, damage: action.amount }));
       dispatch(A.playerActions.gainMana({ player: playerId, manaGained: action.amount }));
       resolveEffects(dispatch, getState);

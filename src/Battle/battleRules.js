@@ -35,6 +35,16 @@ export function availableTargets(state, playerId, attackerId) {
   });
 }
 
+export function getManaChargedThisPhase(state, playerId) {
+  const record = state.battle.manaCharges?.[playerId];
+  return record?.turnCount === state.turn.turnCount ? record.amount : 0;
+}
+
+export function getManaChargeRemaining(state, playerId) {
+  const limit = state.battle.participants[playerId]?.manaChargeLimit ?? Infinity;
+  return Math.max(0, limit - getManaChargedThisPhase(state, playerId));
+}
+
 
 export function validateAction(state, playerId, action){
   if (state.battle?.status !== 'playing' || state.battle.resolving) return false;
@@ -46,8 +56,12 @@ export function validateAction(state, playerId, action){
   switch (action.type) {
     case 'PASS':
       return ['initialState', 'Summon', 'Place', 'Attack', 'End'].includes(stage);
-    case 'CHARGE':
-      return ['initialState', 'End'].includes(stage) && Number.isInteger(action.amount) && action.amount > 0 && action.amount < player.health;
+      case 'CHARGE':
+        return ['initialState', 'End'].includes(stage) &&
+          Number.isInteger(action.amount) &&
+          action.amount > 0 &&
+          action.amount < player.health &&
+          action.amount <= getManaChargeRemaining(state, playerId);
     case 'SUMMON':
       return stage === 'Summon' && canSummon(state, playerId, action.name);
     case 'PLACE':

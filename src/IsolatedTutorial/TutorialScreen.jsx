@@ -34,7 +34,12 @@ function TutorialSession({ scenario }) {
       mode: 'versus',
       firstPlayer: config.firstPlayer,
       participants: {
-        player1: { health: config.playerHealth, team: config.playerTeam, controller: { type: 'human' } },
+        player1: {
+          health: config.playerHealth,
+          team: config.playerTeam,
+          controller: { type: 'human' },
+          manaChargeLimit: config.playerManaChargeLimit,
+        },
         player2: {
           health: config.enemyHealth,
           team: config.enemyTeam,
