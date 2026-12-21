@@ -10,6 +10,17 @@ import SummonerVizirIdle from '../Images/WorldStatsBar/Summoner_Vizir_Idle.gif';
 import SaveLoadMenu from './SaveLoadMenu';
 import './PlayerUDI.css';
 
+
+
+function cutSceneManager({previousStageName, nextStageName}){
+
+    
+
+}
+
+
+
+
 function PlayerUDI(props){
     const playerInfo = useSelector((state) => state.playerWorld);
     const messageBoxInfo = playerInfo.dialogScreen;
