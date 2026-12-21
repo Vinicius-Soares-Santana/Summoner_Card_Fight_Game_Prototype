@@ -16,9 +16,8 @@ import './PlayerUDI.css';
 function CutSceneManager({currentStageName}){
     const dispatch = useDispatch();
     const [imgIndex, setImgIndex] = useState(0);
+    
     const worldStateNumber = useSelector((state) => state.worldState.worldCurrentLevel);
-
-    const StageNumber = nextStageNumber ?? worldStateNumber;
 
     const completeSceneObject = CutScenesList[currentStageName] ?? {};
 
