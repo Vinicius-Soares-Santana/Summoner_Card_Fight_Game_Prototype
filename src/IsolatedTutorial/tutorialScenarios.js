@@ -60,8 +60,18 @@ const battle = {
   enemyTeam: { tier1: ['Minion', 'BabyDragon', 'Fluffy', 'Gnome'], tier2: ['Basilisk'], tier3: [] },
 };
 
+const battleNightmare = {
+  enemyId: 'Acolite1',
+  difficulty: 'hard',
+  firstPlayer: 'player1',
+  playerHealth: 150,
+  enemyHealth: 1000,
+  playerTeam: { tier1: ['VillageSoldier', 'VillageArcher', 'VillageSorcerer'], tier2: ['Brother'], tier3: [] },
+  enemyTeam: { tier1: ['RedSoldier', 'RedArcher', 'RedSorcerer'], tier2: ['Basilisk'], tier3: [] },
+};
+
 export const tutorialScenarios = {
-  
+
   playtest: {
     title: 'Combat practice',
     intro: 'Learn the basics, then play a full match against the AI.',
@@ -86,7 +96,7 @@ export const tutorialScenarios = {
     exitLabel: 'Wake up',
     wakeAfterStep: 'brother-wake',
     allowSkip: true,
-    battle: { ...battle, enemyHealth: 50 },
+    battle: battleNightmare,
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
     steps: [
       { id: 'bell', title: 'A bell in the dark', text: ['The floor is cold under your bare feet.', 'Across the stone table, a hooded figure waits with its hands folded.'] },
