@@ -162,3 +162,65 @@
     border-radius: 8px;
     white-space: nowrap;
 }
+
+
+
+.CutSceneManager {
+    --scene-padding: clamp(10px, 2.5vmin, 28px);
+  
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    box-sizing: border-box;
+    height: 100dvh;
+  
+    display: grid;
+    grid-template-columns: minmax(0, 1100px);
+    grid-template-rows: minmax(0, 1fr) auto;
+    justify-content: center;
+    gap: 12px;
+  
+    padding: var(--scene-padding);
+    padding-bottom: max(var(--scene-padding), env(safe-area-inset-bottom));
+  
+    background:
+      linear-gradient(#130f17bf, #130f17ed),
+      url('../Images/Arena/ArenaBackground.png') center / cover no-repeat,
+      #130f17;
+  }
+  
+  .CutSceneManager > .currentImage {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: contain;
+  
+    background: #100d12;
+    border: 1px solid #806746;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px #0007;
+  }
+  
+  .CutSceneManager > .nextImgButton {
+    justify-self: end;
+    min-height: 44px;
+    padding: 8px 26px;
+    border: 1px solid #b39058;
+    border-radius: 8px;
+    background: #eed29a;
+    color: #251b17;
+    font: 600 1rem Georgia, serif;
+    cursor: pointer;
+  }
+  
+  .CutSceneManager > .nextImgButton:hover {
+    background: #f7e1b4;
+  }
+  
+  .CutSceneManager > .nextImgButton:focus-visible {
+    outline: 2px solid #fff0cd;
+    outline-offset: 3px;
+  }
