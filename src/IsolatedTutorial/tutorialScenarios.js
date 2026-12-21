@@ -65,7 +65,7 @@ const battleNightmare = {
   difficulty: 'hard',
   firstPlayer: 'player1',
   playerHealth: 150,
-  enemyHealth: 1000,
+  enemyHealth: 10000,
   playerTeam: { tier1: ['VillageSoldier', 'VillageArcher', 'VillageSorcerer'], tier2: ['Brother'], tier3: [] },
   enemyTeam: { tier1: ['RedSoldier', 'RedArcher', 'RedSorcerer'], tier2: ['Basilisk'], tier3: [] },
 };
