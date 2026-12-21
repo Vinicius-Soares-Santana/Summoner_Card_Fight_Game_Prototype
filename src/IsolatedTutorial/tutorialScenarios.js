@@ -63,7 +63,7 @@ const battle = {
 const battleNightmare = {
   enemyId: 'Acolite1',
   difficulty: 'hard',
-  firstPlayer: 'player1',
+  firstPlayer: 'player2',
   playerHealth: 150,
   enemyHealth: 10000,
   playerTeam: { tier1: ['VillageSoldier', 'VillageArcher', 'VillageSorcerer'], tier2: ['Brother'], tier3: [] },
