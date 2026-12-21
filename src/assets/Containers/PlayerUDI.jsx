@@ -16,7 +16,29 @@ import './PlayerUDI.css';
 function CutSceneManager({currentStageName, nextStageName}){
     const [imgIndex, setImgIndex] = useState(0);
 
-    const cutsceneImgsList = CutScenesList[currentStageName] ?? [];
+    const completeSceneObject = CutScenesList[currentStageName] ?? {};
+
+    const endOfCutScene = Object.keys(completeSceneObject).length - 1;
+
+    const imgSceneObject = completeSceneObject[imgIndex] ?? {};
+
+    let imgToDisplay = imgSceneObject["imgPath"];
+
+    let altToDisplay = imgSceneObject["alt"];
+
+    function handleNextButtonClick(event) {
+        if(imgIndex <= endOfCutScene){
+
+        } else {
+            
+        }
+    }
+
+    return (
+        <div className="CutSceneManager">
+            <img className="currentImage" src={imgToDisplay} alt={altToDisplay} />
+        </div>
+    )
 
 }
 

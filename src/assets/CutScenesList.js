@@ -1,3 +1,3 @@
 export const CutScenesList = {
-    'beggining': [],
+    'beggining': { 0: {imgPath: '', alt:''}, 1: {imgPath: '', alt:''} },
 }
