@@ -68,6 +68,7 @@ const battleNightmare = {
   enemyHealth: 10000,
   playerTeam: { tier1: ['VillageSoldier', 'VillageArcher', 'VillageSorcerer'], tier2: ['Brother'], tier3: [] },
   enemyTeam: { tier1: ['RedSoldier', 'RedArcher', 'RedSorcerer'], tier2: ['Basilisk'], tier3: [] },
+  playerManaChargeLimit: 20,
 };
 
 export const tutorialScenarios = {
