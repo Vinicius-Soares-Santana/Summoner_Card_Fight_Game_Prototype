@@ -7,7 +7,7 @@ import { TurnActions } from '../../store/TurnSlice';
 import { playerActions } from '../../store/PlayerSlice';
 import { CardsList } from '../CardsList';
 import { EffectsList } from '../EffectsList';
-import { canHumanControl } from '../../Battle/battleRules';
+import { canHumanControl, getManaChargeRemaining } from '../../Battle/battleRules';
 import { playAction } from '../../Battle/battleActions';
 import { getRuneImage } from '../RuneImages';
 import CreatureCard from '../Presentational/CreatureCard';
@@ -49,6 +49,11 @@ function SummonRelic(props) {
   const currentSelection = useSelector(
     (state) => state.battle.participants[props.playerId]?.team
   );
+
+  const remainingCharge = useSelector((state) =>
+    getManaChargeRemaining(state, props.playerId)
+  );
+  const hasChargeLimit = Number.isFinite(remainingCharge);
 
   function chargeMana(event) {
     event.preventDefault();
@@ -144,14 +149,15 @@ function SummonRelic(props) {
         </form>)}
   
         {showChargeManaMenu && (<form className="chargeManaForm" onSubmit={chargeMana}>
-          <label htmlFor={`chargeManaAmount${props.playerId}`}>Charge Mana</label>
+          <label htmlFor={`chargeManaAmount${props.playerId}`}>Charge Mana{hasChargeLimit && (` : ${remainingCharge} left`)}</label>
           <input
             id={`chargeManaAmount${props.playerId}`}
             type="number"
             value={manaAmount}
             onChange={(e) => setManaAmount(Number(e.target.value))}
+            max={hasChargeLimit ? remainingCharge : undefined}
           />
-          <button type="submit" disabled={!canControl}>Charge</button>
+          <button type="submit" disabled={!canControl || remainingCharge === 0} >Charge</button>
         </form>)}
 
       </div>
