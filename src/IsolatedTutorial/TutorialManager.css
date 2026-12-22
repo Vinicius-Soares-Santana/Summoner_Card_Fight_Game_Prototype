@@ -38,15 +38,11 @@
 }
 
 .LessonGuideOverlay[data-theme="nightmare"]:has(
-  > :is([data-step-id="Mana-first-explanation"], [data-step-id="voice"])
+  > :is([data-step-id^="dialog-Mana-"], [data-step-id="voice"])
 ) {
   background: #000;
 }
 
-.LessonGuideOverlay[data-theme="nightmare"][data-text-only="true"]
-  > .LessonGuideScrim {
-  display: none;
-}
 
 
 .LessonGuideOverlay .LessonGuidePanel:is(
