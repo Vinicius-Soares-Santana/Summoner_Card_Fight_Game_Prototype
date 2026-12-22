@@ -36,3 +36,14 @@
   font-family: Georgia, serif;
   font-size: 18px;
 }
+
+.LessonGuideOverlay[data-theme="nightmare"]:has(
+  > :is([data-step-id="Mana-first-explanation"], [data-step-id="voice"])
+) {
+  background: #000;
+}
+
+.LessonGuideOverlay[data-theme="nightmare"][data-text-only="true"]
+  > .LessonGuideScrim {
+  display: none;
+}
