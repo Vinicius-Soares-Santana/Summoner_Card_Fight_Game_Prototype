@@ -100,7 +100,7 @@ export const tutorialScenarios = {
     battle: battleNightmare,
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
     steps: [
-      { id: 'Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all yor enemi\'s energy (HP).'] },
+      { id: 'Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all yor enemy\'s energy (HP).'] },
       { id: 'Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
       { id: 'Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
       { id: 'Mana-forth-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
