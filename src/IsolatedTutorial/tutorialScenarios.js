@@ -113,9 +113,69 @@ export const tutorialScenarios = {
         steps: [
           {
             id: 'dialogue-first-summon-line',
-            speaker: 'The hooded figure',
-            title: 'It heard you',
-            text: '“Now give it a place at the table.” Select the creature in your hand, then choose an empty slot.',
+            speaker: 'Brother',
+            title: '',
+            text: 'Good job, now you have to get ready, they are coming.',
+            target: '#Player1TableSide',
+            placement: 'top',
+            nextLabel: 'Continue',
+          },
+        ],
+      },
+      {
+        id: 'first-placement',
+        when: (state) => state.table.player1side.length > 0,
+        steps: [
+          {
+            id: 'dialogue-first-placement-line',
+            speaker: 'Brother',
+            title: '',
+            text: 'That\'s it, start the rebelion',
+            target: '#Player1TableSide',
+            placement: 'top',
+            nextLabel: 'Continue',
+          },
+        ],
+      },
+      {
+        id: 'first-summon',
+        when: (state) => state.table.player1side.length > 1,
+        steps: [
+          {
+            id: 'dialogue-first-placement-line',
+            speaker: 'Brother',
+            title: '',
+            text: 'We need to fight, we can\'t just accept what they do.',
+            target: '#Player1TableSide',
+            placement: 'top',
+            nextLabel: 'Continue',
+          },
+        ],
+      },
+      {
+        id: 'first-death',
+        when: (state) => state.cemetery.player1.length > 1,
+        steps: [
+          {
+            id: 'dialogue-first-lost-line',
+            speaker: 'Brother',
+            title: '',
+            text: 'What is a sacrifice for a great cause, if it is not yours of course...',
+            target: '#Player1TableSide',
+            placement: 'top',
+            nextLabel: 'Continue',
+          },
+        ],
+      },
+      {
+        id: 'brother-ready',
+        when: (state) => state.player.player1.manaTier > 1,
+        steps: [
+          {
+            id: 'dialogue-first-lost-line',
+            speaker: 'Brother',
+            title: '',
+            text: 'Place me, I can hold them back!',
             target: '#Player1TableSide',
             placement: 'top',
             nextLabel: 'Continue',
@@ -131,7 +191,7 @@ export const tutorialScenarios = {
       
         steps: [
           {
-            id: 'brother-silence',
+            id: 'dialogue-brother-silence',
             title: 'The field goes still',
             text: 'The noise of the fight falls away. Your brother turns to you.',
             target: '#Player2TableSide',
@@ -139,14 +199,14 @@ export const tutorialScenarios = {
             nextLabel: 'Continue',
           },
           {
-            id: 'brother-voice',
+            id: 'dialogue-brother-voice',
             speaker: 'Brother',
             title: 'A familiar voice',
             text: '“Breathe. You always hold your breath when you’re scared.”',
             nextLabel: 'Continue',
           },
           {
-            id: 'brother-wake',
+            id: 'dialogue-brother-wake',
             title: 'The last toll',
             text: 'You draw a breath to answer. The bell rings before you can speak.',
             nextLabel: 'Wake up',
