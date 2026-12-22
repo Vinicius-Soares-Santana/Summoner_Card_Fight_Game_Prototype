@@ -89,3 +89,14 @@
   }
 }
 
+
+.LessonGuideOverlay[data-theme="nightmare"]
+  .LessonGuidePanel[data-step-id^="dialog-Mana-" i] {
+  background: #172536;
+  border-color: #6886a8;
+
+  & :is(h2, .LessonGuideCopy p) {
+    font-family: system-ui, sans-serif;
+  }
+}
+
