@@ -100,10 +100,10 @@ export const tutorialScenarios = {
     battle: battleNightmare,
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
     steps: [
-      { id: 'Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all yor enemy\'s energy (HP).'] },
-      { id: 'Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
-      { id: 'Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
-      { id: 'Mana-forth-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
+      { id: 'Dialog-Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all yor enemy\'s energy (HP).'] },
+      { id: 'Dialog-Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
+      { id: 'Dialog-Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
+      { id: 'Dialog-Mana-forth-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
       { id: 'voice', speaker: 'The hooded figure', title: 'An invitation', text: '“You heard it too. Good. Now show me what you can summon before it rings again.”' },
       ...basics.map((step) => step.id === 'mana'
         ? { ...step, speaker: 'The hooded figure', title: 'An offering', text: '“You brought no offering? Then use your own life.” During Preparation or End, charge mana by spending HP. Start with 10.' }
