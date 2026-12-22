@@ -16,7 +16,8 @@ function MainMenu(props) {
  
 
   const handleClickPlay = () => {
-    navigate('/game/stage1');
+    dispatch({ type: 'campaign/new' });
+    navigate('/tutorial/nightmare');
   };
 
   return (
