@@ -101,13 +101,10 @@ export const tutorialScenarios = {
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
     steps: [
       { id: 'dialogue-Mana-first-intro', title: 'Your Goal', text: ['Ok, last practice, give it your all!'] },
-      { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all yor enemy\'s energy (HP).'] },
+      { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
       { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
       { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
-      { id: 'voice', speaker: 'The hooded figure', title: 'An invitation', text: '“You heard it too. Good. Now show me what you can summon before it rings again.”' },
-      ...basics.map((step) => step.id === 'mana'
-        ? { ...step, speaker: 'The hooded figure', title: 'An offering', text: '“You brought no offering? Then use your own life.” During Preparation or End, charge mana by spending HP. Start with 10.' }
-        : step),
+      ...basics,
     ],
     checkpoints: [
       {
@@ -115,7 +112,7 @@ export const tutorialScenarios = {
         when: (state) => state.hand.player1hand.length > 0,
         steps: [
           {
-            id: 'first-summon-line',
+            id: 'dialogue-first-summon-line',
             speaker: 'The hooded figure',
             title: 'It heard you',
             text: '“Now give it a place at the table.” Select the creature in your hand, then choose an empty slot.',
