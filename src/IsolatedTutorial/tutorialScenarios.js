@@ -87,7 +87,7 @@ export const tutorialScenarios = {
   nightmare: {
     title: 'The night it all began',
     theme: 'nightmare',
-    intro: 'You hear a bell in your sleep. The sound comes from beneath the floor.',
+    intro: 'Ok, last practice, give it your all!',
     opponent: 'The hooded figure',
     returnTo: '/game/stage1',
     worldProgressOnExit: {
@@ -100,7 +100,7 @@ export const tutorialScenarios = {
     battle: battleNightmare,
     labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
     steps: [
-      { id: 'bell', title: 'A bell in the dark', text: ['The floor is cold under your bare feet.', 'Across the stone table, a hooded figure waits with its hands folded.'] },
+      { id: 'Mana', title: 'A bell in the dark', text: ['The floor is cold under your bare feet.', 'Across the stone table, a hooded figure waits with its hands folded.'] },
       { id: 'voice', speaker: 'The hooded figure', title: 'An invitation', text: '“You heard it too. Good. Now show me what you can summon before it rings again.”' },
       ...basics.map((step) => step.id === 'mana'
         ? { ...step, speaker: 'The hooded figure', title: 'An offering', text: '“You brought no offering? Then use your own life.” During Preparation or End, charge mana by spending HP. Start with 10.' }

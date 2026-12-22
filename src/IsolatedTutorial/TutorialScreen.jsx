@@ -17,6 +17,7 @@ function TutorialSession({ scenario }) {
   const [guide, setGuide] = useState(null);
   const shownCheckpoints = useRef(new Set());
   const [guideRun, setGuideRun] = useState(0);
+  const [tutorialStepId, setTutorialStepId] = useState(null);
   const [error, setError] = useState('');
   const steps = scenario.steps ?? [];
   const exit = () => {
@@ -90,7 +91,7 @@ function TutorialSession({ scenario }) {
     return unsubscribe;
   }, [session, guide, scenario.checkpoints]);
 
-  return <main className="LessonScreen" data-theme={scenario.theme}>
+  return <main className="LessonScreen" data-theme={scenario.theme} data-tutorial-step={guide ? tutorialStepId : undefined} >
     {error && <p className="LessonError" role="alert">{error}</p>}
     {session ? <>
       <Provider store={session.store} key={session.id}>
@@ -119,6 +120,7 @@ function TutorialSession({ scenario }) {
         
           setGuide(null);
         }}
+        onStepChange={({ step }) => setTutorialStepId(step.id)}
       />
     </> : <section className="LessonScene">
       <div className="LessonScenePanel">
