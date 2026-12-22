@@ -13,6 +13,7 @@ import { useNavigate } from 'react-router-dom';
 
 function MainMenu(props) {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
  
 
   const handleClickPlay = () => {
