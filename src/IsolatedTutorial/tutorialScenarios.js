@@ -116,7 +116,7 @@ export const tutorialScenarios = {
             speaker: 'Hooded figure',
             title: '',
             text: 'Good job, maybe someday you will get as good as your brother here. Now you have to get ready, they are coming.',
-            target: '#Player1TableSide',
+            target: '',
             placement: 'top',
             nextLabel: 'Continue',
           },
