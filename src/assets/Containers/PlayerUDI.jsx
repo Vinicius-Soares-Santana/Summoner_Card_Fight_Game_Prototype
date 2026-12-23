@@ -145,12 +145,13 @@ function PlayerUDI(props){
 
 
 
-    if(cutScenesNames.includes(worldStageName)){
-        return <CutSceneManager currentStageName={worldStageName} />
+    if(playerCurrentLife > 0)
+    {
+        if(cutScenesNames.includes(worldStageName)){
+            return <CutSceneManager currentStageName={worldStageName} />
 
-    } else {
-        if(playerCurrentLife > 0)
-            {return(
+        } else {
+            return(
                 <div className="PlayerUDILayer">
         
                     <details key={`saves-${location.key}`} className="CampaignSaves">
@@ -208,9 +209,9 @@ function PlayerUDI(props){
                     </div>
                 </div>
             )
-        } else {
-            return <GameOverScreen />
-        }
+        } 
+    } else {
+        return <GameOverScreen />
     }
     
 };
