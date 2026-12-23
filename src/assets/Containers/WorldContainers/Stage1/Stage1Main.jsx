@@ -64,6 +64,9 @@ function Stage1Main() {
         options: ['...'],
         proceedStep: false,
       }));
+      dispatch(worldStateActions.nextStage({
+        StageName: 'Stage1Started',
+      }));
 
     }
   }, [currentWorldStageName])
