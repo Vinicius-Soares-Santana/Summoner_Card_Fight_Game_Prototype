@@ -29,8 +29,8 @@ export const CutScenesList = {
     //(NextNumber controls the next World level)
     'beginning': {  ...framesConverter(1, { 1: 'A hooded figure stands with open arms in front of a column of fire', 
                                         }
-                    ),
-                    nextStage: "Stage1Start",
-                    nextNumber: null,
-                }
+                ),
+                nextStage: "Stage1Start",
+                nextNumber: null,
+    },
 }
