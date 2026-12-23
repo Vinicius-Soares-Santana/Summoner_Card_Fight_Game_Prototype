@@ -193,7 +193,7 @@ export const tutorialScenarios = {
             id: 'dialogue-first-lost-line',
             speaker: 'Brother',
             title: '',
-            text: 'What is a sacrifice for a great cause, if it is not you dying, of course...',
+            text: 'What is a sacrifice for a great cause. If it is not you dying, of course...',
             arenaBackground: 'destroyed-village',
             target: '',
             placement: 'top',
