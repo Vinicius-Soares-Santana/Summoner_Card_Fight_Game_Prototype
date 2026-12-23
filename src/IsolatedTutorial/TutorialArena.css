@@ -108,8 +108,69 @@
 }
 
 
-.LessonScreen[data-tutorial-step="brother-silence"] #Arena {
-  background-image:
-    linear-gradient(#30154088, #100911bb),
-    url('../assets/Images/Arena/ArenaBackground.png');
+.LessonScreen[data-arena-background="village"] #Arena {
+  background-image: url('../assets/Images/Arena/Village.png');
+}
+
+.LessonScreen[data-arena-background="destroyed-village"] #Arena {
+  background-image: url('../assets/Images/Arena/DestroyedVillage.png');
+}
+
+
+
+
+.LessonScreen[data-arena-background] #Arena {
+  position: relative;
+  isolation: isolate;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .LessonScreen[data-arena-background="village"] #Arena::before,
+  .LessonScreen[data-arena-background="destroyed-village"] #Arena::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: inherit;
+    opacity: 0;
+    animation: arena-background-glitch 380ms steps(1, end);
+  }
+}
+
+@keyframes arena-background-glitch {
+  0% {
+    opacity: 0.9;
+    clip-path: inset(12% 0 72% 0);
+    background-position: calc(50% + 16px) center;
+    filter: hue-rotate(30deg);
+  }
+
+  30% {
+    opacity: 0.8;
+    clip-path: inset(46% 0 37% 0);
+    background-position: calc(50% - 20px) center;
+    filter: saturate(1.4);
+  }
+
+  60% {
+    opacity: 0.6;
+    clip-path: inset(68% 0 22% 0);
+    background-position: calc(50% + 10px) center;
+  }
+
+  85%, 100% {
+    opacity: 0;
+  }
+}
+
+
+
+body:has(.LessonScreen[data-arena-background])
+  .LessonGuideOverlay[data-theme="nightmare"][data-text-only="true"] {
+  background: transparent;
+
+  & .LessonGuideScrim {
+    opacity: 0.5;
+  }
 }
