@@ -52,7 +52,8 @@ function CutSceneManager({currentStageName}){
                     dispatch(worldStateActions.nextStage({
                         StageName: nextSceneName,
                         StageNumber: nextSceneNumber,
-                    }));}}
+                        }));
+                    }}
             >Skip</button>
         </div>
     )
