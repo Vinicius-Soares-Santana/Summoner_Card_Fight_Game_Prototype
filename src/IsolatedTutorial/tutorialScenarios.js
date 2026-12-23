@@ -100,10 +100,10 @@ export const tutorialScenarios = {
     battle: battleNightmare,
     labels: { eyebrow: 'The beggining', finish: 'Start Combat', skip: 'Skip to combat', pauseNote: '' },
     steps: [
-      { id: 'dialogue-Mana-first-intro', title: 'Your Goal', text: ['Ok, last practice, give it your all!'] },
-      { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
-      { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
-      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to gain mana and bring the creature to life'] },
+      { id: 'dialogue-Mana-first-intro', title: 'Your Goal', speaker: 'Hooded figure', text: ['Ok, last practice, give it your all!'] },
+      { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
+      { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
+      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to gain mana and bring the creature to life.'] },
       ...basics,
     ],
     checkpoints: [
@@ -113,9 +113,9 @@ export const tutorialScenarios = {
         steps: [
           {
             id: 'dialogue-first-summon-line',
-            speaker: 'Brother',
+            speaker: 'Hooded figure',
             title: '',
-            text: 'Good job, now you have to get ready, they are coming.',
+            text: 'Good job, maybe someday you will get as good as your brother here. Now you have to get ready, they are coming.',
             target: '#Player1TableSide',
             placement: 'top',
             nextLabel: 'Continue',
