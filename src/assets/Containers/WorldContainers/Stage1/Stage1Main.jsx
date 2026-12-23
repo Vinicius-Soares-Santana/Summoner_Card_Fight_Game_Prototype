@@ -1,4 +1,5 @@
-import { useDispatch } from 'react-redux';
+import react, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import NextSceneButton from '../../../Containers/NextSceneButton';
 import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSlice';
 import { gainItemQuest, upgradeShop } from '../../../../World/worldActions';
@@ -50,6 +51,22 @@ export function Stage1MainScene({ questGiver, rightExit, onDebug, practice = fal
 
 function Stage1Main() {
   const dispatch = useDispatch();
+  const currentWorldStageName = useSelector((state) => state.worldState.currentWorldStage);
+
+  useEffect(() => {
+    if(currentWorldStageName == 'Stage1Start'){
+      dispatch(playerWorldActions.changeDialog(null));
+      dispatch(playerWorldActions.changeDialog({
+        image: '',
+        title: 'Camel Owner',
+        message: 'We arrived, welcome to the temple, I don\'t know what\'s your business there, but good luck, you will need it.',
+        eventName: '',
+        options: ['...'],
+        proceedStep: false,
+      }));
+
+    }
+  }, [currentWorldStageName])
 
   function onClickTest() {
     dispatch(playerWorldActions.gainGold(300));
