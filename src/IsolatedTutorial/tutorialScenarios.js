@@ -176,7 +176,7 @@ export const tutorialScenarios = {
             speaker: 'Brother',
             title: '',
             text: 'Place me, I can hold them off!',
-            target: '',
+            target: '.SummonRelic.player1hand',
             placement: 'top',
             nextLabel: 'Continue',
           },
