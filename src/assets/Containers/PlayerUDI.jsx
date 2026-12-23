@@ -1,6 +1,6 @@
 import react, { useState } from 'react';
 import { useSelector, useDispatch } from 'react-redux';
-import { Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { worldStateActions } from '../../store/WorldSlices/WorldStateSlice';
 import { playerWorldActions } from '../../store/WorldSlices/PlayerWorldSlice';
 import SelectCreaturesButton from '../Presentational/SelectCreaturesButton';
@@ -61,6 +61,17 @@ function CutSceneManager({currentStageName}){
 }
 
 
+function GameOverScreen(props){
+    const navigate = useNavigate()
+    return (
+        <div className="GameOverScreen" >
+            <h2>You Died</h2>
+            <button className="GameOverButton" onClick={() => navigate('/')}>Return to Main Menu</button>
+        </div>
+    )
+}
+
+
 
 
 function PlayerUDI(props){
@@ -71,6 +82,11 @@ function PlayerUDI(props){
     const cutScenesNames = Object.keys(CutScenesList);
     const dispatch = useDispatch();
     const location = useLocation();
+
+
+
+    let playerCurrentLife = playerInfo.Health;
+
 
     let playerLookIdle;
 
@@ -133,64 +149,68 @@ function PlayerUDI(props){
         return <CutSceneManager currentStageName={worldStageName} />
 
     } else {
-        return(
-            <div className="PlayerUDILayer">
-    
-                <details key={`saves-${location.key}`} className="CampaignSaves">
-                    <summary>Save/Load</summary>
-                    <SaveLoadMenu scenePath={location.pathname} />
-                </details>
-    
-                <Outlet key={location.state?.campaignLoaded ? location.key : 'scene'} />
-    
-                <div className="PlayerUDIBar" >
-                    <img src={playerLookIdle} alt="PlayerImage" />
-                    <div id="UDIBasicStats">
-                        <h4 id="UDIHealth">HP: {playerInfo.Health}</h4>
-                        <h4 id="UDIGold">Gold: {playerInfo.Gold}</h4>
-                    </div>
-                    {dialogBoxCreator(messageBoxInfo)}
-                    <div className="UDITeam" >
-                        <h4 id="UDITeamTitle">Current Team:</h4>
-                        {Object.keys(playerInfo.selectedCreatures).map((tier) => {
-                            return  <div className={`UDI${tier}`} key={`UDI${tier}`}>
-                                        <h5>{tier}</h5>
-                                        <ul>
-                                            {playerInfo.selectedCreatures[tier]?.map(
-                                                (creatureInList) => <li className="listedCreature" key={`UDI${creatureInList}`}>{creatureInList}</li>
-                                                )}
-                                        </ul>
-                                    </div>
-                        })}
-                    </div>
-                    <SelectCreaturesButton />
-                    <details className="UDITestMode">
-                        <summary>{testMode? 'Test' : 'Normal'}</summary>
-                        <div className="UDITestModeOptions">
-                            <label>
-                                <input 
-                                    type="radio"
-                                    name="udi-game-mode"
-                                    checked={!testMode}
-                                    onChange={() => dispatch(worldStateActions.toggleTestMode())}
-                                />
-                                Normal
-                            </label>
-    
-                            <label>
-                                <input 
-                                    type="radio"
-                                    name="udi-game-mode"
-                                    checked={testMode}
-                                    onChange={() => dispatch(worldStateActions.toggleTestMode())}
-                                />
-                                Test
-                            </label>
-                        </div>
+        if(playerCurrentLife > 0)
+            {return(
+                <div className="PlayerUDILayer">
+        
+                    <details key={`saves-${location.key}`} className="CampaignSaves">
+                        <summary>Save/Load</summary>
+                        <SaveLoadMenu scenePath={location.pathname} />
                     </details>
+        
+                    <Outlet key={location.state?.campaignLoaded ? location.key : 'scene'} />
+        
+                    <div className="PlayerUDIBar" >
+                        <img src={playerLookIdle} alt="PlayerImage" />
+                        <div id="UDIBasicStats">
+                            <h4 id="UDIHealth">HP: {playerInfo.Health}</h4>
+                            <h4 id="UDIGold">Gold: {playerInfo.Gold}</h4>
+                        </div>
+                        {dialogBoxCreator(messageBoxInfo)}
+                        <div className="UDITeam" >
+                            <h4 id="UDITeamTitle">Current Team:</h4>
+                            {Object.keys(playerInfo.selectedCreatures).map((tier) => {
+                                return  <div className={`UDI${tier}`} key={`UDI${tier}`}>
+                                            <h5>{tier}</h5>
+                                            <ul>
+                                                {playerInfo.selectedCreatures[tier]?.map(
+                                                    (creatureInList) => <li className="listedCreature" key={`UDI${creatureInList}`}>{creatureInList}</li>
+                                                    )}
+                                            </ul>
+                                        </div>
+                            })}
+                        </div>
+                        <SelectCreaturesButton />
+                        <details className="UDITestMode">
+                            <summary>{testMode? 'Test' : 'Normal'}</summary>
+                            <div className="UDITestModeOptions">
+                                <label>
+                                    <input 
+                                        type="radio"
+                                        name="udi-game-mode"
+                                        checked={!testMode}
+                                        onChange={() => dispatch(worldStateActions.toggleTestMode())}
+                                    />
+                                    Normal
+                                </label>
+        
+                                <label>
+                                    <input 
+                                        type="radio"
+                                        name="udi-game-mode"
+                                        checked={testMode}
+                                        onChange={() => dispatch(worldStateActions.toggleTestMode())}
+                                    />
+                                    Test
+                                </label>
+                            </div>
+                        </details>
+                    </div>
                 </div>
-            </div>
-        )
+            )
+        } else {
+            return <GameOverScreen />
+        }
     }
     
 };
