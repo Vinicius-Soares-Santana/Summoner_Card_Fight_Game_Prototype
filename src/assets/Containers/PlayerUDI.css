@@ -175,7 +175,9 @@
     height: 100dvh;
   
     display: grid;
-    grid-template-columns: minmax(0, 1100px);
+  
+    /* Duas colunas iguais, com até 1100px no total */
+    grid-template-columns: repeat(2, minmax(0, 550px));
     grid-template-rows: minmax(0, 1fr) auto;
     justify-content: center;
     gap: 12px;
@@ -190,6 +192,10 @@
   }
   
   .CutSceneManager > .currentImage {
+    /* A imagem ocupa as duas colunas */
+    grid-column: 1 / -1;
+    grid-row: 1;
+  
     display: block;
     box-sizing: border-box;
     width: 100%;
@@ -204,23 +210,47 @@
     box-shadow: 0 10px 30px #0007;
   }
   
-  .CutSceneManager > .nextImgButton {
-    justify-self: end;
+  /* Aparência compartilhada pelos dois botões */
+  .CutSceneManager > .nextImgButton,
+  .CutSceneManager > .skipButton {
+    grid-row: 2;
     min-height: 44px;
     padding: 8px 26px;
-    border: 1px solid #b39058;
     border-radius: 8px;
-    background: #eed29a;
-    color: #251b17;
     font: 600 1rem Georgia, serif;
     cursor: pointer;
+  }
+  
+  /* Skip fica no canto inferior esquerdo */
+  .CutSceneManager > .skipButton {
+    grid-column: 1;
+    justify-self: start;
+  
+    border: 1px solid #806746;
+    background: #231b22;
+    color: #eed29a;
+  }
+  
+  .CutSceneManager > .skipButton:hover {
+    background: #3a2b32;
+  }
+  
+  /* Next continua no canto inferior direito */
+  .CutSceneManager > .nextImgButton {
+    grid-column: 2;
+    justify-self: end;
+  
+    border: 1px solid #b39058;
+    background: #eed29a;
+    color: #251b17;
   }
   
   .CutSceneManager > .nextImgButton:hover {
     background: #f7e1b4;
   }
   
-  .CutSceneManager > .nextImgButton:focus-visible {
+  .CutSceneManager > .nextImgButton:focus-visible,
+  .CutSceneManager > .skipButton:focus-visible {
     outline: 2px solid #fff0cd;
     outline-offset: 3px;
   }
