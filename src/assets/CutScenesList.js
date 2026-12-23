@@ -27,9 +27,16 @@ function framesConverter(cutsceneNumber, descriptions = {}){
 export const CutScenesList = {
     //Example of final object format: 'beggining': { 0: {imgPath: '', alt:''}, 1: {imgPath: '', alt:''}, nextStage: "Stage1Start", nextNumber: null }, 
     //(NextNumber controls the next World level)
-    'beginning': {  ...framesConverter(1, { 1: 'A hooded figure stands with open arms in front of a column of fire', 
-                                        }
-                ),
+    'beginning': {  ...framesConverter(1, {
+                    1: '',
+                    2: 'A hooded figure holds back a wall of fire.',
+                    3: '',
+                    4: 'A shadowy king and his army stand before a burning landscape.',
+                    5: '',
+                    6: 'The protagonist wakes up on a camel in the desert.',
+                    7: 'The camel owner stands beside his camel in the desert.',
+                    8: 'The protagonist stands before the entrance to a stone temple.',
+                }),
                 nextStage: "Stage1Start",
                 nextNumber: null,
     },
