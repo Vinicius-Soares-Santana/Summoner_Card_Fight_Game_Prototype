@@ -2,6 +2,7 @@ import react, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import NextSceneButton from '../../../Containers/NextSceneButton';
 import { playerWorldActions } from '../../../../store/WorldSlices/PlayerWorldSlice';
+import { worldStateActions } from '../../../../store/WorldSlices/WorldStateSlice';
 import { gainItemQuest, upgradeShop } from '../../../../World/worldActions';
 import TestCharacter from './Characters1/TestCharacter';
 import Guard1 from './Characters1/Guard1';
