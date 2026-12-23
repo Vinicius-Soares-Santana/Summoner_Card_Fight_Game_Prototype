@@ -165,6 +165,10 @@
 
 
 
+/* Cut Scene Manager */
+
+
+
 .CutSceneManager {
     --scene-padding: clamp(10px, 2.5vmin, 28px);
   
@@ -253,4 +257,77 @@
   .CutSceneManager > .skipButton:focus-visible {
     outline: 2px solid #fff0cd;
     outline-offset: 3px;
+  }
+
+
+
+
+
+
+
+  /* Game over screen */
+
+
+
+  .GameOverScreen {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+  
+    box-sizing: border-box;
+    padding: 24px;
+  
+    background: radial-gradient(
+      circle at center,
+      #2c181c 0%,
+      #130e13 55%,
+      #080709 100%
+    );
+  
+    color: #eee5d6;
+    text-align: center;
+  }
+  
+  .GameOverScreen h2 {
+    margin: 0;
+  
+    color: #c56f6f;
+    font-family: Georgia, serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: normal;
+    letter-spacing: 0.08em;
+  
+    text-shadow: 0 3px 16px #000;
+  }
+  
+  .GameOverScreen .GameOverButton {
+    min-height: 44px;
+    padding: 12px 24px;
+  
+    color: #eed29a;
+    background: #231b22;
+    border: 1px solid #806746;
+    border-radius: 8px;
+  
+    font-family: Georgia, serif;
+    font-size: 1rem;
+    cursor: pointer;
+  
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+  
+  .GameOverScreen .GameOverButton:hover {
+    background: #3a2b32;
+    border-color: #c4a36b;
+  }
+  
+  .GameOverScreen .GameOverButton:focus-visible {
+    outline: 2px solid #eed29a;
+    outline-offset: 4px;
   }
