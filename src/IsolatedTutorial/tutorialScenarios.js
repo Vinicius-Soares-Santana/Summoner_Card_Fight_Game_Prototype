@@ -124,7 +124,6 @@ export const tutorialScenarios = {
             speaker: 'Hooded figure',
             title: '',
             text: 'Use your own energy (HP) to gain mana and bring the creature to life.',
-            arenaBackground: 'village',
             target: '',
             placement: 'top',
             nextLabel: 'Continue',
