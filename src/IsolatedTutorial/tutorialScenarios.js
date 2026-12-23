@@ -85,7 +85,7 @@ export const tutorialScenarios = {
   },
 
   nightmare: {
-    title: 'The night it all began',
+    title: 'The Night It All Began',
     theme: 'nightmare',
     intro: 'Play Tutorial?',
     opponent: 'The hooded figure',
