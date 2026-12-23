@@ -26,7 +26,7 @@ function framesConverter(cutsceneNumber, descriptions = {}){
 
 export const CutScenesList = {
     //Example of final object format: 'beggining': { 0: {imgPath: '', alt:''}, 1: {imgPath: '', alt:''}, nextStage: "Stage1Start", nextNumber: null }, (NextNumber controls the next World level)
-    'beggining': {  ...framesConverter(1, { 1: 'A hooded figure stands with open arms in front of a column of fire', 
+    'beginning': {  ...framesConverter(1, { 1: 'A hooded figure stands with open arms in front of a column of fire', 
                                         }
                     ),
                     nextStage: "Stage1Start",
