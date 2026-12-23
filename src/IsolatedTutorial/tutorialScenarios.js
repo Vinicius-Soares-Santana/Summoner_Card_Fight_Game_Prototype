@@ -115,7 +115,7 @@ export const tutorialScenarios = {
             id: 'dialogue-first-summon-line',
             speaker: 'Hooded figure',
             title: '',
-            text: 'Good job, maybe someday you will get as good as your brother here. Now you have to get ready, they are coming.',
+            text: 'Good job, I\'m impressed. As your mentor and as your brother. Now you have to get ready, they are coming.',
             target: '',
             placement: 'top',
             nextLabel: 'Continue',
