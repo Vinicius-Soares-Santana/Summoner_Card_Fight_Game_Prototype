@@ -211,6 +211,7 @@ export const tutorialScenarios = {
           {
             id: 'dialogue-brother-silence',
             title: 'The field goes still',
+            speaker: 'Brother',
             text: 'Perfect, now run!',
             target: '',
             placement: 'bottom',
@@ -225,6 +226,7 @@ export const tutorialScenarios = {
           },
           {
             id: 'dialogue-brother-wake',
+            speaker: 'Brother',
             title: '',
             text: 'Isn\'t that what you always do?',
             nextLabel: 'Wake up',
