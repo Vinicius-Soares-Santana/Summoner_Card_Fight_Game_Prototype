@@ -46,15 +46,18 @@ function CutSceneManager({currentStageName}){
         <div className="CutSceneManager">
             <img className="currentImage" src={imgToDisplay} alt={altToDisplay} />
             <button className="nextImgButton" onClick={() => handleNextButtonClick(imgIndex, endOfCutScene)} >Next</button>
-            <button className="skipButton" onClick={() => {
+            <button 
+                className="skipButton" 
+                onClick={() => {
                     const nextSceneName = completeSceneObject["nextStage"] ?? {};
                     const nextSceneNumber = completeSceneObject["nextNumber"] ?? worldStateNumber;
                     dispatch(worldStateActions.nextStage({
                         StageName: nextSceneName,
                         StageNumber: nextSceneNumber,
                         }));
-                    }}
-            >Skip</button>
+                    }
+                }>
+            Skip</button>
         </div>
     )
 
