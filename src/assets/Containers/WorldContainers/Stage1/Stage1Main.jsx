@@ -53,6 +53,7 @@ export function Stage1MainScene({ questGiver, rightExit, onDebug, practice = fal
 function Stage1Main() {
   const dispatch = useDispatch();
   const currentWorldStageName = useSelector((state) => state.worldState.currentWorldStage);
+  const currentWorldStageLevel = useSelector((state) => state.worldState.worldCurrentLevel);
 
   useEffect(() => {
     if(currentWorldStageName == 'Stage1Start'){
@@ -67,6 +68,7 @@ function Stage1Main() {
       }));
       dispatch(worldStateActions.nextStage({
         StageName: 'Stage1Started',
+        StageNumber: currentWorldStageLevel,
       }));
 
     }
