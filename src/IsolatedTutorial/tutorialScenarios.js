@@ -154,13 +154,13 @@ export const tutorialScenarios = {
       },
       {
         id: 'first-death',
-        when: (state) => state.cemetery.player1.length > 1,
+        when: (state) => state.cemetery.player1.length >= 1,
         steps: [
           {
             id: 'dialogue-first-lost-line',
             speaker: 'Brother',
             title: '',
-            text: 'What is a sacrifice for a great cause, if it is not yours of course...',
+            text: 'What is a sacrifice for a great cause, if it is not you dying, of course...',
             target: '',
             placement: 'top',
             nextLabel: 'Continue',
