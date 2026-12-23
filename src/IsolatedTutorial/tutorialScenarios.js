@@ -95,15 +95,15 @@ export const tutorialScenarios = {
       StageNumber: 1,
     },
     exitLabel: 'Wake up',
-    wakeAfterStep: 'brother-wake',
+    wakeAfterStep: 'dialogue-brother-wake',
     allowSkip: true,
     battle: battleNightmare,
-    labels: { eyebrow: 'The nightmare', finish: 'Face the figure', skip: 'Skip to combat', pauseNote: '' },
+    labels: { eyebrow: 'The beggining', finish: 'Start Combat', skip: 'Skip to combat', pauseNote: '' },
     steps: [
       { id: 'dialogue-Mana-first-intro', title: 'Your Goal', text: ['Ok, last practice, give it your all!'] },
       { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
       { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
-      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to to gain mana and bring the creature to life'] },
+      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to gain mana and bring the creature to life'] },
       ...basics,
     ],
     checkpoints: [
@@ -124,7 +124,7 @@ export const tutorialScenarios = {
       },
       {
         id: 'first-placement',
-        when: (state) => state.table.player1side.length > 0,
+        when: (state) => state.table.player1side.some(Boolean) > 0,
         steps: [
           {
             id: 'dialogue-first-placement-line',
@@ -138,8 +138,8 @@ export const tutorialScenarios = {
         ],
       },
       {
-        id: 'first-summon',
-        when: (state) => state.table.player1side.length > 1,
+        id: 'second-placement',
+        when: (state) => state.table.player1side.filter(Boolean).length >= 2,
         steps: [
           {
             id: 'dialogue-first-placement-line',
@@ -201,13 +201,13 @@ export const tutorialScenarios = {
           {
             id: 'dialogue-brother-voice',
             speaker: 'Brother',
-            title: 'A familiar voice',
+            title: '',
             text: 'and leave us to pay for your mistakes...',
             nextLabel: 'Continue',
           },
           {
             id: 'dialogue-brother-wake',
-            title: 'The last toll',
+            title: '',
             text: 'Isn\'t that what you always do?',
             nextLabel: 'Wake up',
           },
@@ -215,9 +215,9 @@ export const tutorialScenarios = {
       },
     ],
     endings: {
-      player1: 'The figure laughs with your voice. “Remember that, when you wake.”',
+      player1: 'That\'s not how I remember it',
       player2: 'The floor gives way. You wake before you hit the ground.',
-      draw: 'The bell cuts off mid-note. For a moment you can still feel the stone beneath your feet.',
+      draw: 'The floor gives way. You wake before you hit the ground.',
     },
   },
 };
