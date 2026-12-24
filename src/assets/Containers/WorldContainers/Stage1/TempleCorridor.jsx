@@ -66,7 +66,7 @@ function TempleCorridor(props){
                 }
 
                 <ScenePiece at="H12" cols={1} rows={1}>
-                    <NextSceneButton destination='/game/stage1' buttonText='Return' />
+                    <NextSceneButton destination='/game/stage1/templeentrance' buttonText='Return' />
                 </ScenePiece>
 
             </div>
