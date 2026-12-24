@@ -32,19 +32,21 @@
   
   /* A fachada cresce com a área da cena,
      sem esticar ou deformar. */
-  .TempleEntrance #Temple > button > img {
+    .TempleEntrance #Temple > button > img {
     position: absolute;
-  
+    
     left: 50%;
-    bottom: 0;
-    transform: translateX(-50%);
-  
+    bottom: 40%;
+    
+    transform: translateX(-50%) scale(1.25);
+    transform-origin: center bottom;
+    
     width: 100%;
     height: 100%;
-  
+    
     object-fit: contain;
     object-position: center bottom;
-  }
+    }
   
   /* Mantém o nome por cima da imagem. */
   .TempleEntrance #Temple > button > span {
