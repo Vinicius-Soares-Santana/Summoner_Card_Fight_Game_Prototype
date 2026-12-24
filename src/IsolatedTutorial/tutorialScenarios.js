@@ -206,7 +206,7 @@ export const tutorialScenarios = {
                     state.table.player2side.filter(Boolean).length > 1,
         steps: [
           {
-            id: 'Aim-Attack',
+            id: 'Aim-explanation',
             title: 'Aim and Attack',
             text: 'Some creatures, like the Village Archer, can Aim more slots than just the one directly in front of them.',
             target: '#Table',
