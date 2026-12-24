@@ -103,33 +103,10 @@ export const tutorialScenarios = {
       { id: 'dialogue-Mana-first-intro', title: 'Your Goal', speaker: 'Hooded figure', text: ['Ok, last practice, give it your all!'] },
       { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
       { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
+      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to gain mana and bring the creature to life.'] },
       ...basics,
     ],
     checkpoints: [
-      {
-        id: 'first-charge',
-        when: (state) => state.player.player1.mana > 0,
-        steps: [
-          {
-            id: 'dialogue-first-charge-line',
-            speaker: 'Hooded figure',
-            title: '',
-            text: 'To bring creatures to life, you have to select a rune',
-            target: '',
-            placement: 'top',
-            nextLabel: 'Continue',
-          },
-          {
-            id: 'dialogue-first-charge-line2',
-            speaker: 'Hooded figure',
-            title: '',
-            text: 'Use your own energy (HP) to gain mana and bring the creature to life.',
-            target: '',
-            placement: 'top',
-            nextLabel: 'Continue',
-          },
-        ],
-      },
       {
         id: 'first-summon',
         when: (state) => state.hand.player1hand.length > 0,
@@ -193,7 +170,7 @@ export const tutorialScenarios = {
             id: 'dialogue-first-lost-line',
             speaker: 'Brother',
             title: '',
-            text: 'What is a sacrifice for a great cause. If it is not you dying, of course...',
+            text: 'What is a sacrifice for a great cause, if it is not you dying, of course...',
             arenaBackground: 'destroyed-village',
             target: '',
             placement: 'top',
