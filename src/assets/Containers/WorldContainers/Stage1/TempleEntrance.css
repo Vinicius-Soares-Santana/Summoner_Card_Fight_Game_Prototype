@@ -58,3 +58,16 @@
   
     z-index: 1;
   }
+
+
+  /* Mantém o Return na frente do templo,
+   mesmo quando as áreas do grid se sobrepõem. */
+.TempleEntrance .scene-piece:has(> .templeReturn) {
+    position: relative;
+    z-index: 2;
+  }
+  
+  /* Faz a seta apontar para baixo: voltando da entrada. */
+  .TempleEntrance .templeReturn > img {
+    transform: rotate(180deg);
+  }

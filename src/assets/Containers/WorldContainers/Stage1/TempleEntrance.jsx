@@ -17,8 +17,12 @@ function TempleEntrance(props) {
             <Temple />
         </ScenePiece>
 
-        <ScenePiece at="H1" cols={1} rows={18}>
-            <NextSceneButton destination='/game/stage1' buttonText='Return' />
+        <ScenePiece at="O15" cols={2} rows={3}>
+            <NextSceneButton
+                destination="/game/stage1"
+                buttonText="Return"
+                className="templeReturn"
+            />
         </ScenePiece>
     </div>
     );
