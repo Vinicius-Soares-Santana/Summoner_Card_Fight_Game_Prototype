@@ -5,7 +5,7 @@ import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
 import NextSceneButton from '../../../NextSceneButton';
 import characterImage from '../../../../Images/Stage1/summoner-portrait.webp';
-import templeFacade from '../../../../Images/Stage1/temple-facade.webp';
+import templeFacade from '../../../../Images/Stage1/Temple/temple-facade.webp';
 
 const characterName = 'Temple';
 const eventName = 'EnterTheTemple';
