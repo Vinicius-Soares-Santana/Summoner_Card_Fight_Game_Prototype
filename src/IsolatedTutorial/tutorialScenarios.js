@@ -16,7 +16,7 @@ const basics = [
   {
     id: 'Tier',
     title: 'Boost your Summon Relic\'s power',
-    text: 'The more Mana you gain, the stronger your Summon Relic Becomes, allowing you to summon creatures of higher tiers.',
+    text: 'The more Mana you gain, no matter the way you gain it, the stronger your Summon Relic Becomes, allowing you to summon creatures of higher tiers.',
     target: '.SummonRelicGroup.player1hand > .TierProgress',
     placement: 'left',
   },
@@ -103,10 +103,17 @@ export const tutorialScenarios = {
       { id: 'dialogue-Mana-first-intro', title: 'Your Goal', speaker: 'Hooded figure', text: ['Ok, last practice, give it your all!'] },
       { id: 'dialogue-Mana-first-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['Remember, you have to remove all your enemy\'s energy (HP).'] },
       { id: 'dialogue-Mana-second-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To do that, you need to summon a creature to attack him or his creatures.'] },
-      { id: 'dialogue-Mana-third-explanation', title: 'Your Goal', speaker: 'Hooded figure', text: ['To bring creatures to life, you have to select a rune and use your own energy (HP) to gain mana and bring the creature to life.'] },
-      ...basics,
+      basics[0],
     ],
     checkpoints: [
+      {
+        id: 'first-summon-before',
+        when: (state) => state.turn.sideTurn === 'player1' &&
+                            state.turn.stage === 'Summon',
+        steps: [
+          basics[1],
+        ],
+      },
       {
         id: 'first-summon',
         when: (state) => state.hand.player1hand.length > 0,
@@ -130,6 +137,7 @@ export const tutorialScenarios = {
             placement: 'top',
             nextLabel: 'Continue',
           },
+          basics[3],
         ],
       },
       {
@@ -145,6 +153,7 @@ export const tutorialScenarios = {
             placement: 'top',
             nextLabel: 'Continue',
           },
+          basics[4],
         ],
       },
       {
@@ -163,6 +172,32 @@ export const tutorialScenarios = {
         ],
       },
       {
+        id: 'first-end',
+        when: (state) => state.turn.sideTurn === 'player1' &&
+                              state.turn.stage === 'End',
+        steps: [
+          basics[5],
+          basics[6],
+        ],
+      },
+      {
+        id: 'creature-aim',
+        when: (state) =>
+                    state.table.player1side.some(
+                      (id) => state.creatureCard[id]?.aim > 1
+                    ) &&
+                    state.table.player2side.filter(Boolean).length > 1,
+        steps: [
+          {
+            id: 'Aim-Attack',
+            title: 'Aim and Attack',
+            text: 'Some creatures, like the Village Sorcerer, can Attack multiple creatures at once, aim in multiple creatures to attack all of them at the same time.',
+            target: '#Table',
+            placement: 'top',
+          },
+        ],
+      },
+      {
         id: 'first-death',
         when: (state) => state.cemetery.player1.length >= 1,
         steps: [
@@ -170,12 +205,13 @@ export const tutorialScenarios = {
             id: 'dialogue-first-lost-line',
             speaker: 'Brother',
             title: '',
-            text: 'What is a sacrifice for a great cause, if it is not you dying, of course...',
+            text: 'What is a sacrifice for a great cause. If it is not you dying, of course...',
             arenaBackground: 'destroyed-village',
             target: '',
             placement: 'top',
             nextLabel: 'Continue',
           },
+          basics[2],
         ],
       },
       {
