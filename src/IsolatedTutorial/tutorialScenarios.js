@@ -181,6 +181,23 @@ export const tutorialScenarios = {
         ],
       },
       {
+        id: 'creature-multi-aim',
+        when: (state) =>
+                    state.table.player1side.some(
+                      (id) => state.creatureCard[id]?.simultaneousAttackMax > 1
+                    ) &&
+                    state.table.player2side.filter(Boolean).length > 1,
+        steps: [
+          {
+            id: 'Aim-Attack',
+            title: 'Aim and Attack',
+            text: 'Some creatures, like the Village Sorcerer, can Attack multiple creatures at once, aim in multiple creatures to attack all of them at the same time.',
+            target: '#Table',
+            placement: 'top',
+          },
+        ],
+      },
+      {
         id: 'creature-aim',
         when: (state) =>
                     state.table.player1side.some(
@@ -191,7 +208,7 @@ export const tutorialScenarios = {
           {
             id: 'Aim-Attack',
             title: 'Aim and Attack',
-            text: 'Some creatures, like the Village Sorcerer, can Attack multiple creatures at once, aim in multiple creatures to attack all of them at the same time.',
+            text: 'Some creatures, like the Village Archer, can Aim more slots than just the one directly in front of them.',
             target: '#Table',
             placement: 'top',
           },
