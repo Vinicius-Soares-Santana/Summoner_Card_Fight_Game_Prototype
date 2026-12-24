@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import { useSelector } from 'react-redux';
+import portrait from '../../../../Images/Stage2/Portraits/PrincipalCheff.webp';
 
 const PrincipalCheffNormal = {
   id: 'PrincipalCheffNormal',
   name: 'Head Cheff',
+  portrait,
 
   dialogue: {
     standard: [
@@ -29,6 +31,7 @@ const PrincipalCheffNormal = {
 const PrincipalCheffCeremonial = {
   id: 'PrincipalCheffCeremonial',
   name: 'Head Cheff',
+  portrait,
 
   dialogue: {
     standard: [
@@ -61,6 +64,7 @@ const PrincipalCheffCeremonial = {
 const PrincipalCheffVizir = {
   id: 'PrincipalCheffVizir',
   name: 'Head Cheff',
+  portrait,
 
   dialogue: {
     standard: [

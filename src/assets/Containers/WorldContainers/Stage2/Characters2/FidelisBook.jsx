@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import './FidelisBook.css';
+import portrait from '../../../../Images/Stage2/Objects/FidelisBook.webp';
 
 const FidelisBookChar = {
   id: 'FidelisBook',
   name: 'Fidelis Sacred Book',
+  portrait,
 
   dialogue: [
         "The duti of the faithfull",

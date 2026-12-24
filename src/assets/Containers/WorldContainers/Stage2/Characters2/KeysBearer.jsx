@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import { useSelector } from 'react-redux';
+import portrait from '../../../../Images/Stage2/Portraits/KeysBearer.webp';
 
 const KeysBearerNormal = {
   id: 'KeysBearerNormal',
   name: 'Keys Bearer',
+  portrait,
 
   dialogue: {
     standard: [
@@ -19,6 +21,7 @@ const KeysBearerNormal = {
 const KeysBearerCeremonial = {
   id: 'KeysBearerCeremonial',
   name: 'Keys Bearer',
+  portrait,
 
   dialogue: {
     standard: [
@@ -31,6 +34,7 @@ const KeysBearerCeremonial = {
 const KeysBearerVizir = {
   id: 'KeysBearerVizir',
   name: 'Keys Bearer',
+  portrait,
 
   dialogue: {
     standard: [

@@ -31,7 +31,7 @@ export default function FirstChapel() {
       </ScenePiece>
 
       <ScenePiece at="H7" cols={1} rows={1}>
-        <button onClick={book1Page}>book1Page</button>
+        <button data-stage2-art="gladius" onClick={book1Page}>book1Page</button>
       </ScenePiece>
 
       <ScenePiece at="M8" cols={4} rows={2}>

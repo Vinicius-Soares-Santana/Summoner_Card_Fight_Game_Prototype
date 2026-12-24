@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import { useSelector } from 'react-redux';
+import portrait from '../../../../Images/Stage2/Portraits/VillagerMain1.webp';
 
 const VillagerMain1Normal = {
   id: 'VillagerMain1Normal',
   name: 'Villager',
+  portrait,
 
   dialogue: {
     standard: [
@@ -17,6 +19,7 @@ const VillagerMain1Normal = {
 const VillagerMain1Ceremonial = {
   id: 'VillagerMain1Ceremonial',
   name: 'Villager',
+  portrait,
 
   dialogue: {
     standard: [
@@ -28,6 +31,7 @@ const VillagerMain1Ceremonial = {
 const VillagerMain1Vizir = {
   id: 'VillagerMain1Vizir',
   name: 'Villager',
+  portrait,
 
   dialogue: {
     standard: [

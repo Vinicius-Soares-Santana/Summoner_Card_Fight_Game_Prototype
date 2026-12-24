@@ -13,6 +13,7 @@ import DialogManager from '../../DialogManager';
 
 import { Outlet, Navigate } from 'react-router-dom';
 import './Stage2.css';
+import './Stage2Artwork.css';
 
 function Stage2(props) {
 

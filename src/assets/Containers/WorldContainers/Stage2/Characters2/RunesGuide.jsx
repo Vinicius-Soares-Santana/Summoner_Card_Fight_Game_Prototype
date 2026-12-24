@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import './RunesGuide.css';
+import portrait from '../../../../Images/Stage2/Objects/RunesGuide.webp';
 
 const RunesGuideChar = {
   id: 'RunesGuide',
   name: 'Runes Guide Book',
+  portrait,
 
   dialogue: [
         "...Runes are simbols carved in special materials..",
