@@ -146,7 +146,7 @@ export const CardsList = {
     },
   },
   VillageSorcerer: {
-    name: 'RedSorcerer',
+    name: 'VillageSorcerer',
     type: 'creature',
     nightmareOnly: true,
     price: 5,
