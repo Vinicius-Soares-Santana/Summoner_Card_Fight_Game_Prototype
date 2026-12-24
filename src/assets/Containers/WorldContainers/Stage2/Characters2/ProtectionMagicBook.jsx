@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import './ProtectionMagicBook.css';
+import portrait from '../../../../Images/Stage2/Objects/ProtectionMagicBook.webp';
 
 const ProtectionMagicBookChar = {
   id: 'ProtectionMagicBook',
   name: 'Protection Magic Book',
+  portrait,
 
   dialogue: [
         "Protection Spells",

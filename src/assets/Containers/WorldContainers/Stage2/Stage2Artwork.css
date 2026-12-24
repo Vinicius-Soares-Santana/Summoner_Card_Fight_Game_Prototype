@@ -1,0 +1,306 @@
+/* Level 2: visual layer only. The existing scene grid, handlers,
+   quests, mana rules and navigation remain the source of truth. */
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) {
+  container-type: inline-size;
+  background-color: #25252b;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.Stage2 .SceneGrid.Stage2Main { background-image: url('../../../Images/Stage2/Rooms/Stage2Main.webp'); }
+.Stage2 .SceneGrid.Antechamber { background-image: url('../../../Images/Stage2/Rooms/Antechamber.webp'); }
+.Stage2 .SceneGrid.Armory { background-image: url('../../../Images/Stage2/Rooms/Armory.webp'); }
+.Stage2 .SceneGrid.CaptainOffice { background-image: url('../../../Images/Stage2/Rooms/CaptainOffice.webp'); }
+.Stage2 .SceneGrid.ChapelWing { background-image: url('../../../Images/Stage2/Rooms/ChapelWing.webp'); }
+.Stage2 .SceneGrid.EastCourtyard { background-image: url('../../../Images/Stage2/Rooms/EastCourtyard.webp'); }
+.Stage2 .SceneGrid.FirstChapel { background-image: url('../../../Images/Stage2/Rooms/FirstChapel.webp'); }
+.Stage2 .SceneGrid.GuardCorridor { background-image: url('../../../Images/Stage2/Rooms/GuardCorridor.webp'); }
+.Stage2 .SceneGrid.Kitchen { background-image: url('../../../Images/Stage2/Rooms/Kitchen.webp'); }
+.Stage2 .SceneGrid.PowerOfferingRoom { background-image: url('../../../Images/Stage2/Rooms/PowerOfferingRoom.webp'); }
+.Stage2 .SceneGrid.ProtectionOfferingRoom { background-image: url('../../../Images/Stage2/Rooms/ProtectionOfferingRoom.webp'); }
+.Stage2 .SceneGrid.Sanctuary { background-image: url('../../../Images/Stage2/Rooms/Sanctuary.webp'); }
+.Stage2 .SceneGrid.SecondChapel { background-image: url('../../../Images/Stage2/Rooms/SecondChapel.webp'); }
+.Stage2 .SceneGrid.ShieldRoom { background-image: url('../../../Images/Stage2/Rooms/ShieldRoom.webp'); }
+.Stage2 .SceneGrid.Storeroom { background-image: url('../../../Images/Stage2/Rooms/Storeroom.webp'); }
+.Stage2 .SceneGrid.ThirdChapel { background-image: url('../../../Images/Stage2/Rooms/ThirdChapel.webp'); }
+.Stage2 .SceneGrid.WarOfferingRoom { background-image: url('../../../Images/Stage2/Rooms/WarOfferingRoom.webp'); }
+.Stage2 .SceneGrid.WestCourtyard { background-image: url('../../../Images/Stage2/Rooms/WestCourtyard.webp'); }
+
+/* Keep the original ScenePiece locations and make their controls readable. */
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) .scene-piece {
+  padding: 0;
+  place-items: center;
+  text-align: center;
+}
+.Stage2 .SceneGrid.TempleRoom .scene-piece > h1 {
+  max-width: 100%;
+  padding: .15em .45em;
+  margin: 0;
+  color: #f6e6ca;
+  background-color: #14131be0;
+  border: 1px solid #a58b67;
+  border-radius: 4px;
+  font: 500 clamp(11px, 1.35cqw, 24px)/1.2 Georgia, serif;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) .scene-piece > div {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) :is(.DialogManager, [data-stage2-art], .nextSceneButton) {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 4px;
+  background: #17172290;
+  color: #fff1d4;
+  font: 500 clamp(9px, 1cqw, 16px)/1.1 Georgia, serif;
+  text-align: center;
+  text-shadow: 0 1px 3px #000;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) .nextSceneButton > img {
+  display: block;
+  content: url('../../../Images/Stage2/Objects/Waymarker.webp');
+  min-height: 0;
+  height: 65%;
+  max-height: 3.6cqw;
+  max-width: 95%;
+  object-fit: contain;
+  filter: drop-shadow(0 .2cqw .12cqw #08060c);
+}
+.Stage2 .SceneGrid .nextSceneButton > span {
+  max-width: 100%;
+  flex-shrink: 0;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) :is(.DialogManager, [data-stage2-art]):has(> img) > img {
+  display: block;
+  width: 100%;
+  min-height: 0;
+  height: 70%;
+  object-fit: contain;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) :is(.DialogManager, [data-stage2-art])::before {
+  content: '';
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  background: var(--stage2-object, none) center / contain no-repeat;
+  filter: drop-shadow(0 .25cqw .15cqw #08060c);
+  pointer-events: none;
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) :is(.DialogManager, [data-stage2-art]):hover,
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) .nextSceneButton:hover {
+  background-color: #302534b0;
+  filter: brightness(1.12);
+}
+.Stage2 .SceneGrid:is(.TempleRoom, .Stage2Main) :is(.DialogManager, [data-stage2-art], .nextSceneButton):focus-visible {
+  outline: 2px solid #e9cc9c;
+  outline-offset: 2px;
+}
+
+/* Additional art on existing interactive NPCs and objects; their names
+   are still rendered by the existing DialogManager. */
+
+.Stage2 .SceneGrid [id^='GuardCapitainBlue'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Characters/GuardCapitainBlue.webp'); }
+.Stage2 .SceneGrid [id^='GuardCapitainRed'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Characters/GuardCapitainRed.webp'); }
+.Stage2 .SceneGrid [id^='KeysBearer'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Characters/KeysBearer.webp'); }
+.Stage2 .SceneGrid [id^='PrincipalCheff'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Characters/PrincipalCheff.webp'); }
+.Stage2 .SceneGrid [id^='VillagerMain1'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Characters/VillagerMain1.webp'); }
+.Stage2 .SceneGrid [id^='FidelisBook'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Objects/FidelisBook.webp'); }
+.Stage2 .SceneGrid [id^='RunesGuide'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Objects/RunesGuide.webp'); }
+.Stage2 .SceneGrid [id^='ProtectionMagicBook'] .DialogManager { --stage2-object: url('../../../Images/Stage2/Objects/ProtectionMagicBook.webp'); }
+.Stage2 [data-stage2-art='clue'] { --stage2-object: url('../../../Images/Stage2/Objects/RippedLetter.webp'); }
+.Stage2 [data-stage2-art='shop'] { --stage2-object: url('../../../Images/Stage2/Objects/TempleShop.webp'); }
+.Stage2 [data-stage2-art='gladius'] { --stage2-object: url('../../../Images/Stage2/Objects/GladiusPage.webp'); }
+
+/* The three compact interactions were already one grid cell; let the art
+   extend slightly inside their otherwise unused surrounding space. */
+.Stage2 .Stage2Main :is([data-stage2-art='clue'], [id^='VillagerMain1'] .DialogManager),
+.Stage2 .FirstChapel [data-stage2-art='gladius'] {
+  min-height: 5.2cqw;
+  min-width: 4.5cqw;
+}
+.Stage2 .SecondChapel :is(#ProtectionMagicBook, #RunesGuide) .DialogManager {
+  font-size: clamp(7px, .65cqw, 11px);
+}
+.Stage2 .SceneGrid :is(.BossGateButton, .ManaChallengeGrayTotem,
+  .ManaChallengeBlueTotem, .ManaChallengeRedTotem, .ManaChallengePurpleTotem)
+  .nextSceneButton > img,
+.Stage2 .Antechamber .nextSceneButton[class~='/game/stage2/power-offering-room'] > img {
+  height: 88%;
+  max-height: none;
+  max-width: 100%;
+}
+
+.Stage2 .SceneGrid .BossGateButton .nextSceneButton > img { content: url('../../../Images/Stage2/Objects/GateEntrance.webp'); }
+.Stage2 .SceneGrid .ManaChallengeGrayTotem .nextSceneButton > img { content: url('../../../Images/Stage2/Objects/GrayTotem.webp'); }
+.Stage2 .SceneGrid .ManaChallengeBlueTotem .nextSceneButton > img { content: url('../../../Images/Stage2/Objects/BlueTotem.webp'); }
+.Stage2 .SceneGrid .ManaChallengeRedTotem .nextSceneButton > img { content: url('../../../Images/Stage2/Objects/RedTotem.webp'); }
+.Stage2 .SceneGrid .ManaChallengePurpleTotem .nextSceneButton > img { content: url('../../../Images/Stage2/Objects/PurpleTotem.webp'); }
+
+.Stage2 .Antechamber .nextSceneButton[class~='/game/stage2/power-offering-room'] > img {
+  content: url('../../../Images/Stage2/Objects/PurpleDoorOpen.webp');
+}
+.Stage2 .Antechamber .closedPurpleChallengeDoor {
+  grid-column: G / span 4;
+  grid-row: 15 / span 2;
+  background:
+    url('../../../Images/Stage2/Objects/PurpleThorns.webp') center / 45% auto no-repeat,
+    url('../../../Images/Stage2/Objects/PurpleDoorClosed.webp') center / contain no-repeat;
+  pointer-events: none;
+}
+.Stage2 .Stage2Main .nextSceneButton:is([class~='west-courtyard'], [class~='chapels']) > img {
+  transform: rotate(-90deg);
+}
+.Stage2 .Stage2Main .nextSceneButton:is([class~='east-courtyard'], [class~='guard-corridor']) > img {
+  transform: rotate(90deg);
+}
+.Stage2 .Stage2Main .nextSceneButton[class~='/game/stage1/templecorridor'] > img {
+  transform: rotate(180deg);
+}
+
+/* Random encounter artwork is Level 2 only. The manager and its existing
+   timing, battle selection, dialog and encounter checks remain unchanged. */
+.Stage2 .SceneGrid .RandomEncounterManager {
+  width: 100%;
+  height: 100%;
+  background: var(--stage2-guard, none) center / contain no-repeat;
+  pointer-events: none;
+}
+.Stage2 .SceneGrid .RandomEncounterManager > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+.Stage2 .RandomEncounterManager:has(img[alt='templeBloodTithe']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeBloodTithe.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeBroodkeeper']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeBroodkeeper.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeBulwark']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeBulwark.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeGraveKeeper']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeGraveKeeper.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeLanternKeeper']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeLanternKeeper.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeLookout']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeLookout.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeMirrorGuard']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeMirrorGuard.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeRoyalCollector']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeRoyalCollector.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeSoulJailer']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeSoulJailer.png'); }
+.Stage2 .RandomEncounterManager:has(img[alt='templeStoneEye']) { --stage2-guard: url('../../../Images/Stage2/RandomGuards/templeStoneEye.png'); }
+
+/* Mana challenges: keep the original markup, score and controls.
+   Each existing color receives its own set of art variables. */
+
+.Stage2 .ManaChargeChallenge.blue {
+  --stage2-arena: url('../../../Images/Stage2/Mana/BlueArena.webp');
+  --stage2-platform: url('../../../Images/Stage2/Objects/BluePlatform.webp');
+  --stage2-command: url('../../../Images/Stage2/Mana/BlueCommand.webp');
+  --stage2-tile: url('../../../Images/Stage2/Mana/BlueTile.webp');
+  --stage2-charge: url('../../../Images/Stage2/Mana/BlueCharge.webp');
+}
+.Stage2 .ManaChargeChallenge.gray {
+  --stage2-arena: url('../../../Images/Stage2/Mana/GrayArena.webp');
+  --stage2-platform: url('../../../Images/Stage2/Objects/GrayPlatform.webp');
+  --stage2-command: url('../../../Images/Stage2/Mana/GrayCommand.webp');
+  --stage2-tile: url('../../../Images/Stage2/Objects/ManaTile.webp');
+  --stage2-charge: none;
+}
+.Stage2 .ManaChargeChallenge.purple {
+  --stage2-arena: url('../../../Images/Stage2/Mana/PurpleArena.webp');
+  --stage2-platform: url('../../../Images/Stage2/Objects/PurplePlatform.webp');
+  --stage2-command: url('../../../Images/Stage2/Mana/PurpleCommand.webp');
+  --stage2-tile: url('../../../Images/Stage2/Mana/PurpleTile.webp');
+  --stage2-charge: url('../../../Images/Stage2/Mana/PurpleCharge.webp');
+}
+.Stage2 .ManaChargeChallenge.red {
+  --stage2-arena: url('../../../Images/Stage2/Mana/RedArena.webp');
+  --stage2-platform: url('../../../Images/Stage2/Objects/RedPlatform.webp');
+  --stage2-command: url('../../../Images/Stage2/Mana/RedCommand.webp');
+  --stage2-tile: url('../../../Images/Stage2/Mana/RedTile.webp');
+  --stage2-charge: url('../../../Images/Stage2/Mana/RedCharge.webp');
+}
+
+.Stage2 .ManaChargeChallenge {
+  background-image: linear-gradient(#100d17a3, #100d17bd), var(--stage2-arena);
+  background-position: center;
+  background-size: cover;
+}
+.Stage2 .ManaChargeChallenge :is(.PlatformOne, .PlatformTwo) {
+  position: relative;
+  isolation: isolate;
+  min-height: 9.5rem;
+  background-image: var(--stage2-platform), linear-gradient(#16151d85, #171219ba);
+  background-position: center bottom, center;
+  background-size: 100% auto, cover;
+  background-repeat: no-repeat;
+}
+.Stage2 .ManaChargeChallenge :is(.PlatformOne, .PlatformTwo):has(> h3)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 10% 16%;
+  pointer-events: none;
+  background: var(--stage2-charge) center / contain no-repeat;
+}
+.Stage2 .ManaChargeChallenge :is(.PlatformOne, .PlatformTwo) > h3,
+.Stage2 .ManaChargeChallenge .valueButton {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  color: #fff5dc;
+  text-shadow: 0 1px 3px #000, 0 0 3px #000;
+  background-image: var(--stage2-tile);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+.Stage2 .ManaChargeChallenge.gray .valueButton {
+  background-image: url('../../../Images/Stage2/Objects/ManaStone.webp');
+}
+.Stage2 .ManaChargeChallenge .valueButton[aria-pressed='true'] {
+  color: #fff5dc;
+  background-image: var(--stage2-tile);
+  outline: 2px solid var(--mana);
+  outline-offset: 2px;
+}
+.Stage2 .ManaChargeChallenge.gray .valueButton[aria-pressed='true'] {
+  background-image: url('../../../Images/Stage2/Objects/ManaStone.webp');
+}
+.Stage2 .ManaChargeChallenge :is(.PlatOneButton, .PlatTwoButton) {
+  min-height: 3rem;
+  background-image: var(--stage2-command);
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+  text-shadow: 0 1px 3px #000;
+}
+.Stage2 .ManaChargeChallenge :is(.Score > p, .Score > h3:not(:first-child)),
+.Stage2 .ManaChargeChallenge.blue .Score > h3:first-child {
+  min-height: 2.4rem;
+  display: grid;
+  align-items: center;
+  padding: .4rem 1.2rem;
+  background-image: url('../../../Images/Stage2/Mana/ScorePlate.webp');
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  text-shadow: 0 1px 3px #000;
+}
+.Stage2 .ManaChargeChallenge > .nextSceneButton {
+  min-height: 2.8rem;
+  padding: .35rem 1.4rem;
+  background-image: url('../../../Images/Stage2/Mana/ReturnPlate.webp');
+  background-position: center;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  text-shadow: 0 1px 3px #000;
+}

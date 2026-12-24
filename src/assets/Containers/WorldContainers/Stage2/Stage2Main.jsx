@@ -97,7 +97,7 @@ function Stage2Main(props){
             </ScenePiece>
 
             <ScenePiece at="H7" cols={1} rows={1}>
-              <button onClick={clue1Challenge}>Clue</button>
+              <button data-stage2-art="clue" onClick={clue1Challenge}>Clue</button>
             </ScenePiece>
 
             <ScenePiece at="J7" cols={1} rows={1}>
@@ -105,7 +105,7 @@ function Stage2Main(props){
             </ScenePiece>
 
             <ScenePiece at="L12" cols={2} rows={3}>
-                <button onClick={() => navigate('/shop')}>Shop</button>
+                <button data-stage2-art="shop" onClick={() => navigate('/shop')}>Shop</button>
             </ScenePiece>
 
             <ScenePiece at="G1" cols={2} rows={2}>

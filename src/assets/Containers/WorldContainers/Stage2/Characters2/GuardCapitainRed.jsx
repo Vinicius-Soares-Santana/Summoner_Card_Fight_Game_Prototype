@@ -1,9 +1,11 @@
 import NPC from '../../../NPC';
 import './GuardCapitainRed.css';
+import portrait from '../../../../Images/Stage2/Portraits/GuardCapitainRed.webp';
 
 const red = {
   id: 'GuardCapitainRed',
   name: 'Guard Captain Red',
+  portrait,
 
   dialogue: {
     standard: [
