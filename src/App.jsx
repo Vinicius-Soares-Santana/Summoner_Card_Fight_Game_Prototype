@@ -12,7 +12,7 @@ import SaveLoadMenu from './assets/Containers/SaveLoadMenu';
 import TutorialPortal from './IsolatedTutorial/TutorialPortal';
 import Arena from './assets/Containers/Arena';
 import Stage1Main from './assets/Containers/WorldContainers/Stage1/Stage1Main';
-import TempleEntrance from './assets/Containers/WorldContainers/Stage1/TempleEntrancefrom';
+import TempleEntrance from './assets/Containers/WorldContainers/Stage1/TempleEntrance';
 import CastleFieldsLeft1 from './assets/Containers/WorldContainers/Stage1/CastleFieldsLeft1';
 import CastleFieldsLeft2 from './assets/Containers/WorldContainers/Stage1/CastleFieldsLeft2';
 import CastleFieldsRight1 from './assets/Containers/WorldContainers/Stage1/CastleFieldsRight1';
