@@ -89,6 +89,9 @@ function Temple() {
     const worldCurrentStage = useSelector(
         (state) => state.worldState.currentWorldStage
     );
+    const currentWorldStageLevel = useSelector(
+        (state) => state.worldState.worldCurrentLevel
+    );
     const WorldEvents = useSelector(
         (state) => state.worldState.worldEvents
     );
