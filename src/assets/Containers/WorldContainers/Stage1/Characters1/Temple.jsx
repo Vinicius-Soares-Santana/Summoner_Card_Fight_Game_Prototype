@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector  } from 'react-redux';
 import {useNavigate} from 'react-router-dom';
+import { worldStateActions } from '../../../../../store/WorldSlices/WorldStateSlice';
 import QuestManager from '../../../QuestManager';
 import DialogManager from '../../../DialogManager';
 import NextSceneButton from '../../../NextSceneButton';
@@ -78,11 +79,15 @@ const characterScript = {
 
 function Temple() {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const items = useSelector((state) => state.playerWorld.Items);
     const enemiesDefeated = useSelector((state) => state.playerWorld.EnemiesDefeated);
     const creaturesObtained = useSelector((state) => state.playerWorld.selectedCreatures);
     const event = useSelector(
         (state) => state.worldState.worldEvents[eventName]
+    );
+    const worldCurrentStage = useSelector(
+        (state) => state.worldState.currentWorldStage
     );
     const WorldEvents = useSelector(
         (state) => state.worldState.worldEvents
@@ -125,6 +130,11 @@ function Temple() {
             && canFight
             ){
                 navigate('/game/stage1/templecorridor');
+                if(worldCurrentStage === 'Stage1Started'){ 
+                    dispatch(worldStateActions.nextStage({
+                        StageName: 'Stage1TempleCorridor',
+                        StageNumber: currentWorldStageLevel,
+                    }));}
         }
     }, [event, WorldCurrentQuests])
 

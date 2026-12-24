@@ -40,4 +40,17 @@ export const CutScenesList = {
                 nextStage: "Stage1Start",
                 nextNumber: null,
     },
+    'Stage1TempleCorridor': {  ...framesConverter(2, {
+        1: '',
+        2: 'A hooded figure holds back a wall of fire.',
+        3: '',
+        4: 'A shadowy king and his army stand before a burning landscape.',
+        5: '',
+        6: 'The protagonist wakes up on a camel in the desert.',
+        7: 'The camel owner stands beside his camel in the desert.',
+        8: 'The protagonist stands before the entrance to a stone temple.',
+    }),
+    nextStage: "Stage1GuardianFight",
+    nextNumber: null,
+},
 }
