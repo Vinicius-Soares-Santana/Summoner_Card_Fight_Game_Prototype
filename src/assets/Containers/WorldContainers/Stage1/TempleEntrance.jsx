@@ -11,7 +11,7 @@ function TempleEntrance(props) {
 
 
   return (
-    <div className="SceneGrid TempleEntrance">
+    <div className="SceneGrid Stage1Scene TempleEntrance">
         <ScenePiece at="B12" cols={10} rows={10}>
             <Temple />
         </ScenePiece>
