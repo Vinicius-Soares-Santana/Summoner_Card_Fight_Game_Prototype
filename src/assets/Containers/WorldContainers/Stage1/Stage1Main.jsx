@@ -36,7 +36,7 @@ export function Stage1MainScene({ questGiver, rightExit, onDebug, practice = fal
       <ScenePiece at="D1" cols={10} rows={3}>
         {practice ? (
           <div className="PracticeTempleScenery" inert aria-hidden="true"><Temple /></div>
-        ) : <Temple />}
+        ) : <NextSceneButton destination="templeentrance" buttonText="Temple Entrance" />}
       </ScenePiece>
 
       {!practice && (
